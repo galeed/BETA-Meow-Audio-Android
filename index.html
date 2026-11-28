@@ -61,6 +61,25 @@
 
       <div class="cover-container">
         <img class="cover-art" id="cover" src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='1.5'><path d='M9 18V5l12-2v13'/><circle cx='6' cy='18' r='3'/><circle cx='18' cy='16' r='3'/></svg>" alt="Cover">
+        
+        <!-- AGUJA DE VINILO -->
+        <div class="vinyl-tonearm" id="vinylTonearm">
+          <div class="tonearm-arm-wrapper">
+            <svg viewBox="0 0 100 100" width="100%" height="100%">
+              <defs>
+                <radialGradient id="baseGrad" cx="30%" cy="30%">
+                  <stop offset="0%" stop-color="#ccc" />
+                  <stop offset="100%" stop-color="#666" />
+                </radialGradient>
+              </defs>
+              <circle cx="85" cy="15" r="10" fill="url(#baseGrad)" stroke="#333" stroke-width="1.5"/>
+              <line x1="85" y1="15" x2="40" y2="45" stroke="#888" stroke-width="5" stroke-linecap="round"/>
+              <line x1="85" y1="15" x2="40" y2="45" stroke="#ddd" stroke-width="2" stroke-linecap="round"/>
+              <rect x="33" y="40" width="12" height="18" rx="2" fill="#222" transform="rotate(32 39 49)"/>
+              <circle cx="39" cy="56" r="2" fill="#ffcc00"/>
+            </svg>
+          </div>
+        </div>
       </div>
 
       <div class="track-info-container" id="trackInfoContainer" title="Clic para visualizador">
@@ -149,27 +168,27 @@
             </div>
           </div>
 
-          <select id="skinSelect" class="settings-select">
+          <div class="settings-item">
+            <div class="settings-title">🎨 Skin de la App</div>
+            <div class="settings-row">
+              <span class="settings-desc" style="font-weight:600;">Skin:</span>
+              <select id="skinSelect" class="settings-select">
                 <optgroup label="Base">
-                  <option value="classic">Classic (Vinilo/Clásico)</option>
+                  <option value="classic">Classic</option>
                 </optgroup>
-                
                 <optgroup label="Consola TUI">
                   <option value="tui">Consola TUI</option>
                 </optgroup>
-                
                 <optgroup label="Distros">
                   <option value="distro-01">@distro_01 (13 distros)</option>
                   <option value="distro-02">@distro_02 (13 distros)</option>
                 </optgroup>
-                
                 <optgroup label="Seasons">
                   <option value="christmas">🎄 Navidad</option>
                   <option value="halloween">🎃 Halloween</option>
                   <option value="cyberpunk">🌆 Cyberpunk</option>
                   <option value="matrix">🟢 Matrix</option>
                 </optgroup>
-                
                 <optgroup label="Estilos Especiales">
                   <option value="vaporwave">🌴 Vaporwave</option>
                   <option value="gameboy">👾 Gameboy</option>
@@ -184,6 +203,19 @@
           <div class="settings-item" id="crtSettingItem">
             <div class="settings-title">📺 Efecto CRT</div>
             <div class="settings-row"><span class="settings-desc">Estado:</span><label class="toggle-switch"><input type="checkbox" id="crtToggle" checked><span class="slider"></span></label></div>
+          </div>
+
+          <!-- NUEVO: Modo Vinilo -->
+          <div class="settings-item" id="vinylModeSettingItem">
+            <div class="settings-title">💿 Modo Vinilo</div>
+            <div class="settings-desc">Muestra la portada giratoria y aguja (Solo skin Classic).</div>
+            <div class="settings-row">
+              <span class="settings-desc" style="font-weight:600;">Estado:</span>
+              <label class="toggle-switch">
+                <input type="checkbox" id="vinylModeToggle" checked>
+                <span class="slider"></span>
+              </label>
+            </div>
           </div>
 
           <div class="settings-item">
@@ -225,7 +257,6 @@
             <div class="settings-row"><span class="settings-desc">Preset:</span><select id="eqSelect" class="settings-select"><option value="flat">Plano</option><option value="bassBoost">Bass Boost</option><option value="electronic">Electronic</option><option value="dance">Dance</option><option value="hiphop">Hip-Hop</option><option value="rock">Rock</option><option value="pop">Pop</option><option value="vocal">Vocal</option></select></div>
           </div>
 
-          <!-- NUEVO: Ecualizador Visual -->
           <div class="settings-item">
             <div class="settings-title">🎚️ EQ Visual (Custom)</div>
             <div class="eq-sliders-container" id="eqSlidersContainer"></div>
@@ -240,7 +271,6 @@
             <div class="settings-row"><span class="settings-desc">Espacial:</span><label class="toggle-switch"><input type="checkbox" id="dolbyToggle"><span class="slider"></span></label></div>
           </div>
 
-          <!-- NUEVO: Dolby On -->
           <div class="settings-item">
             <div class="settings-title">🔊 Efectos Dolby On</div>
             <div class="settings-row"><span class="settings-desc">Efecto:</span><select id="dolbyOnSelect" class="settings-select"><option value="off">Desactivado</option><option value="standard">Standard</option><option value="natural">Natural</option><option value="thump">Thump (Bajos)</option><option value="amped">Amped (Vol)</option><option value="lyric">Lyric (Voces)</option><option value="deep">Deep</option></select></div>
@@ -274,8 +304,8 @@
           </div>
 
           <div class="settings-item">
-            <div class="settings-title" id="versionTitle">MEOW AUDIO APP v9.7</div>
-            <div class="settings-desc" id="versionDesc">Skins aislados + Menú Seasons + Dolby On + EQ Visual.</div>
+            <div class="settings-title" id="versionTitle">MEOW AUDIO APP v9.8</div>
+            <div class="settings-desc" id="versionDesc">Skins aislados + Menú Seasons + Dolby On + EQ Visual + Vinilo.</div>
           </div>
         </div>
       </div>
