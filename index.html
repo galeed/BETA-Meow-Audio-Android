@@ -149,23 +149,33 @@
             </div>
           </div>
 
-          <div class="settings-item">
-            <div class="settings-title">🎨 Skin de la App</div>
-            <div class="settings-row">
-              <span class="settings-desc" style="font-weight:600;">Skin:</span>
-              <select id="skinSelect" class="settings-select">
-                <option value="classic">Classic</option>
-                <option value="tui">Consola TUI</option>
-                <option value="distro-01">@distro_01</option>
-                <option value="distro-02">@distro_02</option>
-                <option value="christmas">🎄 Navidad</option>
-                <option value="halloween">🎃 Halloween</option>
-                <option value="cyberpunk">🌆 Cyberpunk</option>
-                <option value="matrix">🟢 Matrix</option>
-                <option value="vaporwave">🌴 Vaporwave</option>
-                <option value="gameboy">👾 Gameboy</option>
-                <option value="cyber2077">🤖 Cyberpunk 2077</option>
-                <option value="kawaii">🌸 Kawaii Pastel</option>
+          <select id="skinSelect" class="settings-select">
+                <optgroup label="Base">
+                  <option value="classic">Classic (Vinilo/Clásico)</option>
+                </optgroup>
+                
+                <optgroup label="Consola TUI">
+                  <option value="tui">Consola TUI</option>
+                </optgroup>
+                
+                <optgroup label="Distros">
+                  <option value="distro-01">@distro_01 (13 distros)</option>
+                  <option value="distro-02">@distro_02 (13 distros)</option>
+                </optgroup>
+                
+                <optgroup label="Seasons">
+                  <option value="christmas">🎄 Navidad</option>
+                  <option value="halloween">🎃 Halloween</option>
+                  <option value="cyberpunk">🌆 Cyberpunk</option>
+                  <option value="matrix">🟢 Matrix</option>
+                </optgroup>
+                
+                <optgroup label="Estilos Especiales">
+                  <option value="vaporwave">🌴 Vaporwave</option>
+                  <option value="gameboy">👾 Gameboy</option>
+                  <option value="cyber2077">🤖 Cyberpunk 2077</option>
+                  <option value="kawaii">🌸 Kawaii Pastel</option>
+                </optgroup>
               </select>
             </div>
             <div class="settings-row" id="editTuiThemeRow" style="margin-top: 10px;"><button class="btn-action btn-tool" id="btnEditTuiTheme" style="width: 100%;">🎨 Editar tema TUI actual</button></div>
