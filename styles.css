@@ -594,3 +594,93 @@ body.skin-tui #btnEditTuiTheme:hover { background: var(--accent); color: #000; b
 @media (min-width: 1024px) { .bottom-sheet-overlay { align-items: center; } .bottom-sheet { border-radius: 16px; max-width: 420px; max-height: 70vh; transform: scale(0.95); } .bottom-sheet-overlay.active .bottom-sheet { transform: scale(1); } .bottom-sheet::before { display: none; } }
 @media (prefers-reduced-motion: reduce) { #snowBg::before, #snowBg::after, #batsBg::before, #batsBg::after, #matrixBg::before, #matrixBg::after, #cyberBg::before, #cyberBg::after, body.skin-christmas .player-card, body.skin-halloween .player-card, body.skin-cyberpunk .player-card, body.skin-matrix .player-card { animation: none !important; } }
 .playlists-list, .playlist-list, .settings-body, .bottom-sheet-list { scroll-behavior: smooth; -webkit-overflow-scrolling: touch; }
+
+/* ============================================================
+   NUEVAS CATEGORÍAS DE AJUSTES Y ENLACE A GITHUB
+   ============================================================ */
+
+.settings-category-title {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--accent);
+  margin: 20px 0 10px 4px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  border-bottom: 1px solid var(--card-border);
+  padding-bottom: 4px;
+  text-shadow: 0 0 5px var(--glow-color);
+}
+
+.settings-category-title:first-child {
+  margin-top: 0;
+}
+
+/* Botón de GitHub */
+.github-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--card-border);
+  color: var(--text);
+  padding: 12px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 0.85rem;
+  margin-top: 14px;
+  transition: all 0.2s ease;
+  width: 100%;
+  cursor: pointer;
+}
+
+.github-btn:hover {
+  background: var(--accent);
+  color: #000;
+  box-shadow: 0 0 15px var(--glow-color);
+  transform: translateY(-2px);
+}
+
+/* El logo se adapta al color del texto o al skin */
+.github-icon {
+  width: 20px;
+  height: 20px;
+  fill: currentColor; 
+  transition: fill 0.2s ease;
+}
+
+/* Ajustes para Skins TUI, Distro y Seasons (Esquinas rectas) */
+body.skin-tui .github-btn, 
+body.skin-distro-01 .github-btn, 
+body.skin-distro-02 .github-btn,
+body.skin-christmas .github-btn, 
+body.skin-halloween .github-btn, 
+body.skin-cyberpunk .github-btn, 
+body.skin-matrix .github-btn,
+body.skin-gameboy .github-btn,
+body.skin-cyber2077 .github-btn {
+  border-radius: 0;
+  background: #000;
+  border-color: var(--accent);
+}
+
+body.skin-tui .github-btn:hover, 
+body.skin-distro-01 .github-btn:hover, 
+body.skin-distro-02 .github-btn:hover,
+body.skin-christmas .github-btn:hover, 
+body.skin-halloween .github-btn:hover, 
+body.skin-cyberpunk .github-btn:hover, 
+body.skin-matrix .github-btn:hover,
+body.skin-gameboy .github-btn:hover,
+body.skin-cyber2077 .github-btn:hover {
+  background: var(--accent);
+  color: #000;
+}
+
+/* Ajuste para Kawaii y Vaporwave */
+body.skin-kawaii .github-btn,
+body.skin-vaporwave .github-btn {
+  border-radius: 20px;
+  background: rgba(0,0,0,0.3);
+}
