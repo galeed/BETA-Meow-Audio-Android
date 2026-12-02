@@ -116,8 +116,11 @@
         </div>
       </div>
 
-      <!-- OVERLAY: FILA -->
+      <!-- OVERLAY: FILA (CON ASCII RESTAURADO) -->
       <div class="playlist-overlay" id="playlistOverlay">
+        <div class="overlay-ascii-bg" aria-hidden="true">
+          <pre class="overlay-ascii-content" data-ascii-bg="queue"></pre>
+        </div>
         <div class="playlist-header"><span class="playlist-title" id="playlistTitle">Fila</span><button class="btn-icon" id="btnCloseQueue" aria-label="Cerrar">✕</button></div>
         <div class="playlist-tools">
           <div class="sort-bar" id="sortBar"><span class="sort-label">Ordenar por:</span><select id="sortSelect" class="sort-select"><option value="default">Original</option><option value="title">Título</option><option value="artist">Artista</option><option value="album">Álbum</option></select></div>
@@ -126,15 +129,21 @@
         <ul class="playlist-list" id="playlistContainer"></ul>
       </div>
 
-      <!-- OVERLAY: PLAYLISTS -->
+      <!-- OVERLAY: PLAYLISTS (CON ASCII RESTAURADO) -->
       <div class="playlist-overlay" id="playlistsOverlay">
+        <div class="overlay-ascii-bg" aria-hidden="true">
+          <pre class="overlay-ascii-content" data-ascii-bg="playlists"></pre>
+        </div>
         <div class="playlist-header"><span class="playlist-title">Playlists</span><button class="btn-icon" id="btnClosePlaylists" aria-label="Cerrar">✕</button></div>
         <div class="playlist-tools"><div class="sort-bar"><span class="sort-label">Tus listas</span><button class="btn-action" id="btnNewPlaylist" style="padding: 4px 10px; font-size: 0.72rem;">➕ Nueva</button></div></div>
         <ul class="playlists-list" id="playlistsList"></ul>
       </div>
 
-      <!-- OVERLAY: DETALLE PLAYLIST -->
+      <!-- OVERLAY: DETALLE PLAYLIST (CON ASCII RESTAURADO) -->
       <div class="playlist-overlay" id="playlistDetailOverlay">
+        <div class="overlay-ascii-bg" aria-hidden="true">
+          <pre class="overlay-ascii-content" data-ascii-bg="playlist-detail"></pre>
+        </div>
         <div class="playlist-header">
           <div style="display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0;">
             <button class="btn-icon" id="btnBackToPlaylists" aria-label="Atrás">←</button>
@@ -150,12 +159,14 @@
         <ul class="playlist-list" id="playlistDetailList"></ul>
       </div>
 
-      <!-- OVERLAY: AJUSTES -->
+      <!-- OVERLAY: AJUSTES (CON ASCII RESTAURADO) -->
       <div class="modal-overlay" id="settingsOverlay">
+        <div class="overlay-ascii-bg" aria-hidden="true">
+          <pre class="overlay-ascii-content" data-ascii-bg="settings"></pre>
+        </div>
         <div class="playlist-header"><span class="playlist-title">Ajustes ⚙️</span><button class="btn-icon" id="btnCloseSettings" aria-label="Cerrar">✕</button></div>
         <div class="settings-body">
           
-          <!-- ==================== APARIENCIA ==================== -->
           <div class="settings-category-title">🎨 Apariencia y Skins</div>
           
           <div class="settings-item">
@@ -163,12 +174,8 @@
             <div class="settings-row">
               <span class="settings-desc" style="font-weight:600;">Skin:</span>
               <select id="skinSelect" class="settings-select">
-                <optgroup label="Base">
-                  <option value="classic">Classic (Vinilo/Clásico)</option>
-                </optgroup>
-                <optgroup label="Consola TUI">
-                  <option value="tui">Consola TUI</option>
-                </optgroup>
+                <optgroup label="Base"><option value="classic">Classic (Vinilo/Clásico)</option></optgroup>
+                <optgroup label="Consola TUI"><option value="tui">Consola TUI</option></optgroup>
                 <optgroup label="Distros">
                   <option value="distro-01">@distro_01 (13 distros)</option>
                   <option value="distro-02">@distro_02 (13 distros)</option>
@@ -212,7 +219,6 @@
             <div class="settings-row" style="margin-top:6px;"><span class="settings-desc">Paleta:</span><select id="paletteSelect" class="settings-select"><option value="neon">Neón</option><option value="plasma">Plasma</option><option value="viridis">Viridis</option><option value="cividis">Cividis</option></select></div>
           </div>
 
-          <!-- ==================== AUDIO ==================== -->
           <div class="settings-category-title">🎧 Audio y Efectos</div>
 
           <div class="settings-item">
@@ -221,7 +227,7 @@
           </div>
 
           <div class="settings-item">
-              <div class="settings-title">🎚 Crossfade</div>
+            <div class="settings-title">🎚 Crossfade Real</div>
             <div class="settings-row"><span class="settings-desc">Estado:</span><label class="toggle-switch"><input type="checkbox" id="crossfadeToggle"><span class="slider"></span></label></div>
             <div class="settings-row" style="margin-top: 6px;"><span class="settings-desc">Duración: <span id="crossfadeVal">3</span>s</span><input type="range" id="crossfadeTime" min="1" max="12" value="3" step="0.5" style="width:140px; accent-color:var(--accent);"></div>
           </div>
@@ -267,7 +273,6 @@
             <div class="settings-row"><span class="settings-desc">Mostrar sonoridad en tiempo real:</span><select id="lufsSelect" class="settings-select"><option value="off">Off</option><option value="on">On</option></select></div>
           </div>
 
-          <!-- ==================== SISTEMA ==================== -->
           <div class="settings-category-title">⚙️ Sistema y Utilidades</div>
 
           <div class="settings-item">
@@ -288,7 +293,6 @@
             </div>
           </div>
 
-          <!-- ==================== DATOS ==================== -->
           <div class="settings-category-title">📁 Almacenamiento y Datos</div>
 
           <div class="settings-item" id="storageManagerItem">
@@ -314,14 +318,12 @@
             </div>
           </div>
 
-          <!-- ==================== ACERCA DE ==================== -->
           <div class="settings-category-title">🐾 Acerca de</div>
 
           <div class="settings-item">
-            <div class="settings-title" id="versionTitle">MEOW AUDIO APP v9.8.1</div>
+            <div class="settings-title" id="versionTitle">MEOW AUDIO APP v9.9</div>
             <div class="settings-desc" id="versionDesc">Skins aislados + Menú Seasons + Dolby On + EQ Visual + Vinilo.</div>
             
-            <!-- ENLACE A GITHUB CON LOGO ADAPTABLE -->
             <a href="https://github.com/galeed/BETA-Meow-Audio-Android" target="_blank" rel="noopener noreferrer" class="github-btn">
               <svg class="github-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                 <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
