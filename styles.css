@@ -687,10 +687,30 @@ body.skin-vaporwave .github-btn {
 
 
 /* ============================================================
-   FIX v9.9 — VISIBILIDAD DEL ASCII EN OVERLAYS Y MENÚS
+   FIX v9.9.1 — VISIBILIDAD DEL ASCII Y FONDO SÓLIDO EN OVERLAYS
    ============================================================ */
 
-/* 1. Aseguramos que el fondo ASCII se muestre en las Distros y Seasons */
+/* 1. Fondo sólido en los menús para que no se vea el reproductor detrás */
+body.skin-distro-01 .playlist-overlay, body.skin-distro-01 .modal-overlay { background: #0d1117 !important; }
+body.skin-distro-02 .playlist-overlay, body.skin-distro-02 .modal-overlay { background: #0d1117 !important; }
+body.skin-christmas .playlist-overlay, body.skin-christmas .modal-overlay,
+body.skin-halloween .playlist-overlay, body.skin-halloween .modal-overlay,
+body.skin-cyberpunk .playlist-overlay, body.skin-cyberpunk .modal-overlay,
+body.skin-matrix .playlist-overlay, body.skin-matrix .modal-overlay { background: #000000 !important; }
+
+/* 2. Hacer que el ASCII sea mucho más visible (sin opacidad aplastante) */
+body.skin-distro-01 .overlay-ascii-content,
+body.skin-distro-02 .overlay-ascii-content,
+body.skin-christmas .overlay-ascii-content,
+body.skin-halloween .overlay-ascii-content,
+body.skin-cyberpunk .overlay-ascii-content,
+body.skin-matrix .overlay-ascii-content {
+  opacity: 0.85 !important; /* Mucho más visible */
+  filter: brightness(1.5) !important; /* Brillo extra */
+  z-index: 1 !important;
+}
+
+/* 3. El fondo del ASCII se dibuja siempre en las distros/seasons */
 body.skin-distro-01 .overlay-ascii-bg,
 body.skin-distro-02 .overlay-ascii-bg,
 body.skin-christmas .overlay-ascii-bg,
@@ -700,28 +720,11 @@ body.skin-matrix .overlay-ascii-bg {
   display: flex !important;
   position: absolute;
   inset: 0;
-  z-index: 0; /* Se queda al fondo */
-  opacity: 0; /* Oculto por defecto */
+  z-index: 0;
+  opacity: 1;
 }
 
-/* 2. Cuando el menú está activo, aparece el ASCII con una transición */
-body.skin-distro-01 .playlist-overlay.active .overlay-ascii-bg,
-body.skin-distro-01 .modal-overlay.active .overlay-ascii-bg,
-body.skin-distro-02 .playlist-overlay.active .overlay-ascii-bg,
-body.skin-distro-02 .modal-overlay.active .overlay-ascii-bg,
-body.skin-christmas .playlist-overlay.active .overlay-ascii-bg,
-body.skin-christmas .modal-overlay.active .overlay-ascii-bg,
-body.skin-halloween .playlist-overlay.active .overlay-ascii-bg,
-body.skin-halloween .modal-overlay.active .overlay-ascii-bg,
-body.skin-cyberpunk .playlist-overlay.active .overlay-ascii-bg,
-body.skin-cyberpunk .modal-overlay.active .overlay-ascii-bg,
-body.skin-matrix .playlist-overlay.active .overlay-ascii-bg,
-body.skin-matrix .modal-overlay.active .overlay-ascii-bg {
-  opacity: 1 !important;
-  animation: overlayAsciiFadeIn 0.6s ease;
-}
-
-/* 3. Aseguramos que los textos, listas y botones estén POR ENCIMA del ASCII */
+/* 4. Asegurar que el contenido esté por encima del ASCII */
 body.skin-distro-01 .playlist-header, body.skin-distro-01 .playlist-tools, body.skin-distro-01 .playlist-list, body.skin-distro-01 .playlists-list, body.skin-distro-01 .settings-body,
 body.skin-distro-02 .playlist-header, body.skin-distro-02 .playlist-tools, body.skin-distro-02 .playlist-list, body.skin-distro-02 .playlists-list, body.skin-distro-02 .settings-body,
 body.skin-christmas .playlist-header, body.skin-christmas .playlist-tools, body.skin-christmas .playlist-list, body.skin-christmas .playlists-list, body.skin-christmas .settings-body,
@@ -732,36 +735,13 @@ body.skin-matrix .playlist-header, body.skin-matrix .playlist-tools, body.skin-m
   z-index: 2 !important;
 }
 
-/* 4. Damos un fondo semitransparente al contenido para que el ASCII se lea detrás */
-body.skin-distro-01 .playlist-overlay, body.skin-distro-01 .modal-overlay,
-body.skin-distro-02 .playlist-overlay, body.skin-distro-02 .modal-overlay,
-body.skin-christmas .playlist-overlay, body.skin-christmas .modal-overlay,
-body.skin-halloween .playlist-overlay, body.skin-halloween .modal-overlay,
-body.skin-cyberpunk .playlist-overlay, body.skin-cyberpunk .modal-overlay,
-body.skin-matrix .playlist-overlay, body.skin-matrix .modal-overlay {
-  background: rgba(5, 10, 6, 0.75) !important;
-}
-
-body.skin-distro-01 .playlist-overlay, body.skin-distro-01 .modal-overlay,
-body.skin-distro-02 .playlist-overlay, body.skin-distro-02 .modal-overlay { background: rgba(13, 17, 23, 0.75) !important; }
-
-/* 5. Aseguramos que el componente del ASCII fluya bien */
-.overlay-ascii-content {
-  font-family: 'JetBrains Mono', 'Share Tech Mono', 'Fira Code', 'Courier New', monospace;
-  font-size: 6px;
-  line-height: 1;
-  white-space: pre;
-  color: var(--accent);
-  opacity: 0.45;
-  margin: 0;
-  padding: 0;
-  max-width: 100%;
-  max-height: 100%;
-  overflow: hidden;
-  text-align: center;
-  text-shadow: 0 0 2px var(--accent), 0 0 4px var(--accent), 0 0 8px var(--accent), 0 0 16px var(--accent), 0 0 32px var(--glow-color), 0 0 48px var(--glow-color);
-  user-select: none;
-  pointer-events: none;
-  filter: brightness(1.2);
-  animation: neonPulse 4s ease-in-out infinite;
+/* 5. Arreglar el input de búsqueda para que no se vea blanco en iOS */
+body.skin-distro-01 .search-input, body.skin-distro-02 .search-input,
+body.skin-christmas .search-input, body.skin-halloween .search-input,
+body.skin-cyberpunk .search-input, body.skin-matrix .search-input {
+  background: #000 !important;
+  color: var(--accent) !important;
+  border: 1px solid var(--accent) !important;
+  -webkit-appearance: none;
+  appearance: none;
 }
