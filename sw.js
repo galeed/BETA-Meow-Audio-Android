@@ -1,5 +1,5 @@
 /* =========================================================
-   MEOW AUDIO APP — Service Worker v9.8.1
+   MEOW AUDIO APP — Service Worker v9.9
    Estrategia:
    - App shell (HTML/CSS/JS/iconos/fuentes): cache-first
    - Recursos externos (CDN): stale-while-revalidate
