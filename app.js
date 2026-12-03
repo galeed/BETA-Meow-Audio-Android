@@ -1202,3 +1202,59 @@ if (glitchToggle) {
     showToast(glitchEnabled ? '👾 Glitch activado' : '👾 Glitch desactivado');
   });
 }
+
+// ============================================================
+// MEOW AUDIO v10.1 — LÓGICA DE ASCII Y GLITCH
+// ============================================================
+const asciiToggle = document.getElementById('asciiToggle');
+const glitchToggle = document.getElementById('glitchToggle');
+
+// --- 1. Fondo ASCII ---
+let asciiEnabled = localStorage.getItem('meowAsciiEnabled') !== 'false'; // Por defecto ON
+
+function applyAsciiMode(enabled) {
+  if (enabled) {
+    document.body.classList.remove('no-ascii');
+    if (asciiToggle) asciiToggle.checked = true;
+  } else {
+    document.body.classList.add('no-ascii');
+    if (asciiToggle) asciiToggle.checked = false;
+  }
+  localStorage.setItem('meowAsciiEnabled', String(enabled));
+}
+
+if (asciiToggle) {
+  asciiToggle.checked = asciiEnabled;
+  applyAsciiMode(asciiEnabled);
+
+  asciiToggle.addEventListener('change', () => {
+    asciiEnabled = asciiToggle.checked;
+    applyAsciiMode(asciiEnabled);
+    showToast(asciiEnabled ? '🔠 Fondo ASCII activado' : '🔠 Fondo ASCII desactivado');
+  });
+}
+
+// --- 2. Efecto Glitch ---
+let glitchEnabled = localStorage.getItem('meowGlitchEnabled') === 'true'; // Por defecto OFF
+
+function applyGlitchMode(enabled) {
+  if (enabled) {
+    document.body.classList.add('glitch-active');
+    if (glitchToggle) glitchToggle.checked = true;
+  } else {
+    document.body.classList.remove('glitch-active');
+    if (glitchToggle) glitchToggle.checked = false;
+  }
+  localStorage.setItem('meowGlitchEnabled', String(enabled));
+}
+
+if (glitchToggle) {
+  glitchToggle.checked = glitchEnabled;
+  applyGlitchMode(glitchEnabled);
+
+  glitchToggle.addEventListener('change', () => {
+    glitchEnabled = glitchToggle.checked;
+    applyGlitchMode(glitchEnabled);
+    showToast(glitchEnabled ? '👾 Glitch activado' : '👾 Glitch desactivado');
+  });
+}
