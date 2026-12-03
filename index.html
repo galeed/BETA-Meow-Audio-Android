@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -18,31 +18,6 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Share+Tech+Mono&display=swap">
   <link rel="stylesheet" href="styles.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jsmediatags/3.9.5/jsmediatags.min.js" defer></script>
-  
-  <!-- FIX: Efecto Línea de TV Analógica para Cyberpunk 2077 -->
-  <style>
-    body.skin-cyber2077 .player-card {
-      position: relative;
-      overflow: hidden;
-    }
-    body.skin-cyber2077 .player-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; width: 100%; height: 3px;
-      background: #00ffcc;
-      box-shadow: 0 0 10px #00ffcc, 0 0 20px #ff00ff;
-      animation: scanline-tv 3s linear infinite;
-      pointer-events: none;
-      z-index: 100;
-      opacity: 0.7;
-    }
-    @keyframes scanline-tv {
-      0% { top: -5%; opacity: 0; }
-      10% { opacity: 1; }
-      90% { opacity: 1; }
-      100% { top: 105%; opacity: 0; }
-    }
-  </style>
 </head>
 <body class="skin-classic">
 
@@ -376,7 +351,7 @@
           <div class="settings-category-title">🐾 Acerca de</div>
 
           <div class="settings-item">
-            <div class="settings-title" id="versionTitle">MEOW AUDIO APP v10.1</div>
+            <div class="settings-title" id="versionTitle">MEOW AUDIO APP v10.2</div>
             <div class="settings-desc" id="versionDesc">Skins aislados + Menú Seasons + Dolby On + EQ Visual + Vinilo + Glitch.</div>
             
             <a href="https://github.com/galeed/BETA-Meow-Audio-Android" target="_blank" rel="noopener noreferrer" class="github-btn">
