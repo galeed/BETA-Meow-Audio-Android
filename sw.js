@@ -6,8 +6,8 @@
    - Audios locales: nunca se cachean (van por IndexedDB)
    ========================================================= */
 
-const CACHE_NAME = 'meow-audio-v10';
-const RUNTIME_CACHE = 'meow-runtime-v10';
+const CACHE_NAME = 'meow-audio-v10.1';
+const RUNTIME_CACHE = 'meow-runtime-v10.1';
 
 // Archivos del app shell que SIEMPRE deben estar disponibles offline
 const APP_SHELL = [
