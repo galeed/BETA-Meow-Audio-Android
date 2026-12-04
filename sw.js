@@ -1,13 +1,13 @@
 /* =========================================================
-   MEOW AUDIO APP — Service Worker v10
+   MEOW AUDIO APP — Service Worker v10.3
    Estrategia:
    - App shell (HTML/CSS/JS/iconos/fuentes): cache-first
    - Recursos externos (CDN): stale-while-revalidate
    - Audios locales: nunca se cachean (van por IndexedDB)
    ========================================================= */
 
-const CACHE_NAME = 'meow-audio-v10.1';
-const RUNTIME_CACHE = 'meow-runtime-v10.1';
+const CACHE_NAME = 'meow-audio-v10.3';
+const RUNTIME_CACHE = 'meow-runtime-v10.3';
 
 // Archivos del app shell que SIEMPRE deben estar disponibles offline
 const APP_SHELL = [
