@@ -1,5 +1,5 @@
 (/* ============================================================
-   MEOW AUDIO APP v10 — app.js (MASTER)
+   MEOW AUDIO APP v10.3 — app.js (MASTER)
    ============================================================ */
 
 'use strict';
@@ -1146,6 +1146,3 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 else initialize();
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {});
-
-
-
