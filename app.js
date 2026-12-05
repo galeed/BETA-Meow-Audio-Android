@@ -1,4 +1,4 @@
-(/* ============================================================
+/* ============================================================
    MEOW AUDIO APP v10.3 — app.js (MASTER)
    ============================================================ */
 
@@ -191,6 +191,10 @@ const sleepTimerStatus = document.getElementById('sleepTimerStatus');
 const btnCancelSleepTimer = document.getElementById('btnCancelSleepTimer');
 const dolbyOnSelect = document.getElementById('dolbyOnSelect');
 const vinylModeToggle = document.getElementById('vinylModeToggle');
+const asciiToggle = document.getElementById('asciiToggle');
+const glitchToggle = document.getElementById('glitchToggle');
+const matrixRainToggle = document.getElementById('matrixRainToggle');
+const matrixRainCanvas = document.getElementById('matrixRainCanvas');
 
 // ============================================================
 // ESTADO GLOBAL
@@ -242,6 +246,10 @@ let customEqGains = [0,0,0,0,0,0,0,0,0,0];
 let touchStartX = 0;
 let touchStartY = 0;
 let vinylModeEnabled = localStorage.getItem('meowVinylMode') !== 'false';
+let asciiEnabled = localStorage.getItem('meowAsciiEnabled') !== 'false';
+let glitchEnabled = localStorage.getItem('meowGlitchEnabled') === 'true';
+let matrixRainEnabled = localStorage.getItem('meowMatrixRainEnabled') === 'true';
+let matrixInterval = null;
 
 // ============================================================
 // INDEXEDDB
@@ -669,24 +677,24 @@ async function applySkin(skin, skipBoot = false) {
   else if (isEnteringSeason && !skipBoot) await playSeasonBoot(skin);
 
   const root = document.documentElement; ['--bg','--bg-main','--text','--accent','--accent-cyan','--audio-spec-color','--glow-color','--card-border','--card-bg','--text-muted'].forEach(p => root.style.removeProperty(p));
-  document.body.classList.remove('skin-classic','skin-tui','skin-distro-01','skin-distro-02','skin-christmas','skin-halloween','skin-cyberpunk','skin-matrix', 'skin-vaporwave', 'skin-gameboy', 'skin-cyber2077', 'skin-kawaii');
+  document.body.classList.remove('skin-classic','skin-tui','skin-distro-01','skin-distro-02','skin-christmas','skin-halloween','skin-cyberpunk','skin-matrix', 'skin-vaporwave', 'skin-gameboy', 'skin-cyber2077', 'skin-kawaii', 'skin-comic-color', 'skin-comic-bw', 'skin-neobrutalism');
   document.body.classList.add('skin-' + skin); localStorage.setItem('meowSkin', skin); if (skinSelect) skinSelect.value = skin;
   buildMenuItems(skin);
 
   if (skin === 'tui') {
     document.body.removeAttribute('data-distro'); const savedTheme = localStorage.getItem('meowTuiTheme') || 'green'; document.body.dataset.tuiTheme = savedTheme; headerTitle.textContent = '🎵 MEOW AUDIO APP';
-    avisoTitle.textContent = '> SISTEMA DE PRIVACIDAD'; avisoText.textContent = 'Todo el procesamiento de audio se realiza localmente.'; versionTitle.textContent = 'MEOW AUDIO APP // TUI v9.8'; versionDesc.textContent = 'Haz clic en el header para cambiar de tema.';
+    avisoTitle.textContent = '> SISTEMA DE PRIVACIDAD'; avisoText.textContent = 'Todo el procesamiento de audio se realiza localmente.'; versionTitle.textContent = 'MEOW AUDIO APP // TUI v10.3'; versionDesc.textContent = 'Haz clic en el header para cambiar de tema.';
     const theme = TUI_THEMES.find(t => t.id === savedTheme) || TUI_THEMES[0]; if (!savedTheme.startsWith('custom-')) metaThemeEl.content = theme.bg; markActiveMenuItem(); updateOverlayAscii('tui', null);
   } else if (isDistroSkin(skin)) {
     document.body.removeAttribute('data-tui-theme'); const savedDistro = localStorage.getItem('meowDistro') || (skin === 'distro-01' ? 'arch' : 'elementary'); document.body.dataset.distro = savedDistro;
-    headerTitle.textContent = '🎵 MEOW AUDIO APP'; avisoTitle.textContent = '> SISTEMA DE PRIVACIDAD'; avisoText.textContent = 'Todo el procesamiento de audio se realiza localmente.'; versionTitle.textContent = `MEOW AUDIO APP // ${skin === 'distro-01' ? '@distro_01' : '@distro_02'} v9.8`; versionDesc.textContent = 'Haz clic en el header para cambiar de distro.'; metaThemeEl.content = '#0d1117'; updateOverlayAscii(skin, savedDistro); markActiveMenuItem();
+    headerTitle.textContent = '🎵 MEOW AUDIO APP'; avisoTitle.textContent = '> SISTEMA DE PRIVACIDAD'; avisoText.textContent = 'Todo el procesamiento de audio se realiza localmente.'; versionTitle.textContent = `MEOW AUDIO APP // ${skin === 'distro-01' ? '@distro_01' : '@distro_02'} v10.3`; versionDesc.textContent = 'Haz clic en el header para cambiar de distro.'; metaThemeEl.content = '#0d1117'; updateOverlayAscii(skin, savedDistro); markActiveMenuItem();
   } else if (isSeasonSkin(skin)) {
     document.body.removeAttribute('data-tui-theme'); document.body.removeAttribute('data-distro'); const config = SEASONS_SKINS[skin];
-    headerTitle.textContent = `${config.emoji} MEOW AUDIO APP ▾`; avisoTitle.textContent = `> ${config.emoji} SISTEMA DE PRIVACIDAD`; versionTitle.textContent = `MEOW AUDIO APP // ${config.name} v9.8`; metaThemeEl.content = config.themeColor; updateOverlayAscii(skin, null); markActiveMenuItem();
+    headerTitle.textContent = `${config.emoji} MEOW AUDIO APP ▾`; avisoTitle.textContent = `> ${config.emoji} SISTEMA DE PRIVACIDAD`; versionTitle.textContent = `MEOW AUDIO APP // ${config.name} v10.3`; metaThemeEl.content = config.themeColor; updateOverlayAscii(skin, null); markActiveMenuItem();
   } else {
-    document.body.removeAttribute('data-tui-theme'); document.body.removeAttribute('data-distro'); headerTitle.textContent = '🐈 MEOW AUDIO APP 🐈'; avisoTitle.textContent = '🐾 Aviso Gatuno 🐾'; versionTitle.textContent = 'MEOW AUDIO APP v9.8'; metaThemeEl.content = '#0f1015'; updateOverlayAscii('classic', null);
+    document.body.removeAttribute('data-tui-theme'); document.body.removeAttribute('data-distro'); headerTitle.textContent = '🐈 MEOW AUDIO APP 🐈'; avisoTitle.textContent = '🐾 Aviso Gatuno 🐾'; versionTitle.textContent = 'MEOW AUDIO APP v10.3'; metaThemeEl.content = '#0f1015'; updateOverlayAscii('classic', null);
   }
-  playerHeader.classList.remove('menu-open'); if (skin === 'classic' || skin === 'vaporwave' || skin === 'kawaii' || skin === 'gameboy' || skin === 'cyber2077') applyVisualizerForClassic(); else applyVisualizerForTui(); setTimeout(() => { if (visualizerMode !== 'off' || lufsEnabled) drawVisualizer(); }, 100);
+  playerHeader.classList.remove('menu-open'); if (skin === 'classic' || skin === 'vaporwave' || skin === 'kawaii' || skin === 'gameboy' || skin === 'cyber2077' || skin === 'comic-color' || skin === 'comic-bw' || skin === 'neobrutalism') applyVisualizerForClassic(); else applyVisualizerForTui(); setTimeout(() => { if (visualizerMode !== 'off' || lufsEnabled) drawVisualizer(); }, 100);
 }
 
 if (skinSelect) skinSelect.addEventListener('change', () => applySkin(skinSelect.value));
@@ -703,6 +711,71 @@ function applyVinylMode(enabled) {
 if (vinylModeToggle) {
   vinylModeToggle.checked = vinylModeEnabled; applyVinylMode(vinylModeEnabled);
   vinylModeToggle.addEventListener('change', () => { vinylModeEnabled = vinylModeToggle.checked; applyVinylMode(vinylModeEnabled); showToast(vinylModeEnabled ? '💿 Modo Vinilo' : '🖼️ Modo Clásico'); });
+}
+
+// LÓGICA ASCII
+function applyAsciiMode(enabled) {
+  if (enabled) { document.body.classList.remove('no-ascii'); if (asciiToggle) asciiToggle.checked = true; }
+  else { document.body.classList.add('no-ascii'); if (asciiToggle) asciiToggle.checked = false; }
+  localStorage.setItem('meowAsciiEnabled', String(enabled));
+}
+if (asciiToggle) {
+  asciiToggle.checked = asciiEnabled; applyAsciiMode(asciiEnabled);
+  asciiToggle.addEventListener('change', () => { asciiEnabled = asciiToggle.checked; applyAsciiMode(asciiEnabled); showToast(asciiEnabled ? '🔠 ASCII activado' : '🔠 ASCII desactivado'); });
+}
+
+// LÓGICA GLITCH
+function applyGlitchMode(enabled) {
+  if (enabled) { document.body.classList.add('glitch-active'); if (glitchToggle) glitchToggle.checked = true; }
+  else { document.body.classList.remove('glitch-active'); if (glitchToggle) glitchToggle.checked = false; }
+  localStorage.setItem('meowGlitchEnabled', String(enabled));
+}
+if (glitchToggle) {
+  glitchToggle.checked = glitchEnabled; applyGlitchMode(glitchEnabled);
+  glitchToggle.addEventListener('change', () => { glitchEnabled = glitchToggle.checked; applyGlitchMode(glitchEnabled); showToast(glitchEnabled ? '👾 Glitch activado' : '👾 Glitch desactivado'); });
+}
+
+// LÓGICA LLUVIA DE MATRIX
+function startMatrixRain() {
+  if (!matrixRainCanvas) return;
+  matrixRainCanvas.style.display = 'block';
+  const ctx = matrixRainCanvas.getContext('2d');
+  const width = matrixRainCanvas.width = window.innerWidth;
+  const height = matrixRainCanvas.height = window.innerHeight;
+  const columns = Math.floor(width / 16);
+  const drops = Array(columns).fill(1);
+  const chars = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ'.split('');
+
+  function draw() {
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+    ctx.fillRect(0, 0, width, height);
+    ctx.fillStyle = '#0F0';
+    ctx.font = '16px monospace';
+
+    for (let i = 0; i < drops.length; i++) {
+      const text = chars[Math.floor(Math.random() * chars.length)];
+      ctx.fillText(text, i * 16, drops[i] * 16);
+      if (drops[i] * 16 > height && Math.random() > 0.975) drops[i] = 0;
+      drops[i]++;
+    }
+    matrixInterval = requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+function stopMatrixRain() {
+  if (matrixInterval) { cancelAnimationFrame(matrixInterval); matrixInterval = null; }
+  if (matrixRainCanvas) { matrixRainCanvas.style.display = 'none'; const ctx = matrixRainCanvas.getContext('2d'); ctx.clearRect(0, 0, matrixRainCanvas.width, matrixRainCanvas.height); }
+}
+
+function applyMatrixRainMode(enabled) {
+  if (enabled) { startMatrixRain(); if (matrixRainToggle) matrixRainToggle.checked = true; }
+  else { stopMatrixRain(); if (matrixRainToggle) matrixRainToggle.checked = false; }
+  localStorage.setItem('meowMatrixRainEnabled', String(enabled));
+}
+if (matrixRainToggle) {
+  matrixRainToggle.checked = matrixRainEnabled; applyMatrixRainMode(matrixRainEnabled);
+  matrixRainToggle.addEventListener('change', () => { matrixRainEnabled = matrixRainToggle.checked; applyMatrixRainMode(matrixRainEnabled); showToast(matrixRainEnabled ? '🟢 Lluvia de Matrix activada' : '🔴 Lluvia de Matrix desactivada'); });
 }
 
 if (playerHeader) {
@@ -1002,7 +1075,7 @@ document.addEventListener('keydown', (e) => {
     case 'ArrowDown': e.preventDefault(); mainAudio.volume = Math.max(0, mainAudio.volume - 0.1); break;
     case 'ArrowLeft': e.preventDefault(); mainAudio.currentTime = Math.max(0, mainAudio.currentTime - 5); break;
     case 'ArrowRight': e.preventDefault(); mainAudio.currentTime = Math.min(mainAudio.duration || 0, mainAudio.currentTime + 5); break;
-    case 'KeyS': { const skins = ['classic', 'tui', 'distro-01', 'distro-02', 'christmas', 'halloween', 'cyberpunk', 'matrix', 'vaporwave', 'gameboy', 'cyber2077', 'kawaii']; const current = localStorage.getItem('meowSkin') || 'classic'; applySkin(skins[(skins.indexOf(current) + 1) % skins.length]); break; }
+    case 'KeyS': { const skins = ['classic', 'tui', 'distro-01', 'distro-02', 'christmas', 'halloween', 'cyberpunk', 'matrix', 'vaporwave', 'gameboy', 'cyber2077', 'kawaii', 'comic-color', 'comic-bw', 'neobrutalism']; const current = localStorage.getItem('meowSkin') || 'classic'; applySkin(skins[(skins.indexOf(current) + 1) % skins.length]); break; }
   }
 });
 
@@ -1139,6 +1212,7 @@ async function initialize() {
   const savedTuiTheme = localStorage.getItem('meowTuiTheme') || 'green'; applyTuiTheme(savedTuiTheme);
   const savedDistro = localStorage.getItem('meowDistro') || 'arch'; applyDistro(savedDistro);
   const savedCrt = localStorage.getItem('meowCrt'); applyCrt(savedCrt !== 'false');
+  if (matrixRainToggle) { matrixRainToggle.checked = matrixRainEnabled; if (matrixRainEnabled) startMatrixRain(); }
   loadStoredTracksFromDB();
 }
 
