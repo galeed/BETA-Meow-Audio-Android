@@ -1,5 +1,5 @@
 /* ============================================================
-   MEOW AUDIO APP v10.2 — styles.css (MASTER FINAL)
+   MEOW AUDIO APP v10.3 — styles.css (MASTER FINAL)
    ============================================================ */
 
 /* ============================================================
@@ -117,9 +117,9 @@ body.skin-tui .player-header.menu-open .tui-theme-menu, body.skin-distro-01 .pla
 .tui-theme-item.active .tui-check { opacity: 1; }
 .tui-theme-item-custom { font-style: italic; }
 
-/* PORTADA Y VINILO (Ajuste de tamaño) */
-.cover-container { width: 100%; display: flex; justify-content: center; align-items: center; margin: 6px 0; flex-grow: 1; /* Hace que la portada ocupe el espacio sobrante */ position: relative; }
-.cover-art { width: 100%; max-width: 280px; /* Portada más grande */ aspect-ratio: 1 / 1; background: rgba(255, 255, 255, 0.1); border-radius: var(--cover-radius); object-fit: cover; display: block; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35); border: 1px solid rgba(255, 255, 255, 0.2); flex-shrink: 0; z-index: 2; transition: border-color 0.3s; }
+/* PORTADA Y VINILO */
+.cover-container { width: 100%; display: flex; justify-content: center; align-items: center; margin: 6px 0; flex-grow: 1; position: relative; }
+.cover-art { width: 100%; max-width: 280px; aspect-ratio: 1 / 1; background: rgba(255, 255, 255, 0.1); border-radius: var(--cover-radius); object-fit: cover; display: block; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35); border: 1px solid rgba(255, 255, 255, 0.2); flex-shrink: 0; z-index: 2; transition: border-color 0.3s; }
 body.skin-tui .cover-art, body.skin-distro-01 .cover-art, body.skin-distro-02 .cover-art { border: 2px solid var(--card-border); box-shadow: 0 0 20px var(--glow-color); filter: contrast(1.1) saturate(1.1); }
 body.skin-christmas .cover-art, body.skin-halloween .cover-art, body.skin-cyberpunk .cover-art, body.skin-matrix .cover-art { border: 2px solid var(--card-border); box-shadow: 0 0 20px var(--glow-color); }
 
@@ -150,7 +150,7 @@ body.skin-christmas .track-title, body.skin-halloween .track-title, body.skin-cy
 .track-album { font-size: 0.85rem; color: var(--text-muted); margin-top: 1px; opacity: 0.85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8); }
 .lufs-meter-badge { display: none; font-size: 0.72rem; font-weight: 700; color: #7bed9f; letter-spacing: 0.5px; margin-top: 3px; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9); }
 
-/* DISTROS SIZES FIX (Textos, dejando la portada grande) */
+/* DISTROS SIZES FIX */
 body.skin-distro-01 .track-info-container, body.skin-distro-02 .track-info-container { padding: 8px 6px !important; margin: 4px 0 !important; }
 body.skin-distro-01 .track-title, body.skin-distro-02 .track-title { font-size: 1.35rem !important; margin-bottom: 2px !important; letter-spacing: normal !important; }
 body.skin-distro-01 .track-artist, body.skin-distro-02 .track-artist { font-size: 0.98rem !important; opacity: 1 !important; }
@@ -168,7 +168,7 @@ body.skin-tui .audio-specs-badge.has-hires::before, body.skin-distro-01 .audio-s
 body.skin-tui .status-badge, body.skin-distro-01 .status-badge, body.skin-distro-02 .status-badge { text-shadow: var(--glow); }
 
 /* PROGRESO Y CONTROLES */
-.distro-zone { margin-top: 0 !important; /* Se quitó el auto para que flexbox lo maneje */ }
+.distro-zone { margin-top: 0 !important; }
 .progress-container { width: 100%; margin-bottom: 6px; flex-shrink: 0; position: relative; z-index: 3; }
 .seek-bar { width: 100%; -webkit-appearance: none; appearance: none; height: 5px; border-radius: 3px; background: rgba(255, 255, 255, 0.25); outline: none; cursor: pointer; }
 body.skin-tui .seek-bar, body.skin-distro-01 .seek-bar, body.skin-distro-02 .seek-bar { background: #000; border: 1px solid var(--card-border); border-radius: 0; height: 8px; }
@@ -385,9 +385,9 @@ body.dragging-active .player-card { border-color: var(--accent); box-shadow: 0 0
 /* ============================================================
    NUEVOS SKINS (AISLADOS)
    ============================================================ */
-body.skin-vaporwave, body.skin-kawaii, body.skin-gameboy, body.skin-cyber2077 { backdrop-filter: none !important; }
-body.skin-vaporwave .bg-blur, body.skin-kawaii .bg-blur, body.skin-gameboy .bg-blur, body.skin-cyber2077 .bg-blur { display: none !important; }
-body.skin-vaporwave #snowBg, body.skin-kawaii #snowBg, body.skin-gameboy #snowBg, body.skin-cyber2077 #snowBg, body.skin-vaporwave #matrixBg, body.skin-kawaii #matrixBg, body.skin-gameboy #matrixBg, body.skin-cyber2077 #matrixBg, body.skin-vaporwave #batsBg, body.skin-kawaii #batsBg, body.skin-gameboy #batsBg, body.skin-cyber2077 #batsBg, body.skin-vaporwave #cyberBg, body.skin-kawaii #cyberBg, body.skin-gameboy #cyberBg, body.skin-cyber2077 #cyberBg { display: none !important; }
+body.skin-vaporwave, body.skin-kawaii, body.skin-gameboy, body.skin-cyber2077, body.skin-comic-color, body.skin-comic-bw, body.skin-neobrutalism { backdrop-filter: none !important; }
+body.skin-vaporwave .bg-blur, body.skin-kawaii .bg-blur, body.skin-gameboy .bg-blur, body.skin-cyber2077 .bg-blur, body.skin-comic-color .bg-blur, body.skin-comic-bw .bg-blur, body.skin-neobrutalism .bg-blur { display: none !important; }
+body.skin-vaporwave #snowBg, body.skin-kawaii #snowBg, body.skin-gameboy #snowBg, body.skin-cyber2077 #snowBg, body.skin-comic-color #snowBg, body.skin-comic-bw #snowBg, body.skin-neobrutalism #snowBg, body.skin-vaporwave #matrixBg, body.skin-kawaii #matrixBg, body.skin-gameboy #matrixBg, body.skin-cyber2077 #matrixBg, body.skin-comic-color #matrixBg, body.skin-comic-bw #matrixBg, body.skin-neobrutalism #matrixBg, body.skin-vaporwave #batsBg, body.skin-kawaii #batsBg, body.skin-gameboy #batsBg, body.skin-cyber2077 #batsBg, body.skin-comic-color #batsBg, body.skin-comic-bw #batsBg, body.skin-neobrutalism #batsBg, body.skin-vaporwave #cyberBg, body.skin-kawaii #cyberBg, body.skin-gameboy #cyberBg, body.skin-cyber2077 #cyberBg, body.skin-comic-color #cyberBg, body.skin-comic-bw #cyberBg, body.skin-neobrutalism #cyberBg { display: none !important; }
 
 body.skin-vaporwave { background: linear-gradient(135deg, #ff71ce, #01cdfe) !important; }
 body.skin-vaporwave .player-card, body.skin-vaporwave .bottom-nav { background: rgba(255,255,255,0.4) !important; border: 2px solid #b967ff !important; border-radius: 16px !important; box-shadow: 0 0 20px rgba(185,103,255,0.5) !important; }
@@ -421,10 +421,45 @@ body.skin-cyber2077 .track-artist, body.skin-cyber2077 .track-album, body.skin-c
 body.skin-cyber2077 .btn-play { background: transparent !important; color: #00ffcc !important; border: 2px solid #00ffcc !important; border-radius: 0 !important; }
 body.skin-cyber2077 .icon-action-btn { background: #000 !important; color: #ff00ff !important; border: 1px solid #ff00ff !important; border-radius: 0 !important; }
 
-/* EFECTO LÍNEA DE TV (CYBERPUNK 2077) */
-body.skin-cyber2077 .player-card { position: relative; overflow: hidden; }
-body.skin-cyber2077 .player-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: #00ffcc; box-shadow: 0 0 10px #00ffcc, 0 0 20px #ff00ff; animation: scanline-tv 3s linear infinite; pointer-events: none; z-index: 100; opacity: 0.7; }
-@keyframes scanline-tv { 0% { top: -5%; opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { top: 105%; opacity: 0; } }
+/* --- NUEVOS SKINS: COMIC Y NEOBRUTALISM --- */
+
+body.skin-comic-color { --font-family: 'Bangers', 'Comic Sans MS', cursive, sans-serif; --card-radius: 0px; --cover-radius: 0px; --nav-radius: 0px; --btn-radius: 0px; --card-blur: none; --header-letter-spacing: 2px; --header-transform: uppercase; --bg: #fff8e7; --card-bg: #ffffff; --card-border: #000000; --accent: #ff0000; --accent-cyan: #0000ff; --text: #000000; --text-muted: #333333; --audio-spec-color: #0000ff; --glow: none; --glow-color: rgba(255,0,0,0.5); --bg-main: #fff8e7; }
+body.skin-comic-color .player-card { border: 4px solid #000; box-shadow: 8px 8px 0 #000; }
+body.skin-comic-color .bottom-nav { border: 4px solid #000; box-shadow: 4px 4px 0 #000; background: #fff; }
+body.skin-comic-color .header-title { color: #ff0000; text-shadow: 2px 2px 0 #000; }
+body.skin-comic-color .track-title { color: #0000ff; text-shadow: 1px 1px 0 #000; }
+body.skin-comic-color .btn-play { border: 3px solid #000; box-shadow: 4px 4px 0 #000; background: #ff0000; color: #fff; }
+body.skin-comic-color .icon-action-btn { border: 3px solid #000; box-shadow: 3px 3px 0 #000; background: #fff; color: #000; }
+body.skin-comic-color .nav-btn.active { color: #ff0000; }
+
+body.skin-comic-bw { --font-family: 'Bangers', 'Comic Sans MS', cursive, sans-serif; --card-radius: 0px; --cover-radius: 0px; --nav-radius: 0px; --btn-radius: 0px; --card-blur: none; --header-letter-spacing: 2px; --header-transform: uppercase; --bg: #ffffff; --card-bg: #ffffff; --card-border: #000000; --accent: #000000; --accent-cyan: #000000; --text: #000000; --text-muted: #000000; --audio-spec-color: #000000; --glow: none; --glow-color: rgba(0,0,0,0.5); --bg-main: #ffffff; }
+body.skin-comic-bw .player-card { border: 4px solid #000; box-shadow: 8px 8px 0 #000; background: #fff; }
+body.skin-comic-bw .bottom-nav { border: 4px solid #000; box-shadow: 4px 4px 0 #000; background: #fff; }
+body.skin-comic-bw .header-title, body.skin-comic-bw .track-title { color: #000; text-shadow: 1px 1px 0 #000; }
+body.skin-comic-bw .btn-play { border: 3px solid #000; box-shadow: 4px 4px 0 #000; background: #000; color: #fff; }
+body.skin-comic-bw .icon-action-btn { border: 3px solid #000; box-shadow: 3px 3px 0 #000; background: #fff; color: #000; }
+body.skin-comic-bw .nav-btn.active { color: #000; }
+
+body.skin-neobrutalism { --font-family: 'Arial', sans-serif; --card-radius: 0px; --cover-radius: 0px; --nav-radius: 0px; --btn-radius: 0px; --card-blur: none; --header-letter-spacing: 0px; --header-transform: none; --bg: #f0f0f0; --card-bg: #ffffff; --card-border: #000000; --accent: #ffde00; --accent-cyan: #00ffff; --text: #000000; --text-muted: #333333; --audio-spec-color: #ff0000; --glow: none; --glow-color: rgba(0,0,0,0.5); --bg-main: #f0f0f0; }
+body.skin-neobrutalism .player-card { border: 4px solid #000; box-shadow: 8px 8px 0 #000; }
+body.skin-neobrutalism .bottom-nav { border: 4px solid #000; box-shadow: 4px 4px 0 #000; background: #fff; }
+body.skin-neobrutalism .header-title { color: #000; }
+body.skin-neobrutalism .track-title { color: #000; }
+body.skin-neobrutalism .btn-play { border: 3px solid #000; box-shadow: 4px 4px 0 #000; background: #ffde00; color: #000; }
+body.skin-neobrutalism .icon-action-btn { border: 3px solid #000; box-shadow: 3px 3px 0 #000; background: #fff; color: #000; }
+body.skin-neobrutalism .nav-btn.active { color: #000; }
+
+/* ============================================================
+   LLUVIA DE MATRIX (CANVAS)
+   ============================================================ */
+#matrixRainCanvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  pointer-events: none;
+  z-index: 9997;
+  opacity: 0.8;
+}
 
 /* ============================================================
    ANIMACIONES SEASONS
