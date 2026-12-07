@@ -735,3 +735,10 @@ body.dynamic-color-active .player-card { border-color: var(--dynamic-accent, var
 body.dynamic-color-active .btn-play { background: var(--dynamic-accent, var(--accent)) !important; color: #000 !important; }
 body.dynamic-color-active .audio-specs-badge { color: var(--dynamic-accent, var(--accent)) !important; }
 body.dynamic-color-active .seek-bar::-webkit-slider-thumb { background: var(--dynamic-accent, var(--accent)) !important; box-shadow: 0 0 10px var(--dynamic-accent, var(--accent)) !important; }
+
+/* ============================================================
+   FIX v10.7 — ESTILOS ID3 EDITOR
+   ============================================================ */
+#id3EditorOverlay .modal-input { margin-bottom: 10px; }
+#id3EditorOverlay label { display: block; margin-top: 10px; margin-bottom: 2px; font-size: 0.8rem; }
+#btnShowHistory { background: rgba(255, 255, 255, 0.15); border: 1px solid var(--accent); color: var(--accent); }
