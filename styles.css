@@ -1,9 +1,9 @@
 /* ============================================================
-   MEOW AUDIO APP v10.3 — styles.css (MASTER FINAL)
+   MEOW AUDIO APP v10.4 — styles.css (MASTER DEFINITIVO)
    ============================================================ */
 
 /* ============================================================
-   🎨 VARIABLES BASE Y SKINS ORIGINALES
+   1. VARIABLES BASE
    ============================================================ */
 :root {
   --bg: #0f1015; --card-bg: rgba(255, 255, 255, 0.15); --card-border: rgba(255, 255, 255, 0.25);
@@ -15,10 +15,12 @@
   --glow: none; --glow-color: rgba(255, 71, 87, 0.25); --bg-main: #0f1015;
 }
 
+/* ============================================================
+   2. DEFINICIÓN DE SKINS (VARIABLES)
+   ============================================================ */
 body.skin-classic { --bg: #0f1015; --card-bg: rgba(255, 255, 255, 0.15); --card-border: rgba(255, 255, 255, 0.25); --accent: #ff4757; --accent-cyan: #00ffcc; --text: #ffffff; --text-muted: rgba(255, 255, 255, 0.75); --audio-spec-color: #8ab4f8; --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; --card-radius: 28px; --cover-radius: 0px; --nav-radius: 20px; --btn-radius: 50%; --card-blur: blur(25px) saturate(160%); --card-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.3); --nav-shadow: 0 10px 30px rgba(0, 0, 0, 0.4); --header-letter-spacing: 1px; --header-transform: uppercase; --glow: none; --glow-color: rgba(255, 71, 87, 0.25); --bg-main: #0f1015; }
 
 body.skin-tui { --font-family: 'JetBrains Mono', 'Share Tech Mono', 'Courier New', monospace; --card-radius: 2px; --cover-radius: 0px; --nav-radius: 0px; --btn-radius: 0px; --card-blur: none; --card-shadow: 0 0 30px var(--glow-color), inset 0 0 20px rgba(0, 255, 102, 0.05); --nav-shadow: 0 0 20px var(--glow-color); --header-letter-spacing: 2px; --header-transform: uppercase; --glow: 0 0 10px var(--accent); }
-
 body.skin-tui[data-tui-theme="green"] { --bg: #0a120b; --card-bg: #0d1a0e; --card-border: #00441b; --accent: #00ff66; --accent-cyan: #00ffcc; --text: #00ff66; --text-muted: #00aa44; --audio-spec-color: #00ffcc; --glow-color: rgba(0, 255, 102, 0.5); --bg-main: #0a120b; }
 body.skin-tui[data-tui-theme="amber"] { --bg: #140d04; --card-bg: #1d1306; --card-border: #4a3200; --accent: #ffb000; --accent-cyan: #ffcc00; --text: #ffb000; --text-muted: #b37b00; --audio-spec-color: #ffcc00; --glow-color: rgba(255, 176, 0, 0.5); --bg-main: #140d04; }
 body.skin-tui[data-tui-theme="cyan"] { --bg: #051014; --card-bg: #091920; --card-border: #003d47; --accent: #00f0ff; --accent-cyan: #ff007f; --text: #00f0ff; --text-muted: #009cb3; --audio-spec-color: #ff007f; --glow-color: rgba(0, 240, 255, 0.5); --bg-main: #051014; }
@@ -27,7 +29,6 @@ body.skin-tui[data-tui-theme="mono"] { --bg: #0f0f0f; --card-bg: #191919; --card
 body.skin-tui[data-tui-theme="cappuccino"] { --bg: #1b1411; --card-bg: #251c18; --card-border: #4a352c; --accent: #e69a58; --accent-cyan: #f5e6d3; --text: #f5e6d3; --text-muted: #a88e79; --audio-spec-color: #e69a58; --glow-color: rgba(230, 154, 88, 0.5); --bg-main: #1b1411; }
 
 body.skin-distro-01, body.skin-distro-02 { --font-family: 'JetBrains Mono', 'Share Tech Mono', 'Courier New', monospace; --card-radius: 2px; --cover-radius: 0px; --nav-radius: 0px; --btn-radius: 0px; --card-blur: none; --header-letter-spacing: 2px; --header-transform: uppercase; --glow: 0 0 10px var(--accent); --bg-main: #0d1117; --card-bg: #10161c; --card-border: #21262d; --card-shadow: 0 0 30px var(--glow-color), inset 0 0 20px rgba(255, 255, 255, 0.03); --nav-shadow: 0 0 20px var(--glow-color); }
-
 body.skin-distro-01[data-distro="arch"] { --accent: #1793d1; --accent-cyan: #33a1dd; --text: #1793d1; --text-muted: #5a7a8c; --audio-spec-color: #33a1dd; --glow-color: rgba(23, 147, 209, 0.5); }
 body.skin-distro-01[data-distro="ubuntu"] { --accent: #e95420; --accent-cyan: #ff7a4a; --text: #e95420; --text-muted: #8a5c4a; --audio-spec-color: #ff7a4a; --glow-color: rgba(233, 84, 32, 0.5); }
 body.skin-distro-01[data-distro="debian"] { --accent: #d70a53; --accent-cyan: #ff3a7a; --text: #d70a53; --text-muted: #7a4a60; --audio-spec-color: #ff3a7a; --glow-color: rgba(215, 10, 83, 0.5); }
@@ -41,7 +42,6 @@ body.skin-distro-01[data-distro="kali"] { --accent: #557c94; --accent-cyan: #7aa
 body.skin-distro-01[data-distro="void"] { --accent: #478061; --accent-cyan: #6ba383; --text: #478061; --text-muted: #4a6656; --audio-spec-color: #6ba383; --glow-color: rgba(71, 128, 97, 0.5); }
 body.skin-distro-01[data-distro="nixos"] { --accent: #5277c3; --accent-cyan: #7a9ad8; --text: #5277c3; --text-muted: #526a8c; --audio-spec-color: #7a9ad8; --glow-color: rgba(82, 119, 195, 0.5); }
 body.skin-distro-01[data-distro="popos"] { --accent: #48b9c7; --accent-cyan: #70d1dd; --text: #48b9c7; --text-muted: #4a7a82; --audio-spec-color: #70d1dd; --glow-color: rgba(72, 185, 199, 0.5); }
-
 body.skin-distro-02[data-distro="elementary"] { --accent: #64baff; --accent-cyan: #8acbff; --text: #64baff; --text-muted: #5a7a9c; --audio-spec-color: #8acbff; --glow-color: rgba(100, 186, 255, 0.5); }
 body.skin-distro-02[data-distro="cachyos"] { --accent: #00aaff; --accent-cyan: #33bbff; --text: #00aaff; --text-muted: #4a7a9c; --audio-spec-color: #33bbff; --glow-color: rgba(0, 170, 255, 0.5); }
 body.skin-distro-02[data-distro="endeavouros"] { --accent: #7f3fbf; --accent-cyan: #a070d0; --text: #7f3fbf; --text-muted: #6a5a8c; --audio-spec-color: #a070d0; --glow-color: rgba(127, 63, 191, 0.55); }
@@ -62,7 +62,93 @@ body.skin-cyberpunk { --bg: #050014; --bg-main: #050014; --card-bg: rgba(10, 0, 
 body.skin-matrix { --bg: #000000; --bg-main: #000000; --card-bg: rgba(0, 10, 0, 0.85); --card-border: #00ff41; --accent: #00ff41; --accent-cyan: #00ff9d; --text: #00ff41; --text-muted: #009933; --audio-spec-color: #00ff9d; --font-family: 'JetBrains Mono', monospace; --card-radius: 2px; --cover-radius: 0px; --nav-radius: 2px; --btn-radius: 0px; --card-blur: blur(10px) saturate(160%); --card-shadow: 0 0 30px rgba(0, 255, 65, 0.5); --nav-shadow: 0 0 20px rgba(0, 255, 65, 0.5); --header-letter-spacing: 2px; --header-transform: uppercase; --glow: 0 0 10px var(--accent); --glow-color: rgba(0, 255, 65, 0.6); }
 
 /* ============================================================
-   BASE Y LAYOUT
+   3. SKINS ESPECIALES (AISLADOS TOTALMENTE)
+   ============================================================ */
+/* Base reset para skins especiales */
+body.skin-vaporwave *, body.skin-kawaii *, body.skin-gameboy *, body.skin-cyber2077 *, body.skin-comic-color *, body.skin-comic-bw *, body.skin-neobrutalism * { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+body.skin-vaporwave .bg-blur, body.skin-kawaii .bg-blur, body.skin-gameboy .bg-blur, body.skin-cyber2077 .bg-blur, body.skin-comic-color .bg-blur, body.skin-comic-bw .bg-blur, body.skin-neobrutalism .bg-blur,
+body.skin-vaporwave .season-bg, body.skin-kawaii .season-bg, body.skin-gameboy .season-bg, body.skin-cyber2077 .season-bg, body.skin-comic-color .season-bg, body.skin-comic-bw .season-bg, body.skin-neobrutalism .season-bg { display: none !important; }
+
+/* VAPORWAVE */
+body.skin-vaporwave { background: linear-gradient(135deg, #ff71ce, #01cdfe) !important; }
+body.skin-vaporwave .player-card, body.skin-vaporwave .bottom-nav { background: rgba(255,255,255,0.4) !important; border: 2px solid #b967ff !important; border-radius: 16px !important; box-shadow: 0 0 20px rgba(185,103,255,0.5) !important; }
+body.skin-vaporwave .header-title, body.skin-vaporwave .track-title { color: #fff !important; text-shadow: 1px 1px 2px #000 !important; }
+body.skin-vaporwave .track-artist, body.skin-vaporwave .track-album, body.skin-vaporwave .audio-specs-badge { color: #fff !important; }
+body.skin-vaporwave .btn-play { background: #fffb96 !important; color: #ff71ce !important; border: 2px solid #ff71ce !important; }
+body.skin-vaporwave .nav-btn.active { color: #fffb96 !important; text-shadow: 0 0 5px #fffb96 !important; }
+
+/* KAWAII */
+body.skin-kawaii { background: #ffe6f0 !important; }
+body.skin-kawaii .player-card, body.skin-kawaii .bottom-nav { background: #fff !important; border: 3px solid #ffb3d9 !important; border-radius: 28px !important; box-shadow: 0 8px 25px rgba(255,107,157,0.2) !important; }
+body.skin-kawaii .header-title, body.skin-kawaii .track-title { color: #ff6b9d !important; }
+body.skin-kawaii .track-artist, body.skin-kawaii .track-album, body.skin-kawaii .audio-specs-badge, body.skin-kawaii .status-badge { color: #a29bfe !important; }
+body.skin-kawaii .btn-play { background: #ff6b9d !important; color: #fff !important; border: none !important; }
+body.skin-kawaii .icon-action-btn { background: #f0e6ff !important; color: #ff6b9d !important; border: 2px solid #ffb3d9 !important; }
+body.skin-kawaii .nav-btn { color: #a29bfe !important; }
+body.skin-kawaii .nav-btn.active { color: #ff6b9d !important; }
+
+/* GAMEBOY */
+body.skin-gameboy { background: #8bac0f !important; }
+body.skin-gameboy .player-card, body.skin-gameboy .bottom-nav { background: #9bbc0f !important; border: 4px solid #0f380f !important; border-radius: 0 !important; box-shadow: 6px 6px 0 #0f380f, inset 2px 2px 0 #c4d647 !important; }
+body.skin-gameboy .header-title, body.skin-gameboy .track-title { color: #0f380f !important; }
+body.skin-gameboy .track-artist, body.skin-gameboy .track-album, body.skin-gameboy .audio-specs-badge, body.skin-gameboy .status-badge { color: #306230 !important; }
+body.skin-gameboy .btn-play { background: #0f380f !important; color: #9bbc0f !important; border-radius: 0 !important; }
+body.skin-gameboy .icon-action-btn { background: #8bac0f !important; color: #0f380f !important; border: 2px solid #0f380f !important; border-radius: 0 !important; box-shadow: 2px 2px 0 #0f380f !important; }
+body.skin-gameboy .nav-btn { color: #306230 !important; }
+body.skin-gameboy .nav-btn.active { color: #0f380f !important; }
+
+/* CYBERPUNK 2077 */
+body.skin-cyber2077 { background: #000 !important; }
+body.skin-cyber2077 .player-card, body.skin-cyber2077 .bottom-nav { background: rgba(5,5,5,0.9) !important; border: 2px solid #00ffcc !important; border-radius: 0 !important; box-shadow: 0 0 20px rgba(0,255,204,0.4) !important; }
+body.skin-cyber2077 .header-title, body.skin-cyber2077 .track-title { color: #00ffcc !important; font-family: 'Share Tech Mono', monospace !important; }
+body.skin-cyber2077 .track-artist, body.skin-cyber2077 .track-album, body.skin-cyber2077 .audio-specs-badge, body.skin-cyber2077 .status-badge { color: #ff00ff !important; }
+body.skin-cyber2077 .btn-play { background: transparent !important; color: #00ffcc !important; border: 2px solid #00ffcc !important; border-radius: 0 !important; }
+body.skin-cyber2077 .icon-action-btn { background: #000 !important; color: #ff00ff !important; border: 1px solid #ff00ff !important; border-radius: 0 !important; }
+body.skin-cyber2077 .player-card { position: relative; overflow: hidden; }
+body.skin-cyber2077 .player-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: #00ffcc; box-shadow: 0 0 10px #00ffcc, 0 0 20px #ff00ff; animation: scanline-tv 3s linear infinite; pointer-events: none; z-index: 100; opacity: 0.7; }
+
+/* CÓMIC A COLOR */
+body.skin-comic-color { --bg: #fff8e7; --bg-main: #fff8e7; --card-bg: #ffffff; --card-border: #000000; --accent: #ff0000; --accent-cyan: #0000ff; --text: #000000; --text-muted: #333333; --audio-spec-color: #0000ff; --font-family: 'Bangers', 'Comic Sans MS', cursive, sans-serif; --card-radius: 0px; --cover-radius: 0px; --nav-radius: 0px; --btn-radius: 0px; --card-blur: none; --card-shadow: 8px 8px 0px #000000; --nav-shadow: 4px 4px 0px #000000; --header-letter-spacing: 1px; --header-transform: uppercase; --glow: none; --glow-color: transparent; background: #fff8e7 !important; }
+body.skin-comic-color .player-card { border: 4px solid #000 !important; background: #fff !important; box-shadow: 8px 8px 0 #000 !important; border-radius: 0 !important; }
+body.skin-comic-color .bottom-nav { border: 4px solid #000 !important; background: #fff !important; box-shadow: 4px 4px 0 #000 !important; border-radius: 0 !important; }
+body.skin-comic-color .header-title { color: #ff0000 !important; text-shadow: 2px 2px 0 #000 !important; font-weight: 900 !important; }
+body.skin-comic-color .track-title { color: #0000ff !important; text-shadow: 1px 1px 0 #000 !important; font-weight: 900 !important; }
+body.skin-comic-color .track-artist, body.skin-comic-color .track-album, body.skin-comic-color .audio-specs-badge, body.skin-comic-color .status-badge { color: #000 !important; text-shadow: none !important; }
+body.skin-comic-color .track-info-container { background: #fff !important; border: 3px solid #000 !important; border-radius: 0 !important; }
+body.skin-comic-color .btn-play { border: 3px solid #000 !important; box-shadow: 4px 4px 0 #000 !important; background: #ff0000 !important; color: #fff !important; border-radius: 0 !important; }
+body.skin-comic-color .icon-action-btn { border: 3px solid #000 !important; box-shadow: 3px 3px 0 #000 !important; background: #fff !important; color: #000 !important; border-radius: 0 !important; }
+body.skin-comic-color .nav-btn.active { color: #ff0000 !important; transform: scale(1.2) translateY(-2px) !important; }
+body.skin-comic-color .seek-bar { background: #000 !important; border-radius: 0 !important; height: 6px !important; }
+body.skin-comic-color .seek-bar::-webkit-slider-thumb { background: #ff0000 !important; border: 2px solid #000 !important; border-radius: 0 !important; width: 16px !important; height: 16px !important; }
+
+/* CÓMIC BLANCO Y NEGRO */
+body.skin-comic-bw { --bg: #ffffff; --bg-main: #ffffff; --card-bg: #ffffff; --card-border: #000000; --accent: #000000; --accent-cyan: #000000; --text: #000000; --text-muted: #333333; --audio-spec-color: #000000; --font-family: 'Bangers', 'Comic Sans MS', cursive, sans-serif; --card-radius: 0px; --cover-radius: 0px; --nav-radius: 0px; --btn-radius: 0px; --card-blur: none; --card-shadow: 8px 8px 0px #000000; --nav-shadow: 4px 4px 0px #000000; --header-letter-spacing: 1px; --header-transform: uppercase; --glow: none; --glow-color: transparent; background: #ffffff !important; }
+body.skin-comic-bw .player-card { border: 4px solid #000 !important; background: #fff !important; box-shadow: 8px 8px 0 #000 !important; border-radius: 0 !important; }
+body.skin-comic-bw .bottom-nav { border: 4px solid #000 !important; background: #fff !important; box-shadow: 4px 4px 0 #000 !important; border-radius: 0 !important; }
+body.skin-comic-bw .header-title, body.skin-comic-bw .track-title { color: #000 !important; text-shadow: 2px 2px 0 #ccc !important; font-weight: 900 !important; }
+body.skin-comic-bw .track-artist, body.skin-comic-bw .track-album, body.skin-comic-bw .audio-specs-badge, body.skin-comic-bw .status-badge { color: #000 !important; }
+body.skin-comic-bw .track-info-container { background: #fff !important; border: 3px solid #000 !important; border-radius: 0 !important; }
+body.skin-comic-bw .btn-play { border: 3px solid #000 !important; box-shadow: 4px 4px 0 #000 !important; background: #000 !important; color: #fff !important; border-radius: 0 !important; }
+body.skin-comic-bw .icon-action-btn { border: 3px solid #000 !important; box-shadow: 3px 3px 0 #000 !important; background: #fff !important; color: #000 !important; border-radius: 0 !important; }
+body.skin-comic-bw .nav-btn.active { color: #000 !important; transform: scale(1.2) translateY(-2px) !important; }
+body.skin-comic-bw .seek-bar { background: #000 !important; border-radius: 0 !important; height: 6px !important; }
+body.skin-comic-bw .seek-bar::-webkit-slider-thumb { background: #fff !important; border: 2px solid #000 !important; border-radius: 0 !important; width: 16px !important; height: 16px !important; }
+
+/* NEOBRUTALISMO */
+body.skin-neobrutalism { --bg: #f0f0f0; --bg-main: #f0f0f0; --card-bg: #ffffff; --card-border: #000000; --accent: #ffde00; --accent-cyan: #00ffff; --text: #000000; --text-muted: #333333; --audio-spec-color: #ff0000; --font-family: 'Arial', 'Helvetica', sans-serif; --card-radius: 0px; --cover-radius: 0px; --nav-radius: 0px; --btn-radius: 0px; --card-blur: none; --card-shadow: 8px 8px 0px #000000; --nav-shadow: 4px 4px 0px #000000; --header-letter-spacing: 0px; --header-transform: none; --glow: none; --glow-color: transparent; background: #f0f0f0 !important; }
+body.skin-neobrutalism .player-card { border: 4px solid #000 !important; background: #fff !important; box-shadow: 8px 8px 0 #000 !important; border-radius: 0 !important; }
+body.skin-neobrutalism .bottom-nav { border: 4px solid #000 !important; background: #fff !important; box-shadow: 4px 4px 0 #000 !important; border-radius: 0 !important; }
+body.skin-neobrutalism .header-title, body.skin-neobrutalism .track-title { color: #000 !important; font-weight: 900 !important; text-shadow: none !important; }
+body.skin-neobrutalism .track-artist, body.skin-neobrutalism .track-album, body.skin-neobrutalism .audio-specs-badge, body.skin-neobrutalism .status-badge { color: #000 !important; }
+body.skin-neobrutalism .track-info-container { background: #f0f0f0 !important; border: 3px solid #000 !important; border-radius: 0 !important; }
+body.skin-neobrutalism .btn-play { border: 3px solid #000 !important; box-shadow: 4px 4px 0 #000 !important; background: #ffde00 !important; color: #000 !important; border-radius: 0 !important; }
+body.skin-neobrutalism .icon-action-btn { border: 3px solid #000 !important; box-shadow: 3px 3px 0 #000 !important; background: #fff !important; color: #000 !important; border-radius: 0 !important; }
+body.skin-neobrutalism .nav-btn.active { color: #000 !important; background: #ffde00 !important; border: 2px solid #000 !important; transform: scale(1.1) !important; }
+body.skin-neobrutalism .seek-bar { background: #000 !important; border-radius: 0 !important; height: 6px !important; }
+body.skin-neobrutalism .seek-bar::-webkit-slider-thumb { background: #ffde00 !important; border: 2px solid #000 !important; border-radius: 0 !important; width: 16px !important; height: 16px !important; }
+
+/* ============================================================
+   4. LAYOUT BASE Y ESTRUCTURA
    ============================================================ */
 * { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--font-family); -webkit-tap-highlight-color: transparent; }
 html, body { width: 100%; height: 100%; height: 100dvh; position: fixed; top: 0; left: 0; overflow: hidden; background-color: var(--bg); transition: background-color 0.4s ease; }
@@ -71,15 +157,15 @@ body { display: flex; justify-content: center; align-items: center; color: var(-
 body.skin-tui { animation: crtFlicker 0.15s infinite; }
 @keyframes crtFlicker { 0% { opacity: 0.995; } 50% { opacity: 1; } 52% { opacity: 0.97; } 54% { opacity: 1; } 80% { opacity: 0.99; } 100% { opacity: 1; } }
 
+/* CRT Overlay */
 .crt-overlay { position: fixed; inset: 0; pointer-events: none; z-index: 9998; background: linear-gradient(rgba(18,16,16,0) 50%, rgba(0,0,0,0.55) 50%), linear-gradient(90deg, rgba(255,0,0,0.05), rgba(0,255,0,0.02), rgba(0,0,255,0.05)); background-size: 100% 4px, 6px 100%; opacity: 0; transition: opacity 0.3s; display: none; }
 body.skin-tui .crt-overlay, body.skin-distro-01 .crt-overlay, body.skin-distro-02 .crt-overlay, body.skin-christmas .crt-overlay, body.skin-halloween .crt-overlay, body.skin-cyberpunk .crt-overlay, body.skin-matrix .crt-overlay { display: block; opacity: 0.18; }
 body.crt-off .crt-overlay { opacity: 0 !important; }
-
 .vignette { position: fixed; inset: 0; pointer-events: none; z-index: 9997; box-shadow: inset 0 0 120px rgba(0,0,0,0); transition: box-shadow 0.3s; display: none; }
 body.skin-tui .vignette, body.skin-distro-01 .vignette, body.skin-distro-02 .vignette, body.skin-christmas .vignette, body.skin-halloween .vignette, body.skin-cyberpunk .vignette, body.skin-matrix .vignette { display: block; box-shadow: inset 0 0 120px rgba(0,0,0,0.65); }
 body.crt-off .vignette { box-shadow: inset 0 0 120px rgba(0,0,0,0) !important; }
 
-/* APP CONTAINER */
+/* App Container (Isla Flotante) */
 .app-container { width: 100%; max-width: 380px; height: 100%; max-height: 100dvh; display: flex; flex-direction: column; gap: 8px; padding: calc(env(safe-area-inset-top, 0px) + 10px) calc(env(safe-area-inset-right, 0px) + 10px) 0 calc(env(safe-area-inset-left, 0px) + 10px); position: relative; overflow: hidden; }
 body.skin-classic .app-container { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 10px); }
 
@@ -87,12 +173,11 @@ body.skin-classic .app-container { padding-bottom: calc(env(safe-area-inset-bott
 body.skin-tui .bg-blur { filter: blur(40px) brightness(0.15) saturate(0.3) hue-rotate(80deg); }
 body.skin-distro-01 .bg-blur, body.skin-distro-02 .bg-blur { filter: blur(40px) brightness(0.15) saturate(0.4); }
 
-/* PLAYER CARD */
+/* Player Card (Distribución perfecta) */
 .player-card { background: var(--card-bg); backdrop-filter: var(--card-blur); -webkit-backdrop-filter: var(--card-blur); width: 100%; flex: 1 1 auto; min-height: 0; padding: 18px 16px; border-radius: var(--card-radius); box-shadow: var(--card-shadow); border: 1px solid var(--card-border); text-align: center; z-index: 1; position: relative; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; transition: background 0.4s ease, border-color 0.4s ease, border-radius 0.3s ease; }
-body.skin-tui .player-card, body.skin-distro-01 .player-card, body.skin-distro-02 .player-card { border-width: 2px; overflow: hidden; }
-body.skin-christmas .player-card, body.skin-halloween .player-card, body.skin-cyberpunk .player-card, body.skin-matrix .player-card { border-width: 2px; }
+body.skin-tui .player-card, body.skin-distro-01 .player-card, body.skin-distro-02 .player-card, body.skin-christmas .player-card, body.skin-halloween .player-card, body.skin-cyberpunk .player-card, body.skin-matrix .player-card { border-width: 2px; }
 
-/* HEADER Y MENÚS */
+/* Header */
 .player-header { display: flex; justify-content: center; align-items: center; margin-bottom: 6px; flex-shrink: 0; position: relative; }
 .header-title { font-size: 1rem; font-weight: 600; text-transform: var(--header-transform); letter-spacing: var(--header-letter-spacing); color: var(--text-muted); }
 body.skin-tui .header-title, body.skin-distro-01 .header-title, body.skin-distro-02 .header-title { color: var(--text); text-shadow: var(--glow); }
@@ -102,45 +187,28 @@ body.skin-tui .player-header, body.skin-distro-01 .player-header, body.skin-dist
 body.skin-tui .player-header::after, body.skin-distro-01 .player-header::after, body.skin-distro-02 .player-header::after, body.skin-christmas .player-header::after, body.skin-halloween .player-header::after, body.skin-cyberpunk .player-header::after, body.skin-matrix .player-header::after { content: ' ▾'; color: var(--accent); font-size: 0.75rem; margin-left: 4px; opacity: 0.7; }
 body.skin-tui .player-header.menu-open::after, body.skin-distro-01 .player-header.menu-open::after, body.skin-distro-02 .player-header.menu-open::after, body.skin-christmas .player-header.menu-open::after, body.skin-halloween .player-header.menu-open::after, body.skin-cyberpunk .player-header.menu-open::after, body.skin-matrix .player-header.menu-open::after { content: ' ▴'; }
 
-.tui-theme-menu { position: fixed; left: 50%; transform: translate(-50%, 8px) scale(0.95); min-width: 240px; max-width: 90vw; max-height: 50vh; overflow-y: auto; overscroll-behavior: contain; background: #000; border: 1px solid var(--accent); box-shadow: 0 0 30px var(--glow-color); padding: 0; z-index: 9999; font-family: 'JetBrains Mono', monospace; font-size: 12px; opacity: 0; pointer-events: none; transition: opacity 0.15s ease, transform 0.15s ease; display: none; text-align: left; }
-body.skin-tui .tui-theme-menu, body.skin-distro-01 .tui-theme-menu, body.skin-distro-02 .tui-theme-menu, body.skin-christmas .tui-theme-menu, body.skin-halloween .tui-theme-menu, body.skin-cyberpunk .tui-theme-menu, body.skin-matrix .tui-theme-menu { display: block; }
-body.skin-tui .player-header.menu-open .tui-theme-menu, body.skin-distro-01 .player-header.menu-open .tui-theme-menu, body.skin-distro-02 .player-header.menu-open .tui-theme-menu, body.skin-christmas .player-header.menu-open .tui-theme-menu, body.skin-halloween .player-header.menu-open .tui-theme-menu, body.skin-cyberpunk .player-header.menu-open .tui-theme-menu, body.skin-matrix .player-header.menu-open .tui-theme-menu { opacity: 1; pointer-events: auto; transform: translate(-50%, 8px) scale(1); }
-
-.tui-theme-header { background: var(--bg-main); border-bottom: 1px solid var(--accent); padding: 6px 10px; display: flex; align-items: center; gap: 8px; color: var(--accent); font-weight: 700; letter-spacing: 0.5px; position: sticky; top: 0; z-index: 1; }
-.tui-theme-dots { display: flex; gap: 4px; }
-.tui-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
-.tui-theme-list { list-style: none; padding: 4px 0; margin: 0; }
-.tui-theme-item { padding: 8px 12px; color: var(--accent); cursor: pointer; display: flex; align-items: center; gap: 8px; border-left: 2px solid transparent; transition: background 0.1s, border-color 0.1s; }
-.tui-theme-item:hover { background: var(--card-bg); border-left-color: var(--accent); }
-.tui-theme-item .tui-dot { width: 14px; height: 14px; }
-.tui-theme-item .tui-check { margin-left: auto; color: var(--accent); font-weight: 700; opacity: 0; }
-.tui-theme-item.active .tui-check { opacity: 1; }
-.tui-theme-item-custom { font-style: italic; }
-
-/* PORTADA Y VINILO */
+/* Cover (Con flex-grow para ocupar el espacio) */
 .cover-container { width: 100%; display: flex; justify-content: center; align-items: center; margin: 6px 0; flex-grow: 1; position: relative; }
 .cover-art { width: 100%; max-width: 280px; aspect-ratio: 1 / 1; background: rgba(255, 255, 255, 0.1); border-radius: var(--cover-radius); object-fit: cover; display: block; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35); border: 1px solid rgba(255, 255, 255, 0.2); flex-shrink: 0; z-index: 2; transition: border-color 0.3s; }
 body.skin-tui .cover-art, body.skin-distro-01 .cover-art, body.skin-distro-02 .cover-art { border: 2px solid var(--card-border); box-shadow: 0 0 20px var(--glow-color); filter: contrast(1.1) saturate(1.1); }
 body.skin-christmas .cover-art, body.skin-halloween .cover-art, body.skin-cyberpunk .cover-art, body.skin-matrix .cover-art { border: 2px solid var(--card-border); box-shadow: 0 0 20px var(--glow-color); }
 
-/* AGUJA DEL VINILO */
+/* Aguja de Vinilo */
 .vinyl-tonearm { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 100%; max-width: 280px; height: 100%; aspect-ratio: 1/1; pointer-events: none; z-index: 10; display: none; }
 body.skin-classic.vinyl-mode .vinyl-tonearm { display: block; }
 .tonearm-arm-wrapper { width: 100%; height: 100%; transform-origin: 85% 15%; transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); transform: rotate(-8deg); }
 body.skin-classic.vinyl-mode.vinyl-playing .tonearm-arm-wrapper { transform: rotate(8deg); }
-
 body.skin-classic.vinyl-mode .cover-container::before { content: ''; position: absolute; width: 95%; height: 95%; background: radial-gradient(circle, #1a1a1a 30%, #000 70%, #111 100%); border-radius: 50%; z-index: 1; box-shadow: inset 0 0 10px rgba(255,255,255,0.1); transition: transform 0.3s; }
 body.skin-classic.vinyl-mode .cover-art { z-index: 2; border-radius: 50% !important; animation: spinVinyl 10s linear infinite; animation-play-state: paused; border: 2px solid #333; }
 body.skin-classic.vinyl-mode.vinyl-playing .cover-art { animation-play-state: running; }
 body.skin-classic:not(.vinyl-mode) .cover-art { border-radius: var(--cover-radius, 0px) !important; animation: none !important; border: 1px solid rgba(255, 255, 255, 0.2); }
 @keyframes spinVinyl { 100% { transform: rotate(360deg); } }
 
-/* INFO DE LA PISTA */
+/* Track Info */
 .track-info-container { position: relative; margin: 4px 0; padding: 8px 6px; border-radius: 14px; background: rgba(0, 0, 0, 0.35); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.12); overflow: hidden; cursor: pointer; flex-shrink: 0; transition: border-radius 0.3s, background 0.3s; }
 body.skin-tui .track-info-container, body.skin-distro-01 .track-info-container, body.skin-distro-02 .track-info-container { background: #000; border: 1px solid var(--card-border); border-radius: 0; backdrop-filter: none; -webkit-backdrop-filter: none; }
 body.skin-christmas .track-info-container, body.skin-halloween .track-info-container, body.skin-cyberpunk .track-info-container, body.skin-matrix .track-info-container { background: rgba(0, 0, 0, 0.5); border: 1px solid var(--card-border); border-radius: var(--cover-radius); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
 body.skin-tui .track-info-container { cursor: default; }
-
 .visualizer-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; mix-blend-mode: screen; display: none; }
 .track-info-content { position: relative; z-index: 2; pointer-events: none; }
 .track-title { font-size: 1.35rem; font-weight: 700; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9); }
@@ -150,16 +218,7 @@ body.skin-christmas .track-title, body.skin-halloween .track-title, body.skin-cy
 .track-album { font-size: 0.85rem; color: var(--text-muted); margin-top: 1px; opacity: 0.85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8); }
 .lufs-meter-badge { display: none; font-size: 0.72rem; font-weight: 700; color: #7bed9f; letter-spacing: 0.5px; margin-top: 3px; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9); }
 
-/* DISTROS SIZES FIX */
-body.skin-distro-01 .track-info-container, body.skin-distro-02 .track-info-container { padding: 8px 6px !important; margin: 4px 0 !important; }
-body.skin-distro-01 .track-title, body.skin-distro-02 .track-title { font-size: 1.35rem !important; margin-bottom: 2px !important; letter-spacing: normal !important; }
-body.skin-distro-01 .track-artist, body.skin-distro-02 .track-artist { font-size: 0.98rem !important; opacity: 1 !important; }
-body.skin-distro-01 .track-album, body.skin-distro-02 .track-album { font-size: 0.85rem !important; opacity: 0.85 !important; }
-body.skin-distro-01 .header-title, body.skin-distro-02 .header-title { font-size: 1rem !important; letter-spacing: 2px !important; }
-body.skin-distro-01 .audio-specs-badge, body.skin-distro-02 .audio-specs-badge { font-size: 0.8rem !important; min-height: 18px !important; margin: 2px 0 4px 0 !important; }
-body.skin-distro-01 .status-badge, body.skin-distro-02 .status-badge { font-size: 0.72rem !important; min-height: 12px !important; margin: 0 0 4px 0 !important; }
-
-/* SPECS Y STATUS */
+/* Specs y Status */
 .audio-specs-badge { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.5px; color: var(--audio-spec-color); margin: 2px 0 4px 0; min-height: 18px; text-transform: uppercase; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6); flex-shrink: 0; }
 .hires-icon { height: 15px; width: auto; vertical-align: middle; border-radius: 2px; }
 body.skin-tui .hires-icon, body.skin-distro-01 .hires-icon, body.skin-distro-02 .hires-icon { display: none; }
@@ -167,7 +226,7 @@ body.skin-tui .audio-specs-badge.has-hires::before, body.skin-distro-01 .audio-s
 .status-badge { font-size: 0.72rem; color: var(--accent); min-height: 12px; font-weight: 600; flex-shrink: 0; }
 body.skin-tui .status-badge, body.skin-distro-01 .status-badge, body.skin-distro-02 .status-badge { text-shadow: var(--glow); }
 
-/* PROGRESO Y CONTROLES */
+/* Controles */
 .distro-zone { margin-top: 0 !important; }
 .progress-container { width: 100%; margin-bottom: 6px; flex-shrink: 0; position: relative; z-index: 3; }
 .seek-bar { width: 100%; -webkit-appearance: none; appearance: none; height: 5px; border-radius: 3px; background: rgba(255, 255, 255, 0.25); outline: none; cursor: pointer; }
@@ -195,7 +254,7 @@ body.skin-christmas .icon-action-btn, body.skin-halloween .icon-action-btn, body
 .file-input-wrapper { position: relative; display: inline-block; flex-shrink: 0; }
 .real-file-input { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0.001; cursor: pointer; z-index: 5; }
 
-/* BOTTOM NAV */
+/* Bottom Nav */
 .bottom-nav { background: var(--card-bg); backdrop-filter: var(--card-blur); -webkit-backdrop-filter: var(--card-blur); border-radius: var(--nav-radius); border: 1px solid var(--card-border); box-shadow: var(--nav-shadow); display: flex; justify-content: space-around; align-items: center; padding: 10px 0; z-index: 20; flex: 0 0 auto; margin: 0; transition: border-radius 0.3s, background 0.3s; overflow: hidden; border-bottom-left-radius: 0; border-bottom-right-radius: 0; padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 10px); }
 body.skin-classic .bottom-nav { border-radius: var(--nav-radius); padding: 10px 0; }
 body.skin-tui .bottom-nav, body.skin-distro-01 .bottom-nav, body.skin-distro-02 .bottom-nav, body.skin-christmas .bottom-nav, body.skin-halloween .bottom-nav, body.skin-cyberpunk .bottom-nav, body.skin-matrix .bottom-nav { border-width: 2px; }
@@ -205,11 +264,10 @@ body.skin-tui .bottom-nav, body.skin-distro-01 .bottom-nav, body.skin-distro-02 
 body.skin-tui .nav-btn.active, body.skin-distro-01 .nav-btn.active, body.skin-distro-02 .nav-btn.active, body.skin-christmas .nav-btn.active, body.skin-halloween .nav-btn.active, body.skin-cyberpunk .nav-btn.active, body.skin-matrix .nav-btn.active { color: var(--accent); text-shadow: 0 0 8px var(--glow-color); }
 
 /* ============================================================
-   OVERLAYS Y MODALES
+   5. OVERLAYS Y MODALES
    ============================================================ */
 .playlist-overlay, .modal-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(18, 18, 24, 0.95); backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px); border-radius: var(--card-radius); padding: 18px; display: none; flex-direction: column; z-index: 10; opacity: 0; transform: translateY(100%); transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease; overflow: hidden; }
 .playlist-overlay.active, .modal-overlay.active { display: flex; opacity: 1; transform: translateY(0); }
-
 .playlist-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid rgba(255, 255, 255, 0.15); flex-shrink: 0; }
 body.skin-tui .playlist-header, body.skin-distro-01 .playlist-header, body.skin-distro-02 .playlist-header { border-bottom: 1px solid var(--card-border); }
 .playlist-title { font-size: 0.9rem; font-weight: 700; text-transform: var(--header-transform); letter-spacing: var(--header-letter-spacing); }
@@ -229,7 +287,6 @@ body.skin-tui .sort-select option, body.skin-tui .settings-select option, body.s
 .settings-select optgroup { background-color: #1c1c24; color: var(--accent); font-weight: 700; font-style: normal; padding: 4px 0; }
 .settings-select option { background-color: #1c1c24; color: var(--text); font-weight: normal; padding: 6px 10px; }
 
-/* LISTAS */
 .playlist-list, .playlists-list { list-style: none; overflow-y: auto; flex: 1; text-align: left; position: relative; z-index: 1; }
 .playlist-item, .playlists-item { padding: 8px 10px; border-radius: 10px; margin-bottom: 5px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.1); position: relative; }
 body.skin-tui .playlist-item, body.skin-distro-01 .playlist-item, body.skin-distro-02 .playlist-item, body.skin-tui .playlists-item, body.skin-distro-01 .playlists-item, body.skin-distro-02 .playlists-item { background: transparent; border: 1px solid transparent; border-radius: 0; border-bottom: 1px solid var(--accent); padding: 10px; margin-bottom: 0; }
@@ -256,7 +313,7 @@ body.skin-tui .playlist-item-more, body.skin-distro-01 .playlist-item-more, body
 .playlist-item-reorder button:hover { background: rgba(255, 255, 255, 0.2); color: var(--text); }
 .playlist-item-reorder button:active { transform: scale(0.85); }
 
-/* AJUSTES Y COMPONENTES */
+/* Ajustes */
 .settings-body { padding: 10px 0; color: var(--text); font-size: 0.85rem; text-align: left; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 12px; position: relative; z-index: 1; }
 .settings-item { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.12); padding: 12px; border-radius: 14px; }
 body.skin-tui .settings-item, body.skin-distro-01 .settings-item, body.skin-distro-02 .settings-item { background: #000; border: 1px solid var(--accent); border-radius: 0; box-shadow: 0 0 8px var(--glow-color); }
@@ -298,13 +355,13 @@ body.skin-tui .slider:before, body.skin-distro-01 .slider:before, body.skin-dist
 #crossfadeTime, #boostAmount { height: 6px; }
 #crossfadeTime::-webkit-slider-thumb, #boostAmount::-webkit-slider-thumb { width: 16px; height: 16px; }
 
-/* ECUALIZADOR VISUAL */
+/* EQ Visual */
 .eq-sliders-container { display: flex; justify-content: space-between; align-items: flex-end; height: 120px; background: rgba(0, 0, 0, 0.2); border-radius: 8px; padding: 10px 5px; margin-top: 10px; border: 1px solid var(--card-border); }
 .eq-slider-col { display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; gap: 5px; }
 .eq-slider-col input[type="range"] { -webkit-appearance: slider-vertical; appearance: slider-vertical; writing-mode: vertical-lr; direction: rtl; width: 8px; height: 80px; cursor: pointer; accent-color: var(--accent); }
 .eq-slider-col span { font-size: 0.6rem; color: var(--text-muted); writing-mode: vertical-lr; transform: rotate(180deg); }
 
-/* GITHUB */
+/* GitHub Button */
 .github-btn { display: flex; align-items: center; justify-content: center; gap: 8px; background: rgba(255, 255, 255, 0.1); border: 1px solid var(--card-border); color: var(--text); padding: 12px; border-radius: 10px; text-decoration: none; font-weight: bold; font-size: 0.85rem; margin-top: 14px; transition: all 0.2s ease; width: 100%; cursor: pointer; }
 .github-btn:hover { background: var(--accent); color: #000; box-shadow: 0 0 15px var(--glow-color); transform: translateY(-2px); }
 .github-icon { width: 20px; height: 20px; fill: currentColor; transition: fill 0.2s ease; }
@@ -312,7 +369,7 @@ body.skin-tui .github-btn, body.skin-distro-01 .github-btn, body.skin-distro-02 
 body.skin-tui .github-btn:hover, body.skin-distro-01 .github-btn:hover, body.skin-distro-02 .github-btn:hover, body.skin-christmas .github-btn:hover, body.skin-halloween .github-btn:hover, body.skin-cyberpunk .github-btn:hover, body.skin-matrix .github-btn:hover, body.skin-gameboy .github-btn:hover, body.skin-cyber2077 .github-btn:hover { background: var(--accent); color: #000; }
 body.skin-kawaii .github-btn, body.skin-vaporwave .github-btn { border-radius: 20px; background: rgba(0,0,0,0.3); }
 
-/* BOTTOM SHEETS Y MODALES */
+/* Bottom Sheets y Modales */
 .bottom-sheet-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); z-index: 10000; display: flex; align-items: flex-end; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.25s ease; }
 .bottom-sheet-overlay.active { opacity: 1; pointer-events: auto; }
 .bottom-sheet { background: #1c1c24; border-radius: 20px 20px 0 0; width: 100%; max-width: 500px; max-height: 85vh; display: flex; flex-direction: column; transform: translateY(100%); transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); padding-bottom: env(safe-area-inset-bottom, 0); box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.6); overflow: hidden; }
@@ -346,14 +403,14 @@ body.skin-tui .modal-box, body.skin-distro-01 .modal-box, body.skin-distro-02 .m
 @keyframes modalShake { 0%, 100% { transform: scale(1) translateX(0); } 20% { transform: scale(1) translateX(-6px); } 40% { transform: scale(1) translateX(6px); } 60% { transform: scale(1) translateX(-4px); } 80% { transform: scale(1) translateX(4px); } }
 .modal-box.shake { animation: modalShake 0.4s ease; }
 
-/* TOASTS */
+/* Toasts */
 .meow-toast { position: fixed; bottom: calc(env(safe-area-inset-bottom, 0px) + 100px); left: 50%; transform: translateX(-50%) translateY(20px); background: rgba(20, 20, 25, 0.95); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.15); color: var(--text); padding: 10px 18px; border-radius: 24px; font-size: 0.82rem; font-weight: 600; z-index: 10002; opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5); max-width: 90%; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .meow-toast.active { opacity: 1; transform: translateX(-50%) translateY(0); }
 .undo-toast { position: fixed; bottom: calc(env(safe-area-inset-bottom, 0px) + 120px); left: 50%; transform: translateX(-50%) translateY(20px); background: rgba(30, 30, 35, 0.95); backdrop-filter: blur(10px); border: 1px solid var(--accent); color: var(--text); padding: 10px 16px; border-radius: 12px; font-size: 0.8rem; display: flex; align-items: center; gap: 12px; z-index: 10005; opacity: 0; transition: all 0.3s ease; box-shadow: 0 5px 20px rgba(0,0,0,0.5); }
 .undo-toast.active { opacity: 1; transform: translateX(-50%) translateY(0); }
 .undo-toast button { background: var(--accent); color: #000; border: none; padding: 4px 8px; border-radius: 6px; font-weight: bold; cursor: pointer; font-family: inherit; }
 
-/* AVISO PRIVACIDAD, BOOT, DRAG & DROP */
+/* Aviso Privacidad */
 .meow-aviso-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 16, 21, 0.85); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); z-index: 9999; display: flex; justify-content: center; align-items: center; padding: 20px; }
 body.skin-tui .meow-aviso-overlay, body.skin-distro-01 .meow-aviso-overlay, body.skin-distro-02 .meow-aviso-overlay { background: rgba(0, 0, 0, 0.95); }
 .meow-aviso-box { background: rgba(255, 255, 255, 0.15); border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 20px; padding: 24px; text-align: center; max-width: 320px; box-shadow: 0 20px 40px rgba(0,0,0,0.5); color: #fff; }
@@ -363,6 +420,7 @@ body.skin-tui .meow-aviso-overlay, body.skin-distro-01 .meow-aviso-overlay, body
 .meow-btn-cerrar { background: var(--accent); color: #fff; border: none; padding: 10px 20px; border-radius: 12px; font-size: 0.95rem; font-weight: bold; cursor: pointer; transition: transform 0.1s; font-family: var(--font-family); }
 kbd { background: rgba(255, 255, 255, 0.15); border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 4px; padding: 1px 5px; font-size: 0.7rem; color: var(--accent-cyan); font-family: var(--font-family); }
 
+/* Boot Overlay */
 .distro-boot-overlay { position: fixed; inset: 0; z-index: 10000; background: #000; display: flex; align-items: center; justify-content: center; padding: 20px; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
 .distro-boot-overlay.active { opacity: 1; pointer-events: auto; }
 .distro-boot-terminal { font-family: 'JetBrains Mono', 'Share Tech Mono', monospace; font-size: 13px; line-height: 1.5; color: #00ff66; text-shadow: 0 0 8px rgba(0, 255, 102, 0.5); max-width: 100%; white-space: pre-wrap; word-break: break-word; text-align: left; }
@@ -370,6 +428,7 @@ kbd { background: rgba(255, 255, 255, 0.15); border: 1px solid rgba(255, 255, 25
 .distro-boot-cursor { display: inline-block; color: #00ff66; animation: bootCursorBlink 0.7s infinite; margin-left: 2px; }
 @keyframes bootCursorBlink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
 
+/* Drag & Drop */
 .drag-drop-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); z-index: 99999; display: none; align-items: center; justify-content: center; padding: 30px; opacity: 0; transition: opacity 0.2s ease; pointer-events: none; }
 .drag-drop-overlay.active { display: flex; opacity: 1; pointer-events: auto; }
 .drag-drop-content { background: rgba(255, 255, 255, 0.08); border: 3px dashed var(--accent); border-radius: 24px; padding: 50px 40px; text-align: center; max-width: 500px; width: 100%; animation: dragDropPulse 1.5s ease-in-out infinite; box-shadow: 0 0 40px var(--glow-color), inset 0 0 30px rgba(255, 71, 87, 0.1); }
@@ -383,86 +442,30 @@ body.skin-tui .drag-drop-title, body.skin-distro-01 .drag-drop-title, body.skin-
 body.dragging-active .player-card { border-color: var(--accent); box-shadow: 0 0 30px var(--glow-color), inset 0 0 20px var(--glow-color); }
 
 /* ============================================================
-   NUEVOS SKINS (AISLADOS)
+   6. FONDOS, ASCII, GLITCH Y CANVAS MATRIX
    ============================================================ */
-body.skin-vaporwave, body.skin-kawaii, body.skin-gameboy, body.skin-cyber2077, body.skin-comic-color, body.skin-comic-bw, body.skin-neobrutalism { backdrop-filter: none !important; }
-body.skin-vaporwave .bg-blur, body.skin-kawaii .bg-blur, body.skin-gameboy .bg-blur, body.skin-cyber2077 .bg-blur, body.skin-comic-color .bg-blur, body.skin-comic-bw .bg-blur, body.skin-neobrutalism .bg-blur { display: none !important; }
-body.skin-vaporwave #snowBg, body.skin-kawaii #snowBg, body.skin-gameboy #snowBg, body.skin-cyber2077 #snowBg, body.skin-comic-color #snowBg, body.skin-comic-bw #snowBg, body.skin-neobrutalism #snowBg, body.skin-vaporwave #matrixBg, body.skin-kawaii #matrixBg, body.skin-gameboy #matrixBg, body.skin-cyber2077 #matrixBg, body.skin-comic-color #matrixBg, body.skin-comic-bw #matrixBg, body.skin-neobrutalism #matrixBg, body.skin-vaporwave #batsBg, body.skin-kawaii #batsBg, body.skin-gameboy #batsBg, body.skin-cyber2077 #batsBg, body.skin-comic-color #batsBg, body.skin-comic-bw #batsBg, body.skin-neobrutalism #batsBg, body.skin-vaporwave #cyberBg, body.skin-kawaii #cyberBg, body.skin-gameboy #cyberBg, body.skin-cyber2077 #cyberBg, body.skin-comic-color #cyberBg, body.skin-comic-bw #cyberBg, body.skin-neobrutalism #cyberBg { display: none !important; }
+#matrixRainCanvas { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 9997; opacity: 0.8; }
+body.no-ascii .overlay-ascii-bg { display: none !important; }
 
-body.skin-vaporwave { background: linear-gradient(135deg, #ff71ce, #01cdfe) !important; }
-body.skin-vaporwave .player-card, body.skin-vaporwave .bottom-nav { background: rgba(255,255,255,0.4) !important; border: 2px solid #b967ff !important; border-radius: 16px !important; box-shadow: 0 0 20px rgba(185,103,255,0.5) !important; }
-body.skin-vaporwave .header-title, body.skin-vaporwave .track-title { color: #fff !important; text-shadow: 1px 1px 2px #000; }
-body.skin-vaporwave .track-artist, body.skin-vaporwave .track-album, body.skin-vaporwave .audio-specs-badge { color: #fff !important; }
-body.skin-vaporwave .btn-play { background: #fffb96 !important; color: #ff71ce !important; border: 2px solid #ff71ce !important; }
-body.skin-vaporwave .nav-btn.active { color: #fffb96 !important; text-shadow: 0 0 5px #fffb96; }
+/* ASCII Base */
+body.skin-distro-01 .overlay-ascii-bg, body.skin-distro-02 .overlay-ascii-bg, body.skin-christmas .overlay-ascii-bg, body.skin-halloween .overlay-ascii-bg, body.skin-cyberpunk .overlay-ascii-bg, body.skin-matrix .overlay-ascii-bg { display: flex !important; align-items: center !important; justify-content: center !important; padding: 20px !important; overflow: hidden !important; position: absolute; inset: 0; z-index: 0; }
+body.skin-distro-01 .overlay-ascii-content, body.skin-distro-02 .overlay-ascii-content, body.skin-christmas .overlay-ascii-content, body.skin-halloween .overlay-ascii-content, body.skin-cyberpunk .overlay-ascii-content, body.skin-matrix .overlay-ascii-content { font-family: 'JetBrains Mono', 'Share Tech Mono', 'Fira Code', 'Courier New', monospace !important; font-size: 3.5px !important; line-height: 1.1 !important; white-space: pre !important; color: var(--accent) !important; opacity: 0.25 !important; filter: brightness(1.2) drop-shadow(0 0 8px var(--accent)) !important; transform: scale(1.3) !important; margin: 0 !important; pointer-events: none !important; }
+body.skin-distro-01 .playlist-header, body.skin-distro-01 .playlist-tools, body.skin-distro-01 .playlist-list, body.skin-distro-01 .playlists-list, body.skin-distro-01 .settings-body, body.skin-distro-02 .playlist-header, body.skin-distro-02 .playlist-tools, body.skin-distro-02 .playlist-list, body.skin-distro-02 .playlists-list, body.skin-distro-02 .settings-body, body.skin-christmas .playlist-header, body.skin-christmas .playlist-tools, body.skin-christmas .playlist-list, body.skin-christmas .playlists-list, body.skin-christmas .settings-body, body.skin-halloween .playlist-header, body.skin-halloween .playlist-tools, body.skin-halloween .playlist-list, body.skin-halloween .playlists-list, body.skin-halloween .settings-body, body.skin-cyberpunk .playlist-header, body.skin-cyberpunk .playlist-tools, body.skin-cyberpunk .playlist-list, body.skin-cyberpunk .playlists-list, body.skin-cyberpunk .settings-body, body.skin-matrix .playlist-header, body.skin-matrix .playlist-tools, body.skin-matrix .playlist-list, body.skin-matrix .playlists-list, body.skin-matrix .settings-body { position: relative; z-index: 2 !important; }
+body.skin-distro-01 .playlist-overlay, body.skin-distro-01 .modal-overlay { background: #0d1117 !important; } body.skin-distro-02 .playlist-overlay, body.skin-distro-02 .modal-overlay { background: #0d1117 !important; } body.skin-christmas .playlist-overlay, body.skin-christmas .modal-overlay, body.skin-halloween .playlist-overlay, body.skin-halloween .modal-overlay, body.skin-cyberpunk .playlist-overlay, body.skin-cyberpunk .modal-overlay, body.skin-matrix .playlist-overlay, body.skin-matrix .modal-overlay { background: #000000 !important; }
+body.skin-distro-01 .search-input, body.skin-distro-02 .search-input, body.skin-christmas .search-input, body.skin-halloween .search-input, body.skin-cyberpunk .search-input, body.skin-matrix .search-input { background: #000 !important; color: var(--accent) !important; border: 1px solid var(--accent) !important; border-radius: 0 !important; -webkit-appearance: none !important; appearance: none !important; padding: 10px !important; font-family: 'JetBrains Mono', monospace !important; box-shadow: inset 0 0 8px rgba(0,0,0,0.8) !important; }
+body.skin-distro-01 .search-input::placeholder, body.skin-distro-02 .search-input::placeholder, body.skin-christmas .search-input::placeholder, body.skin-halloween .search-input::placeholder, body.skin-cyberpunk .search-input::placeholder, body.skin-matrix .search-input::placeholder { color: var(--text-muted) !important; opacity: 0.7 !important; }
+body.skin-distro-01 .playlist-list li, body.skin-distro-02 .playlist-list li, body.skin-christmas .playlist-list li, body.skin-halloween .playlist-list li, body.skin-cyberpunk .playlist-list li, body.skin-matrix .playlist-list li { text-shadow: 0 0 5px #000, 0 0 10px #000 !important; }
 
-body.skin-kawaii { background: #ffe6f0 !important; }
-body.skin-kawaii .player-card, body.skin-kawaii .bottom-nav { background: #fff !important; border: 3px solid #ffb3d9 !important; border-radius: 28px !important; box-shadow: 0 8px 25px rgba(255,107,157,0.2) !important; }
-body.skin-kawaii .header-title, body.skin-kawaii .track-title { color: #ff6b9d !important; }
-body.skin-kawaii .track-artist, body.skin-kawaii .track-album, body.skin-kawaii .audio-specs-badge, body.skin-kawaii .status-badge { color: #a29bfe !important; }
-body.skin-kawaii .btn-play { background: #ff6b9d !important; color: #fff !important; border: none !important; }
-body.skin-kawaii .icon-action-btn { background: #f0e6ff !important; color: #ff6b9d !important; border: 2px solid #ffb3d9 !important; }
-body.skin-kawaii .nav-btn { color: #a29bfe !important; }
-body.skin-kawaii .nav-btn.active { color: #ff6b9d !important; }
-
-body.skin-gameboy { background: #8bac0f !important; }
-body.skin-gameboy .player-card, body.skin-gameboy .bottom-nav { background: #9bbc0f !important; border: 4px solid #0f380f !important; border-radius: 0 !important; box-shadow: 6px 6px 0 #0f380f, inset 2px 2px 0 #c4d647 !important; }
-body.skin-gameboy .header-title, body.skin-gameboy .track-title { color: #0f380f !important; }
-body.skin-gameboy .track-artist, body.skin-gameboy .track-album, body.skin-gameboy .audio-specs-badge, body.skin-gameboy .status-badge { color: #306230 !important; }
-body.skin-gameboy .btn-play { background: #0f380f !important; color: #9bbc0f !important; border-radius: 0 !important; }
-body.skin-gameboy .icon-action-btn { background: #8bac0f !important; color: #0f380f !important; border: 2px solid #0f380f !important; border-radius: 0 !important; box-shadow: 2px 2px 0 #0f380f !important; }
-body.skin-gameboy .nav-btn { color: #306230 !important; }
-body.skin-gameboy .nav-btn.active { color: #0f380f !important; }
-
-body.skin-cyber2077 { background: #000 !important; }
-body.skin-cyber2077 .player-card, body.skin-cyber2077 .bottom-nav { background: rgba(5,5,5,0.9) !important; border: 2px solid #00ffcc !important; border-radius: 0 !important; box-shadow: 0 0 20px rgba(0,255,204,0.4) !important; }
-body.skin-cyber2077 .header-title, body.skin-cyber2077 .track-title { color: #00ffcc !important; font-family: 'Share Tech Mono', monospace !important; }
-body.skin-cyber2077 .track-artist, body.skin-cyber2077 .track-album, body.skin-cyber2077 .audio-specs-badge, body.skin-cyber2077 .status-badge { color: #ff00ff !important; }
-body.skin-cyber2077 .btn-play { background: transparent !important; color: #00ffcc !important; border: 2px solid #00ffcc !important; border-radius: 0 !important; }
-body.skin-cyber2077 .icon-action-btn { background: #000 !important; color: #ff00ff !important; border: 1px solid #ff00ff !important; border-radius: 0 !important; }
-
-/* --- NUEVOS SKINS: COMIC Y NEOBRUTALISM --- */
-
-body.skin-comic-color { --font-family: 'Bangers', 'Comic Sans MS', cursive, sans-serif; --card-radius: 0px; --cover-radius: 0px; --nav-radius: 0px; --btn-radius: 0px; --card-blur: none; --header-letter-spacing: 2px; --header-transform: uppercase; --bg: #fff8e7; --card-bg: #ffffff; --card-border: #000000; --accent: #ff0000; --accent-cyan: #0000ff; --text: #000000; --text-muted: #333333; --audio-spec-color: #0000ff; --glow: none; --glow-color: rgba(255,0,0,0.5); --bg-main: #fff8e7; }
-body.skin-comic-color .player-card { border: 4px solid #000; box-shadow: 8px 8px 0 #000; }
-body.skin-comic-color .bottom-nav { border: 4px solid #000; box-shadow: 4px 4px 0 #000; background: #fff; }
-body.skin-comic-color .header-title { color: #ff0000; text-shadow: 2px 2px 0 #000; }
-body.skin-comic-color .track-title { color: #0000ff; text-shadow: 1px 1px 0 #000; }
-body.skin-comic-color .btn-play { border: 3px solid #000; box-shadow: 4px 4px 0 #000; background: #ff0000; color: #fff; }
-body.skin-comic-color .icon-action-btn { border: 3px solid #000; box-shadow: 3px 3px 0 #000; background: #fff; color: #000; }
-body.skin-comic-color .nav-btn.active { color: #ff0000; }
-
-body.skin-comic-bw { --font-family: 'Bangers', 'Comic Sans MS', cursive, sans-serif; --card-radius: 0px; --cover-radius: 0px; --nav-radius: 0px; --btn-radius: 0px; --card-blur: none; --header-letter-spacing: 2px; --header-transform: uppercase; --bg: #ffffff; --card-bg: #ffffff; --card-border: #000000; --accent: #000000; --accent-cyan: #000000; --text: #000000; --text-muted: #000000; --audio-spec-color: #000000; --glow: none; --glow-color: rgba(0,0,0,0.5); --bg-main: #ffffff; }
-body.skin-comic-bw .player-card { border: 4px solid #000; box-shadow: 8px 8px 0 #000; background: #fff; }
-body.skin-comic-bw .bottom-nav { border: 4px solid #000; box-shadow: 4px 4px 0 #000; background: #fff; }
-body.skin-comic-bw .header-title, body.skin-comic-bw .track-title { color: #000; text-shadow: 1px 1px 0 #000; }
-body.skin-comic-bw .btn-play { border: 3px solid #000; box-shadow: 4px 4px 0 #000; background: #000; color: #fff; }
-body.skin-comic-bw .icon-action-btn { border: 3px solid #000; box-shadow: 3px 3px 0 #000; background: #fff; color: #000; }
-body.skin-comic-bw .nav-btn.active { color: #000; }
-
-body.skin-neobrutalism { --font-family: 'Arial', sans-serif; --card-radius: 0px; --cover-radius: 0px; --nav-radius: 0px; --btn-radius: 0px; --card-blur: none; --header-letter-spacing: 0px; --header-transform: none; --bg: #f0f0f0; --card-bg: #ffffff; --card-border: #000000; --accent: #ffde00; --accent-cyan: #00ffff; --text: #000000; --text-muted: #333333; --audio-spec-color: #ff0000; --glow: none; --glow-color: rgba(0,0,0,0.5); --bg-main: #f0f0f0; }
-body.skin-neobrutalism .player-card { border: 4px solid #000; box-shadow: 8px 8px 0 #000; }
-body.skin-neobrutalism .bottom-nav { border: 4px solid #000; box-shadow: 4px 4px 0 #000; background: #fff; }
-body.skin-neobrutalism .header-title { color: #000; }
-body.skin-neobrutalism .track-title { color: #000; }
-body.skin-neobrutalism .btn-play { border: 3px solid #000; box-shadow: 4px 4px 0 #000; background: #ffde00; color: #000; }
-body.skin-neobrutalism .icon-action-btn { border: 3px solid #000; box-shadow: 3px 3px 0 #000; background: #fff; color: #000; }
-body.skin-neobrutalism .nav-btn.active { color: #000; }
+/* Efecto Glitch */
+body.glitch-active .track-title, body.glitch-active .header-title { animation: glitch-anim 0.3s infinite linear alternate-reverse; }
+body.glitch-active .player-card { position: relative; }
+body.glitch-active .player-card::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 10px; background: rgba(0, 255, 204, 0.2); box-shadow: 0 0 10px rgba(255, 0, 255, 0.5); animation: scanline-glitch 3s linear infinite; pointer-events: none; z-index: 999; }
+@keyframes glitch-anim { 0% { text-shadow: 2px 0 0 #ff00ff, -2px 0 0 #00ffff; transform: translate(0); } 20% { text-shadow: -2px 0 0 #ff00ff, 2px 0 0 #00ffff; transform: translate(-2px, 1px); } 40% { text-shadow: 2px 0 0 #ff00ff, -2px 0 0 #00ffff; transform: translate(2px, -1px); } 60% { text-shadow: -1px 0 0 #ff00ff, 1px 0 0 #00ffff; transform: translate(1px, 2px); } 80% { text-shadow: 2px 0 0 #ff00ff, -2px 0 0 #00ffff; transform: translate(-1px, -2px); } 100% { text-shadow: -2px 0 0 #ff00ff, 2px 0 0 #00ffff; transform: translate(0); } }
+@keyframes scanline-glitch { 0% { top: -10%; opacity: 0; } 10% { opacity: 1; } 20% { top: 50%; opacity: 0.8; } 22% { top: 52%; opacity: 0.2; } 24% { top: 50%; opacity: 1; } 30% { top: 110%; opacity: 0; } 100% { top: 110%; opacity: 0; } }
+body.glitch-active.skin-classic .track-title { animation: none; }
 
 /* ============================================================
-   LLUVIA DE MATRIX (CANVAS)
-   ============================================================ */
-#matrixRainCanvas {
-  position: fixed;
-  top: 0; left: 0;
-  width: 100vw; height: 100vh;
-  pointer-events: none;
-  z-index: 9997;
-  opacity: 0.8;
-}
-
-/* ============================================================
-   ANIMACIONES SEASONS
+   7. ANIMACIONES SEASONS
    ============================================================ */
 #snowBg { background: linear-gradient(135deg, #1a0000 0%, #0d0000 50%, #001a00 100%); background-size: 300% 300%; animation: christmasBgGradient 8s ease-in-out infinite; }
 @keyframes christmasBgGradient { 0%, 100% { background: linear-gradient(135deg, #2a0000 0%, #1a0000 50%, #001a00 100%); background-size: 300% 300%; } 50% { background: linear-gradient(135deg, #001a00 0%, #0d0d0d 50%, #2a0000 100%); background-size: 300% 300%; } }
@@ -516,7 +519,7 @@ body.skin-matrix .status-badge::before { content: '> '; }
 body.skin-cyberpunk .status-badge::before { content: '⚡ '; }
 
 /* ============================================================
-   TUI Y DISTRO ESTILOS ESPECÍFICOS
+   8. TUI Y DISTRO OVERRIDES
    ============================================================ */
 body.skin-distro-01 .player-card, body.skin-distro-02 .player-card { background: rgba(10, 15, 20, 0.55) !important; backdrop-filter: blur(20px) saturate(140%) !important; -webkit-backdrop-filter: blur(20px) saturate(140%) !important; border: 2px solid var(--accent) !important; box-shadow: 0 0 25px var(--glow-color), 0 0 60px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(255, 255, 255, 0.04) !important; }
 body.skin-distro-01 .bottom-nav, body.skin-distro-02 .bottom-nav { background: rgba(10, 15, 20, 0.6) !important; backdrop-filter: blur(20px) saturate(140%) !important; -webkit-backdrop-filter: blur(20px) saturate(140%) !important; border: 2px solid var(--accent) !important; box-shadow: 0 0 20px var(--glow-color), 0 0 40px rgba(0, 0, 0, 0.5) !important; }
@@ -556,29 +559,7 @@ body.skin-tui #btnEditTuiTheme { background: transparent; color: var(--accent); 
 body.skin-tui #btnEditTuiTheme:hover { background: var(--accent); color: #000; box-shadow: 0 0 15px var(--accent), 0 0 30px var(--glow-color); }
 
 /* ============================================================
-   ASCII FIX & GLITCH
-   ============================================================ */
-body.no-ascii .overlay-ascii-bg { display: none !important; }
-
-body.skin-distro-01 .overlay-ascii-bg, body.skin-distro-02 .overlay-ascii-bg, body.skin-christmas .overlay-ascii-bg, body.skin-halloween .overlay-ascii-bg, body.skin-cyberpunk .overlay-ascii-bg, body.skin-matrix .overlay-ascii-bg { display: flex !important; align-items: center !important; justify-content: center !important; padding: 20px !important; overflow: hidden !important; position: absolute; inset: 0; z-index: 0; }
-body.skin-distro-01 .overlay-ascii-content, body.skin-distro-02 .overlay-ascii-content, body.skin-christmas .overlay-ascii-content, body.skin-halloween .overlay-ascii-content, body.skin-cyberpunk .overlay-ascii-content, body.skin-matrix .overlay-ascii-content { font-family: 'JetBrains Mono', 'Share Tech Mono', 'Fira Code', 'Courier New', monospace !important; font-size: 3.5px !important; line-height: 1.1 !important; white-space: pre !important; color: var(--accent) !important; opacity: 0.25 !important; filter: brightness(1.2) drop-shadow(0 0 8px var(--accent)) !important; transform: scale(1.3) !important; margin: 0 !important; pointer-events: none !important; }
-body.skin-distro-01 .playlist-header, body.skin-distro-01 .playlist-tools, body.skin-distro-01 .playlist-list, body.skin-distro-01 .playlists-list, body.skin-distro-01 .settings-body, body.skin-distro-02 .playlist-header, body.skin-distro-02 .playlist-tools, body.skin-distro-02 .playlist-list, body.skin-distro-02 .playlists-list, body.skin-distro-02 .settings-body, body.skin-christmas .playlist-header, body.skin-christmas .playlist-tools, body.skin-christmas .playlist-list, body.skin-christmas .playlists-list, body.skin-christmas .settings-body, body.skin-halloween .playlist-header, body.skin-halloween .playlist-tools, body.skin-halloween .playlist-list, body.skin-halloween .playlists-list, body.skin-halloween .settings-body, body.skin-cyberpunk .playlist-header, body.skin-cyberpunk .playlist-tools, body.skin-cyberpunk .playlist-list, body.skin-cyberpunk .playlists-list, body.skin-cyberpunk .settings-body, body.skin-matrix .playlist-header, body.skin-matrix .playlist-tools, body.skin-matrix .playlist-list, body.skin-matrix .playlists-list, body.skin-matrix .settings-body { position: relative; z-index: 2 !important; }
-
-body.skin-distro-01 .search-input, body.skin-distro-02 .search-input, body.skin-christmas .search-input, body.skin-halloween .search-input, body.skin-cyberpunk .search-input, body.skin-matrix .search-input { background: #000 !important; color: var(--accent) !important; border: 1px solid var(--accent) !important; border-radius: 0 !important; -webkit-appearance: none !important; appearance: none !important; padding: 10px !important; font-family: 'JetBrains Mono', monospace !important; box-shadow: inset 0 0 8px rgba(0,0,0,0.8) !important; }
-body.skin-distro-01 .search-input::placeholder, body.skin-distro-02 .search-input::placeholder, body.skin-christmas .search-input::placeholder, body.skin-halloween .search-input::placeholder, body.skin-cyberpunk .search-input::placeholder, body.skin-matrix .search-input::placeholder { color: var(--text-muted) !important; opacity: 0.7 !important; }
-body.skin-distro-01 .playlist-list li, body.skin-distro-02 .playlist-list li, body.skin-christmas .playlist-list li, body.skin-halloween .playlist-list li, body.skin-cyberpunk .playlist-list li, body.skin-matrix .playlist-list li { text-shadow: 0 0 5px #000, 0 0 10px #000 !important; }
-body.skin-distro-01 .playlist-overlay, body.skin-distro-01 .modal-overlay { background: #0d1117 !important; } body.skin-distro-02 .playlist-overlay, body.skin-distro-02 .modal-overlay { background: #0d1117 !important; } body.skin-christmas .playlist-overlay, body.skin-christmas .modal-overlay, body.skin-halloween .playlist-overlay, body.skin-halloween .modal-overlay, body.skin-cyberpunk .playlist-overlay, body.skin-cyberpunk .modal-overlay, body.skin-matrix .playlist-overlay, body.skin-matrix .modal-overlay { background: #000000 !important; }
-
-/* GLITCH ANIMATIONS */
-body.glitch-active .track-title, body.glitch-active .header-title { animation: glitch-anim 0.3s infinite linear alternate-reverse; }
-body.glitch-active .player-card { position: relative; }
-body.glitch-active .player-card::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 10px; background: rgba(0, 255, 204, 0.2); box-shadow: 0 0 10px rgba(255, 0, 255, 0.5); animation: scanline-glitch 3s linear infinite; pointer-events: none; z-index: 999; }
-@keyframes glitch-anim { 0% { text-shadow: 2px 0 0 #ff00ff, -2px 0 0 #00ffff; transform: translate(0); } 20% { text-shadow: -2px 0 0 #ff00ff, 2px 0 0 #00ffff; transform: translate(-2px, 1px); } 40% { text-shadow: 2px 0 0 #ff00ff, -2px 0 0 #00ffff; transform: translate(2px, -1px); } 60% { text-shadow: -1px 0 0 #ff00ff, 1px 0 0 #00ffff; transform: translate(1px, 2px); } 80% { text-shadow: 2px 0 0 #ff00ff, -2px 0 0 #00ffff; transform: translate(-1px, -2px); } 100% { text-shadow: -2px 0 0 #ff00ff, 2px 0 0 #00ffff; transform: translate(0); } }
-@keyframes scanline-glitch { 0% { top: -10%; opacity: 0; } 10% { opacity: 1; } 20% { top: 50%; opacity: 0.8; } 22% { top: 52%; opacity: 0.2; } 24% { top: 50%; opacity: 1; } 30% { top: 110%; opacity: 0; } 100% { top: 110%; opacity: 0; } }
-body.glitch-active.skin-classic .track-title { animation: none; }
-
-/* ============================================================
-   RESPONSIVE
+   9. RESPONSIVE
    ============================================================ */
 @media screen and (orientation: landscape) and (max-height: 600px) {
   body { flex-direction: row; align-items: stretch; padding: 0; }
