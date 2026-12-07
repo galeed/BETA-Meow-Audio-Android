@@ -596,3 +596,89 @@ body.skin-tui #btnEditTuiTheme:hover { background: var(--accent); color: #000; b
 @media (min-width: 1024px) { .bottom-sheet-overlay { align-items: center; } .bottom-sheet { border-radius: 16px; max-width: 420px; max-height: 70vh; transform: scale(0.95); } .bottom-sheet-overlay.active .bottom-sheet { transform: scale(1); } .bottom-sheet::before { display: none; } }
 @media (prefers-reduced-motion: reduce) { #snowBg::before, #snowBg::after, #batsBg::before, #batsBg::after, #matrixBg::before, #matrixBg::after, #cyberBg::before, #cyberBg::after, body.skin-christmas .player-card, body.skin-halloween .player-card, body.skin-cyberpunk .player-card, body.skin-matrix .player-card { animation: none !important; } }
 .playlists-list, .playlist-list, .settings-body, .bottom-sheet-list { scroll-behavior: smooth; -webkit-overflow-scrolling: touch; }
+
+/* ============================================================
+   FIX v10.5 — RESTAURACIÓN DEL MENÚ DESPLEGABLE (TUI, DISTROS, SEASONS)
+   ============================================================ */
+
+.tui-theme-menu {
+  position: absolute;
+  top: calc(100% + 8px) !important;
+  left: 50%;
+  transform: translateX(-50%) scale(0.95);
+  width: max-content;
+  min-width: 240px;
+  max-width: 90vw;
+  max-height: 50vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: #000 !important; /* Fondo negro sólido */
+  border: 1px solid var(--accent);
+  box-shadow: 0 0 30px var(--glow-color);
+  padding: 0;
+  z-index: 9999;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  display: none;
+  text-align: left;
+}
+
+/* Mostrar el menú en los skins que lo usan */
+body.skin-tui .tui-theme-menu,
+body.skin-distro-01 .tui-theme-menu,
+body.skin-distro-02 .tui-theme-menu,
+body.skin-christmas .tui-theme-menu,
+body.skin-halloween .tui-theme-menu,
+body.skin-cyberpunk .tui-theme-menu,
+body.skin-matrix .tui-theme-menu {
+  display: block;
+}
+
+/* Animación al abrir */
+body.skin-tui .player-header.menu-open .tui-theme-menu,
+body.skin-distro-01 .player-header.menu-open .tui-theme-menu,
+body.skin-distro-02 .player-header.menu-open .tui-theme-menu,
+body.skin-christmas .player-header.menu-open .tui-theme-menu,
+body.skin-halloween .player-header.menu-open .tui-theme-menu,
+body.skin-cyberpunk .player-header.menu-open .tui-theme-menu,
+body.skin-matrix .player-header.menu-open .tui-theme-menu {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) scale(1);
+}
+
+.tui-theme-header {
+  background: var(--bg-main);
+  border-bottom: 1px solid var(--accent);
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.tui-theme-dots { display: flex; gap: 4px; }
+.tui-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.tui-theme-list { list-style: none; padding: 4px 0; margin: 0; }
+.tui-theme-item {
+  padding: 8px 12px;
+  color: var(--accent);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-left: 2px solid transparent;
+  transition: background 0.1s, border-color 0.1s;
+}
+.tui-theme-item:hover { background: var(--card-bg); border-left-color: var(--accent); }
+.tui-theme-item .tui-dot { width: 14px; height: 14px; }
+.tui-theme-item .tui-check { margin-left: auto; color: var(--accent); font-weight: 700; opacity: 0; }
+.tui-theme-item.active .tui-check { opacity: 1; }
+.tui-theme-item-custom { font-style: italic; }
