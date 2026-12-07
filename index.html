@@ -28,7 +28,6 @@
   <div class="season-bg matrix-bg" id="matrixBg" aria-hidden="true"></div>
   <div class="season-bg cyber-bg" id="cyberBg" aria-hidden="true"></div>
 
-  <!-- Canvas para la lluvia de Matrix -->
   <canvas id="matrixRainCanvas" style="display: none;"></canvas>
 
   <audio id="mainAudioPlayer" preload="auto" playsinline webkit-playsinline crossorigin="anonymous" disableRemotePlayback style="display:none;"></audio>
@@ -37,7 +36,7 @@
   <div id="meow-aviso-privacidad" class="meow-aviso-overlay">
     <div class="meow-aviso-box">
       <h3 id="avisoTitle">🐾 Aviso Gatuno 🐾</h3>
-      <p id="avisoText">Todo el procesamiento de audio se realiza de manera local en tu dispositivo. Ningún archivo o dato personal es subido a servidores externos. ¡Miau!</p>
+      <p id="avisoText">Todo el procesamiento de audio se realiza de manera local en tu dispositivo.</p>
       <label class="meow-checkbox-label"><input type="checkbox" id="meow-check-no-mostrar"> No volver a mostrar</label>
       <button class="meow-btn-cerrar" id="btnCerrarAviso">Entendido 🐱</button>
     </div>
@@ -65,7 +64,6 @@
       <div class="cover-container">
         <img class="cover-art" id="cover" src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='1.5'><path d='M9 18V5l12-2v13'/><circle cx='6' cy='18' r='3'/><circle cx='18' cy='16' r='3'/></svg>" alt="Cover">
         
-        <!-- AGUJA DE VINILO -->
         <div class="vinyl-tonearm" id="vinylTonearm">
           <div class="tonearm-arm-wrapper">
             <svg viewBox="0 0 100 100" width="100%" height="100%">
@@ -84,7 +82,6 @@
           </div>
         </div>
 
-        <!-- NUEVO: CASETE -->
         <div class="cassette-overlay" id="cassetteOverlay">
           <div class="cassette-window">
             <div class="cassette-reel left"></div>
@@ -118,7 +115,6 @@
           <button class="btn btn-play" id="btnPlay" aria-label="Reproducir">▶</button>
           <button class="btn" id="btnNext" aria-label="Siguiente">⏭</button>
           <button class="btn btn-sub" id="btnRepeat" aria-label="Repetir">🔁</button>
-          <!-- NUEVO: BOTÓN A-B -->
           <button class="btn btn-sub" id="btnABLoop" title="Bucle A-B">A-B</button>
         </div>
         <div class="action-buttons-row action-buttons-normal">
@@ -132,12 +128,27 @@
 
       <!-- OVERLAY: FILA -->
       <div class="playlist-overlay" id="playlistOverlay">
-        <div class="overlay-ascii-bg" aria-hidden="true">
-          <pre class="overlay-ascii-content" data-ascii-bg="queue"></pre>
+        <div class="overlay-ascii-bg" aria-hidden="true"><pre class="overlay-ascii-content" data-ascii-bg="queue"></pre></div>
+        <div class="playlist-header">
+          <span class="playlist-title" id="playlistTitle">Fila</span>
+          <button class="btn-icon" id="btnCloseQueue" aria-label="Cerrar">✕</button>
         </div>
-        <div class="playlist-header"><span class="playlist-title" id="playlistTitle">Fila</span><button class="btn-icon" id="btnCloseQueue" aria-label="Cerrar">✕</button></div>
         <div class="playlist-tools">
-          <div class="sort-bar" id="sortBar"><span class="sort-label">Ordenar por:</span><select id="sortSelect" class="sort-select"><option value="default">Original</option><option value="title">Título</option><option value="artist">Artista</option><option value="album">Álbum</option></select></div>
+          <div class="sort-bar" id="sortBar">
+            <span class="sort-label">Ordenar:</span>
+            <select id="sortSelect" class="sort-select">
+              <option value="default">Original</option>
+              <option value="title">Título</option>
+              <option value="artist">Artista</option>
+              <option value="album">Álbum</option>
+              <option value="folder">Carpeta</option> <!-- NUEVO -->
+            </select>
+          </div>
+          <div class="settings-row" style="margin-top: 4px; padding: 0 10px;">
+            <label style="font-size: 0.75rem; color: var(--text-muted); display: flex; align-items: center; gap: 6px;">
+              <input type="checkbox" id="hiResFilterToggle"> Mostrar solo Hi-Res
+            </label>
+          </div>
           <div class="search-box-container" id="searchBoxContainer"><input type="text" id="searchInput" class="search-input" placeholder="Buscar..."></div>
         </div>
         <ul class="playlist-list" id="playlistContainer"></ul>
@@ -145,19 +156,23 @@
 
       <!-- OVERLAY: PLAYLISTS -->
       <div class="playlist-overlay" id="playlistsOverlay">
-        <div class="overlay-ascii-bg" aria-hidden="true">
-          <pre class="overlay-ascii-content" data-ascii-bg="playlists"></pre>
-        </div>
+        <div class="overlay-ascii-bg" aria-hidden="true"><pre class="overlay-ascii-content" data-ascii-bg="playlists"></pre></div>
         <div class="playlist-header"><span class="playlist-title">Playlists</span><button class="btn-icon" id="btnClosePlaylists" aria-label="Cerrar">✕</button></div>
-        <div class="playlist-tools"><div class="sort-bar"><span class="sort-label">Tus listas</span><button class="btn-action" id="btnNewPlaylist" style="padding: 4px 10px; font-size: 0.72rem;">➕ Nueva</button></div></div>
+        <div class="playlist-tools">
+          <div class="sort-bar">
+            <span class="sort-label">Tus listas</span>
+            <div style="display:flex; gap:6px;">
+              <button class="btn-action" id="btnShowHistory" style="padding: 4px 10px; font-size: 0.72rem;">🕒 Historial</button> <!-- NUEVO -->
+              <button class="btn-action" id="btnNewPlaylist" style="padding: 4px 10px; font-size: 0.72rem;">➕ Nueva</button>
+            </div>
+          </div>
+        </div>
         <ul class="playlists-list" id="playlistsList"></ul>
       </div>
 
       <!-- OVERLAY: DETALLE PLAYLIST -->
       <div class="playlist-overlay" id="playlistDetailOverlay">
-        <div class="overlay-ascii-bg" aria-hidden="true">
-          <pre class="overlay-ascii-content" data-ascii-bg="playlist-detail"></pre>
-        </div>
+        <div class="overlay-ascii-bg" aria-hidden="true"><pre class="overlay-ascii-content" data-ascii-bg="playlist-detail"></pre></div>
         <div class="playlist-header">
           <div style="display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0;">
             <button class="btn-icon" id="btnBackToPlaylists" aria-label="Atrás">←</button>
@@ -175,9 +190,7 @@
 
       <!-- OVERLAY: AJUSTES -->
       <div class="modal-overlay" id="settingsOverlay">
-        <div class="overlay-ascii-bg" aria-hidden="true">
-          <pre class="overlay-ascii-content" data-ascii-bg="settings"></pre>
-        </div>
+        <div class="overlay-ascii-bg" aria-hidden="true"><pre class="overlay-ascii-content" data-ascii-bg="settings"></pre></div>
         <div class="playlist-header"><span class="playlist-title">Ajustes ⚙️</span><button class="btn-icon" id="btnCloseSettings" aria-label="Cerrar">✕</button></div>
         <div class="settings-body">
           
@@ -188,12 +201,8 @@
             <div class="settings-row">
               <span class="settings-desc" style="font-weight:600;">Skin:</span>
               <select id="skinSelect" class="settings-select">
-                <optgroup label="Base">
-                  <option value="classic">Classic (Vinilo/Clásico)</option>
-                </optgroup>
-                <optgroup label="Consola TUI">
-                  <option value="tui">Consola TUI</option>
-                </optgroup>
+                <optgroup label="Base"><option value="classic">Classic (Vinilo/Clásico)</option></optgroup>
+                <optgroup label="Consola TUI"><option value="tui">Consola TUI</option></optgroup>
                 <optgroup label="Distros">
                   <option value="distro-01">@distro_01 (13 distros)</option>
                   <option value="distro-02">@distro_02 (13 distros)</option>
@@ -237,43 +246,31 @@
 
           <div class="settings-item" id="asciiSettingItem">
             <div class="settings-title">🔠 Fondo ASCII</div>
-            <div class="settings-desc">Muestra el logo de fondo en Distros y Seasons.</div>
             <div class="settings-row">
               <span class="settings-desc" style="font-weight:600;">Estado:</span>
-              <label class="toggle-switch">
-                <input type="checkbox" id="asciiToggle" checked>
-                <span class="slider"></span>
-              </label>
+              <label class="toggle-switch"><input type="checkbox" id="asciiToggle" checked><span class="slider"></span></label>
             </div>
           </div>
 
           <div class="settings-item">
             <div class="settings-title">👾 Efecto Glitch</div>
-            <div class="settings-desc">Añade fallos visuales y estática a la interfaz.</div>
             <div class="settings-row">
               <span class="settings-desc" style="font-weight:600;">Estado:</span>
-              <label class="toggle-switch">
-                <input type="checkbox" id="glitchToggle">
-                <span class="slider"></span>
-              </label>
+              <label class="toggle-switch"><input type="checkbox" id="glitchToggle"><span class="slider"></span></label>
             </div>
           </div>
 
           <div class="settings-item">
             <div class="settings-title">🟢 Lluvia de Matrix</div>
-            <div class="settings-desc">Activa la cascada de código clásica de Matrix.</div>
             <div class="settings-row">
               <span class="settings-desc" style="font-weight:600;">Estado:</span>
-              <label class="toggle-switch">
-                <input type="checkbox" id="matrixRainToggle">
-                <span class="slider"></span>
-              </label>
+              <label class="toggle-switch"><input type="checkbox" id="matrixRainToggle"><span class="slider"></span></label>
             </div>
           </div>
 
           <div class="settings-item" id="visualizerSettingItem">
             <div class="settings-title">📊 Espectro de Audio</div>
-            <div class="settings-row"><span class="settings-desc">Modo:</span><select id="visualizerSelect" class="settings-select"><option value="off">Off</option><option value="bars">Barras</option><option value="scope">Osciloscopio</option><option value="hybrid">Híbrido</option><option value="spiral">Espiral</option><option value="particles">Partículas</option><option value="3d">3D</option><option value="vu">VU Meter (Agujas)</option></select></div>
+            <div class="settings-row"><span class="settings-desc">Modo:</span><select id="visualizerSelect" class="settings-select"><option value="off">Off</option><option value="bars">Barras</option><option value="scope">Osciloscopio</option><option value="hybrid">Híbrido</option><option value="spiral">Espiral</option><option value="particles">Partículas</option><option value="3d">3D</option><option value="vu">VU Meter</option></select></div>
             <div class="settings-row" style="margin-top:6px;"><span class="settings-desc">Paleta:</span><select id="paletteSelect" class="settings-select"><option value="neon">Neón</option><option value="plasma">Plasma</option><option value="viridis">Viridis</option><option value="cividis">Cividis</option></select></div>
           </div>
 
@@ -334,6 +331,15 @@
           <div class="settings-category-title">⚙️ Sistema y Utilidades</div>
 
           <div class="settings-item">
+            <div class="settings-title">💡 Mantener pantalla encendida</div>
+            <div class="settings-desc">Evita que el móvil se apague al escuchar música.</div>
+            <div class="settings-row">
+              <span class="settings-desc" style="font-weight:600;">Wake Lock:</span>
+              <label class="toggle-switch"><input type="checkbox" id="wakeLockToggle" checked><span class="slider"></span></label> <!-- NUEVO -->
+            </div>
+          </div>
+
+          <div class="settings-item">
             <div class="settings-title">🌙 Sleep Timer</div>
             <div class="settings-row"><span class="settings-desc">Estado:</span><span id="sleepTimerStatus" style="font-size: 0.75rem; color: var(--accent);">Inactivo</span></div>
             <div class="settings-row" style="flex-wrap: wrap; gap: 6px; margin-top: 8px;">
@@ -379,8 +385,8 @@
           <div class="settings-category-title">🐾 Acerca de</div>
 
           <div class="settings-item">
-            <div class="settings-title" id="versionTitle">MEOW AUDIO APP v10.6</div>
-            <div class="settings-desc" id="versionDesc">Resume, A-B Loop, VU Meter, Cassette y Color Dinámico.</div>
+            <div class="settings-title" id="versionTitle">MEOW AUDIO APP v10.7</div>
+            <div class="settings-desc" id="versionDesc">ID3 Editor, Carpetas, Hi-Res, Compartir, WakeLock, Historial.</div>
             
             <a href="https://github.com/galeed/BETA-Meow-Audio-Android" target="_blank" rel="noopener noreferrer" class="github-btn">
               <svg class="github-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -400,6 +406,23 @@
       <button class="nav-btn" id="navPlaylists">📋</button>
       <button class="nav-btn" id="navSearch">🔍</button>
       <button class="nav-btn" id="navSettings">⚙️</button>
+    </div>
+  </div>
+
+  <!-- MODAL: EDITOR ID3 (NUEVO) -->
+  <div class="modal-overlay-simple" id="id3EditorOverlay">
+    <div class="modal-box">
+      <div class="modal-box-title">✏️ Editar Información</div>
+      <label class="settings-desc" style="font-weight:700;">Título</label>
+      <input type="text" class="modal-input" id="id3TitleInput" placeholder="Título de la canción...">
+      <label class="settings-desc" style="font-weight:700;">Artista</label>
+      <input type="text" class="modal-input" id="id3ArtistInput" placeholder="Artista...">
+      <label class="settings-desc" style="font-weight:700;">Álbum</label>
+      <input type="text" class="modal-input" id="id3AlbumInput" placeholder="Álbum...">
+      <div class="modal-box-actions">
+        <button class="btn-action" id="btnCancelId3Edit">Cancelar</button>
+        <button class="btn-action btn-action-magenta" id="btnSaveId3Edit">Guardar</button>
+      </div>
     </div>
   </div>
 
