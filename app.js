@@ -1508,3 +1508,299 @@ if (trackInfoContainer) {
     if (visualizerMode !== 'off') { initWebAudio(); drawVisualizer(); }
   });
 }
+
+/* ============================================================
+   MEOW AUDIO v10.7 — ID3, CARPETAS, HI-RES, COMPARTIR, WAKELOCK, HISTORIAL
+   ============================================================ */
+
+// --- 1. FILTRO HI-RES Y VISTA DE CARPETAS ---
+const hiResFilterToggle = document.getElementById('hiResFilterToggle');
+let hiResFilterActive = false;
+
+if (hiResFilterToggle) {
+  hiResFilterToggle.addEventListener('change', () => {
+    hiResFilterActive = hiResFilterToggle.checked;
+    renderPlaylistUI();
+  });
+}
+
+const originalSortPlaylist = sortPlaylist;
+sortPlaylist = function() {
+  const criteria = sortSelect.value;
+  if (criteria === 'default') return;
+  const currentTrack = playlist[currentIndex];
+  
+  if (criteria === 'folder') {
+    playlist.sort((a, b) => {
+      const folderA = (a.file && a.file.webkitRelativePath) ? a.file.webkitRelativePath.split('/')[0] : 'Raíz';
+      const folderB = (b.file && b.file.webkitRelativePath) ? b.file.webkitRelativePath.split('/')[0] : 'Raíz';
+      return folderA.localeCompare(folderB);
+    });
+  } else {
+    playlist.sort((a, b) => {
+      let valA = (a[criteria] || a.filename || '').toString().toLowerCase();
+      let valB = (b[criteria] || b.filename || '').toString().toLowerCase();
+      return valA.localeCompare(valB, undefined, { numeric: true, sensitivity: 'base' });
+    });
+  }
+  if (currentTrack) currentIndex = playlist.findIndex(track => track === currentTrack);
+};
+
+const originalRenderPlaylistUI = renderPlaylistUI;
+renderPlaylistUI = function() {
+  playlistContainer.innerHTML = '';
+  const isSearchTab = searchBoxContainer.classList.contains('active');
+  const query = searchInput.value.toLowerCase().trim();
+  
+  if (isSearchTab && query.length === 0 && !hiResFilterActive) { 
+    playlistContainer.innerHTML = `<li style="color:var(--text-muted); font-size:0.82rem; padding:20px 10px; text-align:center;">Escribe algo para buscar...</li>`; 
+    return; 
+  }
+  
+  const filtered = playlist.map((track, originalIndex) => ({ track, originalIndex })).filter(({ track }) => {
+    const matchQuery = !query || [track.title, track.artist, track.album, track.filename].some(x => (x || '').toLowerCase().includes(query));
+    const matchHiRes = !hiResFilterActive || track.isHiRes;
+    return matchQuery && matchHiRes;
+  });
+  
+  if (filtered.length === 0) { 
+    playlistContainer.innerHTML = '<li style="color:var(--text-muted); font-size:0.82rem; padding:10px; text-align:center;">No se encontraron canciones</li>'; 
+    return; 
+  }
+  
+  filtered.forEach(({ track, originalIndex }) => {
+    const isFav = isTrackFavorite(track); 
+    const li = document.createElement('li'); 
+    li.className = `playlist-item ${originalIndex === currentIndex ? 'playing' : ''}`;
+    li.innerHTML = `<div style="flex:1;min-width:0;"><div class="playlist-item-title">${escapeHtml(track.title || track.filename)}</div><div class="playlist-item-artist">${escapeHtml(track.artist)} ${track.album ? '• ' + escapeHtml(track.album) : ''}</div></div><div class="playlist-item-actions">${isFav ? '<span class="playlist-item-fav">❤️</span>' : ''}<button class="playlist-item-more" data-index="${originalIndex}" title="Más opciones">⋯</button></div>`;
+    li.addEventListener('click', (e) => { if (e.target.closest('.playlist-item-more')) return; currentIndex = originalIndex; playTrack(currentIndex); closeAllOverlays(); setActiveTab(navHome); });
+    setupLongPress(li, () => openContextMenu(originalIndex)); 
+    const moreBtn = li.querySelector('.playlist-item-more'); 
+    if (moreBtn) moreBtn.addEventListener('click', (e) => { e.stopPropagation(); openContextMenu(originalIndex); });
+    playlistContainer.appendChild(li);
+  });
+};
+
+// --- 2. HISTORIAL DE REPRODUCCIÓN ---
+let playHistory = JSON.parse(localStorage.getItem('meowHistory') || '[]');
+const btnShowHistory = document.getElementById('btnShowHistory');
+
+function addToHistory(track) {
+  if (!track) return;
+  const key = getTrackKey(track);
+  playHistory = playHistory.filter(t => getTrackKey(t) !== key);
+  playHistory.unshift(track);
+  if (playHistory.length > 50) playHistory.pop();
+  localStorage.setItem('meowHistory', JSON.stringify(playHistory));
+}
+
+const originalPlayTrackForHistory = playTrack;
+playTrack = function(index) {
+  originalPlayTrackForHistory(index);
+  if (playlist[index]) addToHistory(playlist[index]);
+};
+
+if (btnShowHistory) {
+  btnShowHistory.addEventListener('click', () => {
+    playlistsOverlay.classList.remove('active');
+    playlistTitle.textContent = "🕒 Historial Reciente";
+    sortBar.style.display = 'none';
+    searchBoxContainer.classList.remove('active');
+    playlistContainer.innerHTML = '';
+    
+    if (playHistory.length === 0) {
+      playlistContainer.innerHTML = '<li style="color:var(--text-muted); padding:20px; text-align:center;">Aún no has escuchado nada.</li>';
+    } else {
+      playHistory.forEach((track, idx) => {
+        const li = document.createElement('li');
+        li.className = 'playlist-item';
+        li.innerHTML = `<div style="flex:1;min-width:0;"><div class="playlist-item-title">${escapeHtml(track.title || track.filename)}</div><div class="playlist-item-artist">${escapeHtml(track.artist)}</div></div>`;
+        li.addEventListener('click', () => {
+          const realIdx = playlist.findIndex(t => getTrackKey(t) === getTrackKey(track));
+          if (realIdx !== -1) {
+            currentIndex = realIdx;
+            playTrack(currentIndex);
+            closeAllOverlays();
+            setActiveTab(navHome);
+          } else {
+            showToast('La canción ya no está en la biblioteca');
+          }
+        });
+        playlistContainer.appendChild(li);
+      });
+    }
+    playlistOverlay.classList.add('active');
+  });
+}
+
+// --- 3. EDITOR DE ETIQUETAS ID3 ---
+const id3EditorOverlay = document.getElementById('id3EditorOverlay');
+const id3TitleInput = document.getElementById('id3TitleInput');
+const id3ArtistInput = document.getElementById('id3ArtistInput');
+const id3AlbumInput = document.getElementById('id3AlbumInput');
+let editingTrackIndex = -1;
+
+function openId3Editor(index) {
+  const track = playlist[index];
+  if (!track) return;
+  editingTrackIndex = index;
+  id3TitleInput.value = track.title || '';
+  id3ArtistInput.value = track.artist || '';
+  id3AlbumInput.value = track.album || '';
+  id3EditorOverlay.classList.add('active');
+}
+
+document.getElementById('btnCancelId3Edit').addEventListener('click', () => id3EditorOverlay.classList.remove('active'));
+document.getElementById('btnSaveId3Edit').addEventListener('click', async () => {
+  if (editingTrackIndex === -1) return;
+  const track = playlist[editingTrackIndex];
+  
+  track.title = id3TitleInput.value.trim() || track.filename;
+  track.artist = id3ArtistInput.value.trim() || 'Biblioteca Local';
+  track.album = id3AlbumInput.value.trim() || '';
+  
+  // Actualizar UI
+  renderPlaylistUI();
+  if (currentIndex === editingTrackIndex) updateCurrentTrackUI(track);
+  
+  // Guardar en IndexedDB (borrar y volver a insertar para actualizar)
+  try {
+    const db = await openDB();
+    const tx = db.transaction(STORE_SONGS, 'readwrite');
+    const store = tx.objectStore(STORE_SONGS);
+    
+    // Si tiene dbId, borramos el viejo y guardamos el nuevo
+    if (track.dbId) {
+      store.delete(track.dbId);
+    }
+    
+    const addReq = store.add({
+      filename: track.filename, ext: track.ext, title: track.title, artist: track.artist, album: track.album,
+      coverBase64: track.coverBase64 || null, specs: track.specs, fileBlob: track.file, isHiRes: track.isHiRes
+    });
+    
+    addReq.onsuccess = (e) => { track.dbId = e.target.result; };
+    
+    tx.oncomplete = () => {
+      showToast('✅ Metadatos actualizados');
+      id3EditorOverlay.classList.remove('active');
+    };
+  } catch(e) {
+    showToast('❌ Error al guardar');
+    console.error(e);
+  }
+});
+
+// --- 4. COMPARTIR CANCIÓN Y OPCIÓN EDITAR EN EL MENÚ CONTEXTUAL ---
+const originalOpenContextMenu = openContextMenu;
+openContextMenu = function(index) {
+  const track = playlist[index];
+  if (!track) return;
+  contextMenuTargetIndex = index; 
+  contextMenuTitle.textContent = track.title || track.filename;
+  contextMenuSubtitle.textContent = `${track.artist || 'Artista'}${track.album ? ' • ' + track.album : ''}`;
+  const isFav = isTrackFavorite(track);
+  
+  // Añadimos Editar Info y Compartir
+  contextMenuList.innerHTML = `
+    <li class="bottom-sheet-item" data-action="play-now">▶ Reproducir ahora</li>
+    <li class="bottom-sheet-item" data-action="enqueue-next">⏭ Añadir a continuación</li>
+    <li class="bottom-sheet-item" data-action="enqueue-end">📋 Añadir al final</li>
+    <li class="bottom-sheet-item" data-action="toggle-favorite">${isFav ? '💔 Quitar de Favoritas' : '❤️ Añadir a Favoritas'}</li>
+    <li class="bottom-sheet-item" data-action="add-to-playlist">💾 Añadir a playlist...</li>
+    <li class="bottom-sheet-item" data-action="share">📤 Compartir canción</li>
+    <li class="bottom-sheet-item" data-action="edit-id3">✏️ Editar información (ID3)</li>
+    <li class="bottom-sheet-item bottom-sheet-item-danger" data-action="remove-from-queue">❌ Quitar de la fila</li>
+  `;
+  contextMenuOverlay.classList.add('active');
+};
+
+if (contextMenuList) {
+  const originalHandler = contextMenuList.onclick;
+  // Reemplazamos el listener para manejar las nuevas acciones
+  contextMenuList.addEventListener('click', async (e) => {
+    const item = e.target.closest('.bottom-sheet-item'); 
+    if (!item) return;
+    const action = item.dataset.action; 
+    const track = playlist[contextMenuTargetIndex]; 
+    if (!track) return;
+    
+    // Si la acción es compartir o editar, la manejamos aquí
+    if (action === 'share') {
+      contextMenuOverlay.classList.remove('active');
+      try {
+        if (navigator.share && navigator.canShare && navigator.canShare({ files: [new File([track.file], track.file.name, { type: track.file.type })] })) {
+          await navigator.share({
+            files: [new File([track.file], track.file.name, { type: track.file.type })],
+            title: track.title,
+            text: `Escucha "${track.title}" de ${track.artist}`
+          });
+        } else {
+          showToast('Compartir no soportado en este navegador');
+        }
+      } catch (err) { console.warn('Error sharing:', err); }
+      return;
+    }
+    
+    if (action === 'edit-id3') {
+      contextMenuOverlay.classList.remove('active');
+      openId3Editor(contextMenuTargetIndex);
+      return;
+    }
+    
+    // Dejar que el flujo original maneje las demás acciones (play, queue, etc.)
+    // Como reemplazamos el evento, disparamos un clic sintético en el manejador original
+    // O mejor, replicamos el switch aquí:
+    contextMenuOverlay.classList.remove('active');
+    setTimeout(() => {
+      switch (action) {
+        case 'play-now': currentIndex = contextMenuTargetIndex; playTrack(currentIndex); closeAllOverlays(); setActiveTab(navHome); break;
+        case 'enqueue-next': enqueueNext(track); break;
+        case 'enqueue-end': enqueueEnd(track); break;
+        case 'toggle-favorite': { const was = isTrackFavorite(track); toggleFavorite(track); showToast(was ? '💔 Quitado' : '❤️ Añadido'); renderPlaylistUI(); break; }
+        case 'add-to-playlist': openAddToPlaylist(track); break;
+        case 'remove-from-queue': removeFromQueue(contextMenuTargetIndex); break;
+      }
+    }, 180);
+  }, { capture: true });
+}
+
+// --- 5. WAKE LOCK (Mantener pantalla encendida) ---
+const wakeLockToggle = document.getElementById('wakeLockToggle');
+let wakeLock = null;
+
+async function requestWakeLock() {
+  if (!wakeLockToggle || !wakeLockToggle.checked) return;
+  try {
+    if ('wakeLock' in navigator) {
+      wakeLock = await navigator.wakeLock.request('screen');
+      wakeLock.addEventListener('release', () => { console.log('Wake Lock liberado'); });
+    }
+  } catch (err) { console.warn(`Wake Lock error: ${err.message}`); }
+}
+
+function releaseWakeLock() {
+  if (wakeLock !== null) {
+    wakeLock.release();
+    wakeLock = null;
+  }
+}
+
+if (wakeLockToggle) {
+  wakeLockToggle.addEventListener('change', () => {
+    if (wakeLockToggle.checked) requestWakeLock();
+    else releaseWakeLock();
+  });
+}
+
+// Re-adquirir Wake Lock si la pestaña vuelve a estar visible
+document.addEventListener('visibilitychange', async () => {
+  if (document.visibilityState === 'visible') requestWakeLock();
+});
+
+// Intentar adquirir al iniciar la reproducción
+if (mainAudio) {
+  mainAudio.addEventListener('play', () => {
+    if (!wakeLock) requestWakeLock();
+  });
+}
