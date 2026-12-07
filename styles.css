@@ -682,3 +682,56 @@ body.skin-matrix .player-header.menu-open .tui-theme-menu {
 .tui-theme-item .tui-check { margin-left: auto; color: var(--accent); font-weight: 700; opacity: 0; }
 .tui-theme-item.active .tui-check { opacity: 1; }
 .tui-theme-item-custom { font-style: italic; }
+
+/* ============================================================
+   v10.6 — NUEVAS FEATURES: CASETTE, A-B LOOP Y COLOR DINÁMICO
+   ============================================================ */
+
+/* 1. SKIN CASSETTE */
+body.skin-cassette {
+  --bg: #1a1a1a; --bg-main: #1a1a1a;
+  --card-bg: #222; --card-border: #444;
+  --accent: #ff9800; --accent-cyan: #ffeb3b;
+  --text: #f0f0f0; --text-muted: #888;
+  --font-family: 'Courier New', monospace;
+  --card-radius: 12px; --cover-radius: 4px; --nav-radius: 12px; --btn-radius: 8px;
+  --glow-color: rgba(255, 152, 0, 0.4);
+  --card-shadow: 0 10px 30px rgba(0,0,0,0.8), inset 0 0 20px rgba(255,152,0,0.1);
+  background: #1a1a1a !important;
+}
+body.skin-cassette .player-card, body.skin-cassette .bottom-nav { border: 2px solid #333 !important; }
+body.skin-cassette .bg-blur, body.skin-cassette .season-bg { display: none !important; }
+body.skin-cassette .cover-container {
+  border-radius: 8px; overflow: hidden; border: 4px solid #333; background: #111;
+}
+body.skin-cassette .cover-art {
+  border-radius: 0; border: none; opacity: 0.8; filter: sepia(0.3) contrast(1.2);
+}
+body.skin-cassette .cassette-overlay {
+  position: absolute; inset: 0; pointer-events: none; z-index: 3; display: flex; justify-content: center; align-items: center;
+}
+body.skin-cassette .cassette-window {
+  width: 70%; height: 40%; background: #333; border-radius: 6px; border: 2px solid #555;
+  display: flex; align-items: center; justify-content: space-between; padding: 10px; position: relative;
+  box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
+}
+body.skin-cassette .cassette-reel {
+  width: 40px; height: 40px; background: #111; border-radius: 50%; border: 4px dashed #ff9800;
+  animation: spinReel 4s linear infinite; animation-play-state: paused;
+}
+body.skin-cassette.vinyl-playing .cassette-reel { animation-play-state: running; }
+body.skin-cassette .cassette-tape {
+  position: absolute; bottom: 10px; left: 10%; width: 80%; height: 4px; background: #4a2e15; border-radius: 2px;
+}
+@keyframes spinReel { 100% { transform: rotate(360deg); } }
+
+/* 2. BOTÓN A-B LOOP */
+#btnABLoop { font-size: 0.75rem !important; font-weight: 900 !important; font-family: monospace; }
+#btnABLoop.active-a { color: #ffb000 !important; opacity: 1; text-shadow: 0 0 5px #ffb000; }
+#btnABLoop.active-b { color: #00ff66 !important; opacity: 1; text-shadow: 0 0 5px #00ff66; }
+
+/* 3. COLOR DINÁMICO (Aplicado desde JS) */
+body.dynamic-color-active .player-card { border-color: var(--dynamic-accent, var(--accent)) !important; box-shadow: 0 0 20px var(--dynamic-glow, transparent) !important; }
+body.dynamic-color-active .btn-play { background: var(--dynamic-accent, var(--accent)) !important; color: #000 !important; }
+body.dynamic-color-active .audio-specs-badge { color: var(--dynamic-accent, var(--accent)) !important; }
+body.dynamic-color-active .seek-bar::-webkit-slider-thumb { background: var(--dynamic-accent, var(--accent)) !important; box-shadow: 0 0 10px var(--dynamic-accent, var(--accent)) !important; }
