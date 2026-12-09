@@ -1226,8 +1226,11 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { up
    ============================================================ */
 
 // --- 1. RESUME PLAYBACK (Recordar posición) ---
+// --- 1. RESUME PLAYBACK (Recordar posición - CORREGIDO) ---
+let pendingResumeTime = 0;
+
 function savePlaybackPosition(track, time) {
-  if (!track || time < 5) return; // No guardar si apenas empezó
+  if (!track || time < 5) return;
   let positions = JSON.parse(localStorage.getItem('meowPlayPositions') || '{}');
   positions[getTrackKey(track)] = time;
   localStorage.setItem('meowPlayPositions', JSON.stringify(positions));
@@ -1238,35 +1241,37 @@ function getPlaybackPosition(track) {
   return positions[getTrackKey(track)] || 0;
 }
 
-// Interceptar la carga de la canción para aplicar la posición
-const originalPlayTrack = playTrack;
-playTrack = function(index) {
-  originalPlayTrack(index);
-  const track = playlist[index];
-  if (!track) return;
-  const savedTime = getPlaybackPosition(track);
-  
-  mainAudio.addEventListener('loadedmetadata', function onLoaded() {
-    mainAudio.removeEventListener('loadedmetadata', onLoaded);
-    if (savedTime > 5 && savedTime < mainAudio.duration - 5) {
-      mainAudio.currentTime = savedTime;
-      showToast(`⏱️ Retomando desde ${formatTime(savedTime)}`);
-    }
+// Guardar posición al pausar
+if (mainAudio) {
+  mainAudio.addEventListener('pause', () => { 
+    if (playlist[currentIndex]) savePlaybackPosition(playlist[currentIndex], mainAudio.currentTime); 
   });
+}
+
+// Interceptar la carga de la canción de forma segura
+const originalPlayTrackForResume = playTrack;
+playTrack = function(index) {
+  // Guardar la posición de la canción actual antes de cambiar
+  if (playlist[currentIndex] && index !== currentIndex) {
+    savePlaybackPosition(playlist[currentIndex], mainAudio.currentTime);
+  }
+
+  const track = playlist[index];
+  pendingResumeTime = track ? getPlaybackPosition(track) : 0;
+  
+  originalPlayTrackForResume(index);
 };
 
-// Guardar posición cada vez que se pausa o cambia de pista
+// Escuchar el evento de metadatos para aplicar el tiempo
+// (Este evento se dispara cuando el nuevo archivo está listo para reproducirse)
 if (mainAudio) {
-  let saveInterval;
-  mainAudio.addEventListener('play', () => {
-    clearInterval(saveInterval);
-    saveInterval = setInterval(() => {
-      if (!mainAudio.paused && playlist[currentIndex]) {
-        savePlaybackPosition(playlist[currentIndex], mainAudio.currentTime);
-      }
-    }, 3000); // Guardar cada 3 segundos
+  mainAudio.addEventListener('loadedmetadata', () => {
+    if (pendingResumeTime > 5 && pendingResumeTime < mainAudio.duration - 5) {
+      mainAudio.currentTime = pendingResumeTime;
+      showToast(`⏱️ Retomando desde ${formatTime(pendingResumeTime)}`);
+    }
+    pendingResumeTime = 0; // Limpiar para la próxima canción
   });
-  mainAudio.addEventListener('pause', () => { if (playlist[currentIndex]) savePlaybackPosition(playlist[currentIndex], mainAudio.currentTime); });
 }
 
 // --- 2. BUCLE A-B ---
