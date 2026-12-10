@@ -1261,15 +1261,13 @@ if (mainAudio) {
 
 // Interceptar la carga de la canción de forma segura
 const originalPlayTrackForResume = playTrack;
-playTrack = function(index) {
-  // Guardar la posición de la canción actual antes de cambiar
+playTrack = function(index, skipResume = false) {
   if (playlist[currentIndex] && index !== currentIndex) {
     savePlaybackPosition(playlist[currentIndex], mainAudio.currentTime);
   }
-
   const track = playlist[index];
-  pendingResumeTime = track ? getPlaybackPosition(track) : 0;
   
+  pendingResumeTime = (skipResume || !track) ? 0 : getPlaybackPosition(track);
   originalPlayTrackForResume(index);
 };
 
