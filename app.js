@@ -1052,8 +1052,19 @@ if (seekBar) { seekBar.addEventListener('input', () => { isUserSeeking = true; i
 
 function togglePlay() { if (!mainAudio.src) return; if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume(); if (mainAudio.paused) { userPausedManually = false; mainAudio.play(); btnPlay.textContent = '⏸'; } else { userPausedManually = true; mainAudio.pause(); btnPlay.textContent = '▶'; } }
 function getNextIndex() { if (playlist.length === 0) return 0; if (playlist.length === 1) return 0; if (isShuffle) { let r; do { r = Math.floor(Math.random() * playlist.length); } while (r === currentIndex); return r; } return (currentIndex + 1) % playlist.length; }
-function playNext() { if (playlist.length === 0) return; if (currentIndex === playlist.length - 1 && repeatMode === 'off' && !isShuffle) { mainAudio.pause(); btnPlay.textContent = '▶'; return; } currentIndex = getNextIndex(); playTrack(currentIndex); }
-function playPrev() { if (playlist.length === 0) return; if (mainAudio.currentTime > 3) { mainAudio.currentTime = 0; updatePositionState(); return; } currentIndex = isShuffle ? getNextIndex() : (currentIndex - 1 + playlist.length) % playlist.length; playTrack(currentIndex); }
+function playNext() { 
+  if (playlist.length === 0) return; 
+  if (currentIndex === playlist.length - 1 && repeatMode === 'off' && !isShuffle) { mainAudio.pause(); btnPlay.textContent = '▶'; return; } 
+  currentIndex = getNextIndex(); 
+  playTrack(currentIndex, true); // <--- 'true' le dice que ignore el resume
+}
+
+function playPrev() { 
+  if (playlist.length === 0) return; 
+  if (mainAudio.currentTime > 3) { mainAudio.currentTime = 0; updatePositionState(); return; } 
+  currentIndex = isShuffle ? getNextIndex() : (currentIndex - 1 + playlist.length) % playlist.length; 
+  playTrack(currentIndex, true); // <--- 'true' le dice que ignore el resume
+}
 
 if (btnPlay) btnPlay.addEventListener('click', togglePlay);
 if (btnNext) btnNext.addEventListener('click', playNext);
