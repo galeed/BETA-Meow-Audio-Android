@@ -1,9 +1,9 @@
 /* =========================================================
-   MEOW AUDIO APP — Service Worker v10.7
+   MEOW AUDIO APP — Service Worker v10.7.1
    ========================================================= */
 
-const CACHE_NAME = 'meow-audio-v10.7';
-const RUNTIME_CACHE = 'meow-runtime-v10.7';
+const CACHE_NAME = 'meow-audio-v10.7.1';
+const RUNTIME_CACHE = 'meow-runtime-v10.7.1';
 
 const APP_SHELL = [
   './',
