@@ -421,17 +421,33 @@
       </div>
     </div>
     
-            <!-- MINI REPRODUCTOR (Spotify Style) -->
+                <!-- MINI REPRODUCTOR (Híbrido: Spotify + Terminal) -->
     <div class="mini-player hidden" id="miniPlayer">
-      <img class="mini-cover" id="miniCover" src="" alt="Cover">
-      <div class="mini-info">
-        <div class="mini-title" id="miniTitle">Canción</div>
-        <div class="mini-artist" id="miniArtist">Artista</div>
+      
+      <!-- CABECERA TERMINAL (Solo visible en TUI, Distros y Matrix) -->
+      <div class="mini-terminal-header">
+        <div class="mini-terminal-dots">
+          <span class="mini-dot red"></span>
+          <span class="mini-dot yellow"></span>
+          <span class="mini-dot green"></span>
+        </div>
+        <span class="mini-terminal-path">meow@audio-box: ~/music</span>
+        <span class="mini-terminal-badge">main*</span>
       </div>
-      <div class="mini-controls">
-        <button class="mini-btn" id="miniPlayPause">▶</button>
-        <button class="mini-btn" id="miniNext">⏭</button>
+
+      <!-- CONTENIDO DEL REPRODUCTOR -->
+      <div class="mini-content-wrapper">
+        <img class="mini-cover" id="miniCover" src="" alt="Cover">
+        <div class="mini-info">
+          <div class="mini-title" id="miniTitle">[#] Canción</div>
+          <div class="mini-artist" id="miniArtist">Artista</div>
+        </div>
+        <div class="mini-controls">
+          <button class="mini-btn" id="miniPlayPause">▶</button>
+          <button class="mini-btn" id="miniNext">⏭</button>
+        </div>
       </div>
+
     </div>
 
     <div class="bottom-nav">
