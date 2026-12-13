@@ -1872,6 +1872,13 @@ setActiveTab = function(activeBtn) {
   toggleMiniPlayerVisibility();
 };
 
+// Actualizar el Mini Player cuando cambia la canción
+const originalUpdateTrackUIForMini2 = updateCurrentTrackUI;
+updateCurrentTrackUI = function(track) {
+  originalUpdateTrackUIForMini2(track);
+  toggleMiniPlayerVisibility();
+};
+
 // --- 2. MODO SOLO PORTADA (FULLSCREEN) ---
 const btnFullCover = document.getElementById('btnFullCover');
 const fullscreenCoverOverlay = document.getElementById('fullscreenCoverOverlay');
