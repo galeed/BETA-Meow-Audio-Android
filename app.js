@@ -1818,3 +1818,239 @@ if (mainAudio) {
     if (!wakeLock) requestWakeLock();
   });
 }
+
+/* ============================================================
+   MEOW AUDIO v10.8 — BACKUP, CARPETAS, FULLSCREEN Y MINI PLAYER
+   ============================================================ */
+
+// --- 1. MINI REPRODUCTOR Y OCULTAR EN INICIO ---
+const miniPlayer = document.getElementById('miniPlayer');
+const miniCover = document.getElementById('miniCover');
+const miniTitle = document.getElementById('miniTitle');
+const miniArtist = document.getElementById('miniArtist');
+const miniPlayPause = document.getElementById('miniPlayPause');
+const miniNext = document.getElementById('miniNext');
+
+// Interceptar actualización de UI para actualizar el mini player
+const originalUpdateTrackUIForMini = updateCurrentTrackUI;
+updateCurrentTrackUI = function(track) {
+  originalUpdateTrackUIForMini(track);
+  if (!track) return;
+  miniCover.src = track.cover;
+  miniTitle.textContent = track.title || track.filename;
+  miniArtist.textContent = track.artist || 'Artista';
+};
+
+// Controlar Play/Pause del mini reproductor
+if (miniPlayPause) {
+  miniPlayPause.addEventListener('click', togglePlay);
+  miniNext.addEventListener('click', playNext);
+  // Sincronizar el icono
+  if (mainAudio) {
+    mainAudio.addEventListener('play', () => miniPlayPause.textContent = '⏸');
+    mainAudio.addEventListener('pause', () => miniPlayPause.textContent = '▶');
+  }
+}
+
+// Mostrar/Ocultar el mini reproductor según la pestaña activa (Oculto en Inicio)
+function toggleMiniPlayerVisibility() {
+  if (!miniPlayer) return;
+  const isHome = navHome.classList.contains('active');
+  const hasTrack = playlist.length > 0 && playlist[currentIndex];
+  
+  if (isHome || !hasTrack) {
+    miniPlayer.classList.add('hidden');
+  } else {
+    miniPlayer.classList.remove('hidden');
+  }
+}
+
+// Sobrescribir setActiveTab para verificar el mini player
+const originalSetActiveTab = setActiveTab;
+setActiveTab = function(activeBtn) {
+  originalSetActiveTab(activeBtn);
+  toggleMiniPlayerVisibility();
+};
+
+// --- 2. MODO SOLO PORTADA (FULLSCREEN) ---
+const btnFullCover = document.getElementById('btnFullCover');
+const fullscreenCoverOverlay = document.getElementById('fullscreenCoverOverlay');
+const fullscreenCoverImg = document.getElementById('fullscreenCoverImg');
+const fullscreenTitle = document.getElementById('fullscreenTitle');
+const fullscreenArtist = document.getElementById('fullscreenArtist');
+
+if (btnFullCover) {
+  btnFullCover.addEventListener('click', () => {
+    const track = playlist[currentIndex];
+    if (!track) return;
+    fullscreenCoverImg.src = track.cover;
+    fullscreenTitle.textContent = track.title;
+    fullscreenArtist.textContent = track.artist;
+    fullscreenCoverOverlay.classList.add('active');
+  });
+}
+if (fullscreenCoverOverlay) {
+  fullscreenCoverOverlay.addEventListener('click', () => {
+    fullscreenCoverOverlay.classList.remove('active');
+  });
+}
+
+// --- 3. BACKUP Y RESTAURACIÓN (Soporta FLAC/WAV) ---
+document.getElementById('btnBackupAll').addEventListener('click', async () => {
+  if (playlist.length === 0) return alert('No hay música para exportar');
+  showToast('⏳ Empaquetando música... (puede tardar)');
+  
+  try {
+    const backupData = [];
+    
+    // Iterar sobre la lista para extraer los Blobs y convertirlos a Base64
+    for (const track of playlist) {
+      const base64File = await new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onloadend = () => resolve(reader.result);
+        reader.readAsDataURL(track.file);
+      });
+      
+      backupData.push({
+        filename: track.filename, ext: track.ext, title: track.title, artist: track.artist, album: track.album,
+        specs: track.specs, isHiRes: track.isHiRes, coverBase64: track.coverBase64,
+        fileBase64: base64File
+      });
+    }
+    
+    const jsonStr = JSON.stringify(backupData);
+    downloadFile(jsonStr, 'meow_backup.json', 'application/json');
+    showToast('✅ Backup descargado');
+  } catch (e) {
+    console.error(e);
+    showToast('❌ Error al hacer backup');
+  }
+});
+
+document.getElementById('importBackupInput').addEventListener('change', (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  
+  showToast('⏳ Restaurando biblioteca...');
+  const reader = new FileReader();
+  reader.onload = async (evt) => {
+    try {
+      const data = JSON.parse(evt.target.result);
+      const newTracks = [];
+      
+      for (const item of data) {
+        // Convertir Base64 de vuelta a Blob
+        const res = await fetch(item.fileBase64);
+        const blob = await res.blob();
+        // Recrear el archivo
+        const restoredFile = new File([blob], item.filename + '.' + item.ext, { type: blob.type });
+        
+        newTracks.push({
+          file: restoredFile, filename: item.filename, ext: item.ext, title: item.title, artist: item.artist, album: item.album,
+          cover: item.coverBase64 || DEFAULT_COVER, coverBase64: item.coverBase64, specs: item.specs, isHiRes: item.isHiRes
+        });
+      }
+      
+      playlist = [...playlist, ...newTracks];
+      await saveTracksToDB(newTracks);
+      renderPlaylistUI();
+      showToast(`✅ ${newTracks.length} canciones restauradas`);
+    } catch (err) {
+      console.error(err);
+      showToast('❌ Archivo de backup inválido');
+    }
+  };
+  reader.readAsText(file);
+});
+
+// --- 4. NAVEGADOR DE CARPETAS ---
+const folderNavOverlay = document.getElementById('folderNavOverlay');
+const folderList = document.getElementById('folderList');
+const folderNavTitle = document.getElementById('folderNavTitle');
+
+// Añadir botón en el menú de ajustes o en el de la cola
+// Agregamos un botón "Carpetas" en la barra de ordenamiento
+const sortBarEl = document.getElementById('sortBar');
+if (sortBarEl) {
+  const folderBtn = document.createElement('button');
+  folderBtn.className = 'btn-action';
+  folderBtn.style.marginLeft = '8px';
+  folderBtn.textContent = '📂';
+  folderBtn.title = 'Ver Carpetas';
+  folderBtn.onclick = () => openFolderNav('Raíz');
+  sortBarEl.appendChild(folderBtn);
+}
+
+function openFolderNav(currentPath) {
+  folderNavOverlay.classList.add('active');
+  folderNavTitle.textContent = `📂 ${currentPath}`;
+  folderList.innerHTML = '';
+  
+  // Extraer carpetas únicas
+  const folders = new Set();
+  const tracksInFolder = [];
+  
+  playlist.forEach(track => {
+    let path = 'Raíz';
+    if (track.file && track.file.webkitRelativePath) {
+      const parts = track.file.webkitRelativePath.split('/');
+      // Si estamos en la raíz, extraemos el primer nivel
+      if (currentPath === 'Raíz' && parts.length > 1) {
+        path = parts[0];
+      } else if (currentPath !== 'Raíz' && parts.length > 1) {
+        // Lógica para subcarpetas (simplificada)
+        const relativePath = track.file.webkitRelativePath.substring(track.file.webkitRelativePath.indexOf(currentPath) + currentPath.length + 1);
+        const nextPart = relativePath.split('/')[0];
+        if (nextPart && nextPart !== track.filename + '.' + track.ext) {
+           path = nextPart;
+        } else {
+           path = currentPath; // Está directamente en esta carpeta
+        }
+      }
+    }
+    
+    if (path !== 'Raíz' && path !== currentPath) {
+      folders.add(path);
+    } else if (path === currentPath) {
+      tracksInFolder.push(track);
+    }
+  });
+  
+  // Si no estamos en la raíz, mostrar botón para volver
+  if (currentPath !== 'Raíz') {
+    const backLi = document.createElement('li');
+    backLi.className = 'folder-item';
+    backLi.innerHTML = '<span class="folder-icon">🔙</span> Volver atrás';
+    backLi.onclick = () => openFolderNav('Raíz');
+    folderList.appendChild(backLi);
+  }
+  
+  // Mostrar carpetas
+  Array.from(folders).forEach(folder => {
+    const li = document.createElement('li');
+    li.className = 'folder-item';
+    li.innerHTML = `<span class="folder-icon">📁</span> ${folder}`;
+    li.onclick = () => openFolderNav(folder);
+    folderList.appendChild(li);
+  });
+  
+  // Mostrar canciones en esta carpeta
+  tracksInFolder.forEach(track => {
+    const li = document.createElement('li');
+    li.className = 'folder-item';
+    li.innerHTML = `<span class="folder-icon">🎵</span> ${track.title}`;
+    li.onclick = () => {
+      currentIndex = playlist.indexOf(track);
+      playTrack(currentIndex, true);
+      folderNavOverlay.classList.remove('active');
+      setActiveTab(navHome);
+    };
+    folderList.appendChild(li);
+  });
+  
+  if (folders.size === 0 && tracksInFolder.length === 0) {
+    folderList.innerHTML = '<li style="padding:20px; text-align:center; color:var(--text-muted);">No hay carpetas detectadas.</li>';
+  }
+}
+
+document.getElementById('btnCloseFolderNav').onclick = () => folderNavOverlay.classList.remove('active');
