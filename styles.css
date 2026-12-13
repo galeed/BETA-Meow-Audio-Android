@@ -747,58 +747,143 @@ body.dynamic-color-active .seek-bar::-webkit-slider-thumb { background: var(--dy
    v10.8 — MINI PLAYER, FULLSCREEN COVER Y BACKUP
    ============================================================ */
 
-/* 1. MINI REPRODUCTOR (Estilo Spotify) */
+/* ============================================================
+   v10.9 — MINI REPRODUCTOR HÍBRIDO (Spotify + Terminal)
+   ============================================================ */
+
 .mini-player {
   position: fixed;
-  bottom: calc(env(safe-area-inset-bottom, 0px) + 65px); /* Justo encima del nav */
-  left: 10px;
-  right: 10px;
-  max-width: 360px;
-  margin: 0 auto;
-  background: #282828; /* Gris oscuro estilo Spotify */
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 65px);
+  left: 10px; right: 10px; max-width: 360px; margin: 0 auto;
+  background: #282828;
   border-radius: 8px;
-  display: flex;
-  align-items: center;
-  padding: 8px 12px;
-  gap: 10px;
+  display: flex; flex-direction: column;
   box-shadow: 0 4px 15px rgba(0,0,0,0.5);
   z-index: 50;
   transition: transform 0.3s ease, opacity 0.3s ease;
-}
-body.skin-tui .mini-player, body.skin-distro-01 .mini-player, body.skin-distro-02 .mini-player, body.skin-matrix .mini-player {
-  background: #000; border: 1px solid var(--accent); border-radius: 0;
+  overflow: hidden;
 }
 .mini-player.hidden {
   transform: translateY(150%);
   opacity: 0;
   pointer-events: none;
 }
-.mini-cover {
-  width: 40px; height: 40px;
+
+/* Estructura base de contenido */
+.mini-content-wrapper {
+  display: flex; align-items: center; padding: 8px 12px; gap: 10px;
+}
+.mini-cover { width: 40px; height: 40px; border-radius: 4px; object-fit: cover; background: #111; }
+.mini-info { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; }
+.mini-title { font-size: 0.85rem; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mini-artist { font-size: 0.7rem; color: #b3b3b3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mini-controls { display: flex; gap: 8px; align-items: center; }
+.mini-btn { background: none; border: none; color: #fff; font-size: 1.2rem; cursor: pointer; padding: 4px; }
+
+/* Ocultar cabecera terminal por defecto */
+.mini-terminal-header { display: none; }
+
+/* ============================================================
+   ESTILO TERMINAL: Solo para TUI, DISTROS y MATRIX
+   ============================================================ */
+body.skin-tui .mini-player,
+body.skin-distro-01 .mini-player,
+body.skin-distro-02 .mini-player,
+body.skin-matrix .mini-player {
+  background: var(--bg-main);
+  border: 1px solid var(--accent);
+  border-radius: 0;
+  padding: 0;
+}
+
+body.skin-tui .mini-terminal-header,
+body.skin-distro-01 .mini-terminal-header,
+body.skin-distro-02 .mini-terminal-header,
+body.skin-matrix .mini-terminal-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background: rgba(0,0,0,0.6);
+  border-bottom: 1px solid var(--accent);
+  width: 100%;
+}
+
+/* Botones de la ventana (Rojo, Amarillo, Verde) */
+.mini-terminal-dots { display: flex; gap: 5px; align-items: center; }
+.mini-dot { width: 10px; height: 10px; border-radius: 50%; }
+.mini-dot.red { background: #ff5f56; }
+.mini-dot.yellow { background: #ffbd2e; }
+.mini-dot.green { background: #27c93f; }
+
+.mini-terminal-path {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--accent);
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: var(--glow);
+}
+
+.mini-terminal-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  background: rgba(255,255,255,0.1);
+  color: var(--accent);
+  padding: 2px 6px;
   border-radius: 4px;
-  object-fit: cover;
-  background: #111;
+  border: 1px solid var(--accent);
 }
-.mini-info {
-  flex: 1; min-width: 0;
-  display: flex; flex-direction: column; justify-content: center;
+
+/* Caja del contenido con efecto "GUI Dashboard" */
+body.skin-tui .mini-content-wrapper,
+body.skin-distro-01 .mini-content-wrapper,
+body.skin-distro-02 .mini-content-wrapper,
+body.skin-matrix .mini-content-wrapper {
+  margin: 8px;
+  padding: 8px 10px;
+  background: rgba(0,0,0,0.4);
+  border: 1px solid var(--accent);
+  box-shadow: inset 0 0 10px var(--glow-color);
 }
-.mini-title {
-  font-size: 0.85rem; font-weight: 700; color: #fff;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+
+body.skin-tui .mini-cover,
+body.skin-distro-01 .mini-cover,
+body.skin-distro-02 .mini-cover,
+body.skin-matrix .mini-cover {
+  border-radius: 0;
+  border: 1px solid var(--accent);
+  filter: grayscale(0.5) sepia(0.3) hue-rotate(80deg); /* Tinte terminal */
 }
-.mini-artist {
-  font-size: 0.7rem; color: #b3b3b3;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+
+body.skin-tui .mini-title,
+body.skin-distro-01 .mini-title,
+body.skin-distro-02 .mini-title,
+body.skin-matrix .mini-title {
+  color: var(--accent) !important;
+  font-family: 'JetBrains Mono', monospace;
+  text-shadow: var(--glow);
 }
-.mini-controls {
-  display: flex; gap: 8px; align-items: center;
+
+body.skin-tui .mini-artist,
+body.skin-distro-01 .mini-artist,
+body.skin-distro-02 .mini-artist,
+body.skin-matrix .mini-artist {
+  color: var(--text-muted) !important;
+  font-family: 'JetBrains Mono', monospace;
 }
-.mini-btn {
-  background: none; border: none; color: #fff; font-size: 1.2rem;
-  cursor: pointer; padding: 4px;
+
+body.skin-tui .mini-btn,
+body.skin-distro-01 .mini-btn,
+body.skin-distro-02 .mini-btn,
+body.skin-matrix .mini-btn {
+  color: var(--accent);
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: bold;
+  text-shadow: var(--glow);
 }
-body.skin-tui .mini-title, body.skin-distro-01 .mini-title, body.skin-distro-02 .mini-title { color: var(--accent); font-family: 'JetBrains Mono', monospace; }
 
 /* 2. MODO SOLO PORTADA (FULLSCREEN) */
 .fullscreen-cover-overlay {
