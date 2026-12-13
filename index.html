@@ -121,6 +121,7 @@
           <button class="btn btn-sub" id="btnABLoop" title="Bucle A-B">A-B</button>
         </div>
         <div class="action-buttons-row action-buttons-normal">
+                    <button class="icon-action-btn" id="btnFullCover" title="Solo Portada">🖼️</button>
           <button class="icon-action-btn" id="btnFullscreen" title="Pantalla completa">⛶</button>
           <button class="icon-action-btn" id="btnRotate" title="Girar pantalla">🔄</button>
           <button class="icon-action-btn" id="btnCrt" title="Efecto CRT">📺</button>
@@ -192,6 +193,7 @@
       </div>
 
       <!-- OVERLAY: AJUSTES -->
+      
       <div class="modal-overlay" id="settingsOverlay">
         <div class="overlay-ascii-bg" aria-hidden="true"><pre class="overlay-ascii-content" data-ascii-bg="settings"></pre></div>
         <div class="playlist-header"><span class="playlist-title">Ajustes ⚙️</span><button class="btn-icon" id="btnCloseSettings" aria-label="Cerrar">✕</button></div>
@@ -382,6 +384,15 @@
               <button class="btn-action" id="exportM3u8">Exportar .m3u8</button>
               <button class="btn-action" id="exportJson">Exportar .json</button>
               <button class="btn-action btn-action-magenta" id="exportReport">Reporte .txt</button>
+                        <div class="settings-item">
+            <div class="settings-title">💾 Backup Completo</div>
+            <div class="settings-desc">Guarda tu música (FLAC/WAV incluidos) o restáurala desde un archivo.</div>
+            <div style="display:flex; flex-direction:column; gap:6px; margin-top:8px;">
+              <button class="btn-action" id="btnBackupAll">📦 Descargar Backup (JSON)</button>
+              <div class="file-input-wrapper" style="display:block;">
+                <button class="btn-action" style="width:100%;">📥 Restaurar Backup</button>
+                <input type="file" id="importBackupInput" class="real-file-input" accept=".json">
+            
             </div>
           </div>
 
@@ -400,6 +411,19 @@
           </div>
           
         </div>
+      </div>
+    </div>
+    
+        <!-- NUEVO: MINI REPRODUCTOR (Spotify Style) -->
+    <div class="mini-player" id="miniPlayer" style="display: none;">
+      <img class="mini-cover" id="miniCover" src="" alt="Cover">
+      <div class="mini-info">
+        <div class="mini-title" id="miniTitle">Canción</div>
+        <div class="mini-artist" id="miniArtist">Artista</div>
+      </div>
+      <div class="mini-controls">
+        <button class="mini-btn" id="miniPlayPause">▶</button>
+        <button class="mini-btn" id="miniNext">⏭</button>
       </div>
     </div>
 
@@ -440,8 +464,28 @@
 
   <div class="distro-boot-overlay" id="distroBootOverlay"><div class="distro-boot-terminal"><pre id="distroBootText"></pre><span class="distro-boot-cursor">█</span></div></div>
   <div class="drag-drop-overlay" id="dragDropOverlay"><div class="drag-drop-content"><div class="drag-drop-icon">📁</div><div class="drag-drop-title">Suelta archivos aquí</div><div class="drag-drop-subtitle">Se añadirán a la biblioteca</div></div></div>
+  
+    <!-- NUEVO: MODO SOLO PORTADA -->
+  <div class="fullscreen-cover-overlay" id="fullscreenCoverOverlay">
+    <img class="fullscreen-cover-img" id="fullscreenCoverImg" src="" alt="Full Cover">
+    <div class="fullscreen-info" id="fullscreenInfo">
+      <h2 id="fullscreenTitle">Canción</h2>
+      <p id="fullscreenArtist">Artista</p>
+    </div>
+  </div>
+
+  <!-- NUEVO: NAVEGADOR DE CARPETAS -->
+  <div class="modal-overlay" id="folderNavOverlay">
+    <div class="playlist-header">
+      <span class="playlist-title" id="folderNavTitle">📂 Carpetas</span>
+      <button class="btn-icon" id="btnCloseFolderNav">✕</button>
+    </div>
+    <ul class="playlist-list" id="folderList" style="padding-top:10px;"></ul>
+  </div>
 
   <script src="app.js" defer></script>
+  
+  
   
 </body>
 </html>
