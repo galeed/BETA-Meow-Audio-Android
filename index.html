@@ -8,14 +8,11 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="theme-color" content="#0f1015" id="metaTheme">
   <meta name="description" content="Reproductor de audio local con skins.">
-  
-  <title>🐱 MEOW AUDIO APP</title>
-  
+  <title>MEOW AUDIO APP</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-  
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Share+Tech+Mono&display=swap">
@@ -121,8 +118,8 @@
           <button class="btn btn-sub" id="btnABLoop" title="Bucle A-B">A-B</button>
         </div>
         <div class="action-buttons-row action-buttons-normal">
-                    <button class="icon-action-btn" id="btnFullCover" title="Solo Portada">🖼️</button>
           <button class="icon-action-btn" id="btnFullscreen" title="Pantalla completa">⛶</button>
+          <button class="icon-action-btn" id="btnFullCover" title="Solo Portada">🖼️</button>
           <button class="icon-action-btn" id="btnRotate" title="Girar pantalla">🔄</button>
           <button class="icon-action-btn" id="btnCrt" title="Efecto CRT">📺</button>
           <div class="file-input-wrapper"><button class="icon-action-btn" title="Añadir archivos">➕</button><input type="file" id="fileInput" class="real-file-input" multiple accept=".mp3,.wav,.ogg,.flac,.m4a,.aac,audio/*"></div>
@@ -145,7 +142,7 @@
               <option value="title">Título</option>
               <option value="artist">Artista</option>
               <option value="album">Álbum</option>
-              <option value="folder">Carpeta</option> <!-- NUEVO -->
+              <option value="folder">Carpeta</option>
             </select>
           </div>
           <div class="settings-row" style="margin-top: 4px; padding: 0 10px;">
@@ -166,7 +163,7 @@
           <div class="sort-bar">
             <span class="sort-label">Tus listas</span>
             <div style="display:flex; gap:6px;">
-              <button class="btn-action" id="btnShowHistory" style="padding: 4px 10px; font-size: 0.72rem;">🕒 Historial</button> <!-- NUEVO -->
+              <button class="btn-action" id="btnShowHistory" style="padding: 4px 10px; font-size: 0.72rem;">🕒 Historial</button>
               <button class="btn-action" id="btnNewPlaylist" style="padding: 4px 10px; font-size: 0.72rem;">➕ Nueva</button>
             </div>
           </div>
@@ -193,7 +190,6 @@
       </div>
 
       <!-- OVERLAY: AJUSTES -->
-      
       <div class="modal-overlay" id="settingsOverlay">
         <div class="overlay-ascii-bg" aria-hidden="true"><pre class="overlay-ascii-content" data-ascii-bg="settings"></pre></div>
         <div class="playlist-header"><span class="playlist-title">Ajustes ⚙️</span><button class="btn-icon" id="btnCloseSettings" aria-label="Cerrar">✕</button></div>
@@ -287,7 +283,7 @@
           </div>
 
           <div class="settings-item">
-            <div class="settings-title">🎚 Crossfade</div>
+            <div class="settings-title">🎚 Crossfade Real</div>
             <div class="settings-row"><span class="settings-desc">Estado:</span><label class="toggle-switch"><input type="checkbox" id="crossfadeToggle"><span class="slider"></span></label></div>
             <div class="settings-row" style="margin-top: 6px;"><span class="settings-desc">Duración: <span id="crossfadeVal">3</span>s</span><input type="range" id="crossfadeTime" min="1" max="12" value="3" step="0.5" style="width:140px; accent-color:var(--accent);"></div>
           </div>
@@ -340,7 +336,7 @@
             <div class="settings-desc">Evita que el móvil se apague al escuchar música.</div>
             <div class="settings-row">
               <span class="settings-desc" style="font-weight:600;">Wake Lock:</span>
-              <label class="toggle-switch"><input type="checkbox" id="wakeLockToggle" checked><span class="slider"></span></label> <!-- NUEVO -->
+              <label class="toggle-switch"><input type="checkbox" id="wakeLockToggle" checked><span class="slider"></span></label>
             </div>
           </div>
 
@@ -384,12 +380,8 @@
               <button class="btn-action" id="exportM3u8">Exportar .m3u8</button>
               <button class="btn-action" id="exportJson">Exportar .json</button>
               <button class="btn-action btn-action-magenta" id="exportReport">Reporte .txt</button>
-                        <div class="settings-item">
-
-            
             </div>
           </div>
-        </div>
 
           <div class="settings-item">
             <div class="settings-title">💾 Backup Completo</div>
@@ -406,8 +398,8 @@
           <div class="settings-category-title">🐾 Acerca de</div>
 
           <div class="settings-item">
-            <div class="settings-title" id="versionTitle">MEOW AUDIO APP v10.7.1</div>
-            <div class="settings-desc" id="versionDesc">ID3 Editor, Carpetas, Hi-Res, Compartir, WakeLock, Historial.</div>
+            <div class="settings-title" id="versionTitle">MEOW AUDIO APP v10.9</div>
+            <div class="settings-desc" id="versionDesc">ID3 Editor, Carpetas, Hi-Res, Compartir, WakeLock, Historial, Mini Player.</div>
             
             <a href="https://github.com/galeed/BETA-Meow-Audio-Android" target="_blank" rel="noopener noreferrer" class="github-btn">
               <svg class="github-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -420,8 +412,8 @@
         </div>
       </div>
     </div>
-    
-                <!-- MINI REPRODUCTOR (Híbrido: Spotify + Terminal) -->
+
+    <!-- NUEVO: MINI REPRODUCTOR HÍBRIDO -->
     <div class="mini-player hidden" id="miniPlayer">
       
       <!-- CABECERA TERMINAL (Solo visible en TUI, Distros y Matrix) -->
@@ -459,7 +451,7 @@
     </div>
   </div>
 
-  <!-- MODAL: EDITOR ID3 (NUEVO) -->
+  <!-- MODAL: EDITOR ID3 -->
   <div class="modal-overlay-simple" id="id3EditorOverlay">
     <div class="modal-box">
       <div class="modal-box-title">✏️ Editar Información</div>
@@ -476,7 +468,25 @@
     </div>
   </div>
 
-  <!-- MODALES -->
+  <!-- MODAL: NAVEGADOR DE CARPETAS -->
+  <div class="modal-overlay" id="folderNavOverlay">
+    <div class="playlist-header">
+      <span class="playlist-title" id="folderNavTitle">📂 Carpetas</span>
+      <button class="btn-icon" id="btnCloseFolderNav">✕</button>
+    </div>
+    <ul class="playlist-list" id="folderList" style="padding-top:10px;"></ul>
+  </div>
+
+  <!-- MODAL: SOLO PORTADA -->
+  <div class="fullscreen-cover-overlay" id="fullscreenCoverOverlay">
+    <img class="fullscreen-cover-img" id="fullscreenCoverImg" src="" alt="Full Cover">
+    <div class="fullscreen-info" id="fullscreenInfo">
+      <h2 id="fullscreenTitle">Canción</h2>
+      <p id="fullscreenArtist">Artista</p>
+    </div>
+  </div>
+
+  <!-- MODALES GENERALES -->
   <div class="bottom-sheet-overlay" id="contextMenuOverlay"><div class="bottom-sheet" id="contextMenu"><div class="bottom-sheet-header"><div class="bottom-sheet-title" id="contextMenuTitle">Canción</div><div class="bottom-sheet-subtitle" id="contextMenuSubtitle">Artista</div></div><ul class="bottom-sheet-list" id="contextMenuList"></ul><button class="bottom-sheet-cancel" id="btnCancelContextMenu">Cancelar</button></div></div>
   <div class="bottom-sheet-overlay" id="addToPlaylistOverlay"><div class="bottom-sheet" id="addToPlaylistSheet"><div class="bottom-sheet-header"><div class="bottom-sheet-title">Añadir a playlist</div><div class="bottom-sheet-subtitle" id="addToPlaylistSubtitle">Canción</div></div><ul class="bottom-sheet-list" id="addToPlaylistList"></ul><button class="bottom-sheet-cancel" id="btnCancelAddToPlaylist">Cancelar</button></div></div>
   <div class="modal-overlay-simple" id="playlistModalOverlay"><div class="modal-box"><div class="modal-box-title" id="playlistModalTitle">Nueva playlist</div><input type="text" class="modal-input" id="playlistNameInput" placeholder="Nombre..." maxlength="50" autocomplete="off"><div class="modal-box-actions"><button class="btn-action" id="btnCancelPlaylistModal">Cancelar</button><button class="btn-action btn-action-magenta" id="btnConfirmPlaylistModal">Crear</button></div></div></div>
@@ -487,28 +497,7 @@
 
   <div class="distro-boot-overlay" id="distroBootOverlay"><div class="distro-boot-terminal"><pre id="distroBootText"></pre><span class="distro-boot-cursor">█</span></div></div>
   <div class="drag-drop-overlay" id="dragDropOverlay"><div class="drag-drop-content"><div class="drag-drop-icon">📁</div><div class="drag-drop-title">Suelta archivos aquí</div><div class="drag-drop-subtitle">Se añadirán a la biblioteca</div></div></div>
-  
-    <!-- NUEVO: MODO SOLO PORTADA -->
-  <div class="fullscreen-cover-overlay" id="fullscreenCoverOverlay">
-    <img class="fullscreen-cover-img" id="fullscreenCoverImg" src="" alt="Full Cover">
-    <div class="fullscreen-info" id="fullscreenInfo">
-      <h2 id="fullscreenTitle">Canción</h2>
-      <p id="fullscreenArtist">Artista</p>
-    </div>
-  </div>
-
-  <!-- NUEVO: NAVEGADOR DE CARPETAS -->
-  <div class="modal-overlay" id="folderNavOverlay">
-    <div class="playlist-header">
-      <span class="playlist-title" id="folderNavTitle">📂 Carpetas</span>
-      <button class="btn-icon" id="btnCloseFolderNav">✕</button>
-    </div>
-    <ul class="playlist-list" id="folderList" style="padding-top:10px;"></ul>
-  </div>
 
   <script src="app.js" defer></script>
-  
-  
-  
 </body>
 </html>
