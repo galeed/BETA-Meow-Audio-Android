@@ -1832,14 +1832,12 @@ const miniPlayPause = document.getElementById('miniPlayPause');
 const miniNext = document.getElementById('miniNext');
 
 // Interceptar actualización de UI para actualizar el mini player
-const originalUpdateTrackUIForMini = updateCurrentTrackUI;
-updateCurrentTrackUI = function(track) {
-  originalUpdateTrackUIForMini(track);
-  if (!track) return;
-  miniCover.src = track.cover;
-  miniTitle.textContent = track.title || track.filename;
-  miniArtist.textContent = track.artist || 'Artista';
-};
+  const isTerminalSkin = document.body.classList.contains('skin-tui') || 
+                         document.body.classList.contains('skin-distro-01') || 
+                         document.body.classList.contains('skin-distro-02') || 
+                         document.body.classList.contains('skin-matrix');
+  
+  miniTitle.textContent = (isTerminalSkin ? '[#] ' : '') + (track.title || track.filename);
 
 // Controlar Play/Pause del mini reproductor
 if (miniPlayPause) {
