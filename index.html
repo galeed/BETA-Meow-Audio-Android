@@ -116,6 +116,26 @@
     </div>
   </div>
 
+  <script>
+    (function() {
+      var aviso = document.getElementById('meow-aviso-privacidad');
+      var btn = document.getElementById('btnCerrarAviso');
+      var cb = document.getElementById('meow-check-no-mostrar');
+      if (localStorage.getItem('meowOcultarAviso') === 'true' && aviso) {
+        aviso.style.display = 'none';
+      }
+      function cerrarAviso(e) {
+        if (e) e.stopPropagation();
+        if (cb && cb.checked) localStorage.setItem('meowOcultarAviso', 'true');
+        if (aviso) aviso.style.display = 'none';
+      }
+      if (btn) {
+        btn.addEventListener('click', cerrarAviso);
+        btn.addEventListener('touchstart', cerrarAviso, { passive: true });
+      }
+    })();
+  </script>
+
   <div class="bg-blur" id="bgBlur"></div>
 
   <div class="app-container">
