@@ -927,3 +927,277 @@ body.skin-matrix .mini-btn {
 }
 .folder-item:hover { background: rgba(255,255,255,0.05); }
 .folder-icon { font-size: 1.2rem; }
+
+/* ============================================================
+   v11.0 — SPLASH SCREEN ADAPTATIVO POR SKIN
+   ============================================================ */
+
+.splash-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 1;
+  transition: opacity 0.6s ease;
+}
+
+.splash-screen.fade-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.splash-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 20px;
+  animation: splashIn 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes splashIn {
+  0% { opacity: 0; transform: scale(0.7) translateY(20px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.splash-cat-wrap {
+  width: 140px;
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.splash-cat-svg {
+  width: 100%;
+  height: 100%;
+  color: var(--accent);
+  filter: drop-shadow(0 0 20px var(--glow-color, var(--accent)));
+  animation: catPulse 2.5s ease-in-out infinite;
+}
+
+@keyframes catPulse {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.06) rotate(-2deg); }
+}
+
+.splash-cat-ascii {
+  display: none;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  line-height: 1.15;
+  color: var(--accent);
+  text-shadow: 0 0 8px var(--accent), 0 0 16px var(--glow-color);
+  white-space: pre;
+  text-align: center;
+  margin: 0;
+  animation: asciiFlicker 2s ease-in-out infinite;
+}
+
+@keyframes asciiFlicker {
+  0%, 90%, 100% { opacity: 1; }
+  95% { opacity: 0.6; }
+}
+
+.splash-title {
+  font-size: 1.9rem;
+  font-weight: 900;
+  color: var(--text);
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.splash-subtitle {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  letter-spacing: 8px;
+  text-transform: uppercase;
+  margin-top: -8px;
+}
+
+.splash-loader {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.splash-loader span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: dotBounce 1.4s ease-in-out infinite;
+  box-shadow: 0 0 10px var(--glow-color, var(--accent));
+}
+
+.splash-loader span:nth-child(2) { animation-delay: 0.2s; }
+.splash-loader span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes dotBounce {
+  0%, 80%, 100% { transform: scale(1); opacity: 0.4; }
+  40% { transform: scale(1.5); opacity: 1; }
+}
+
+/* ============================================================
+   ESTILOS POR FAMILIA DE SKIN
+   ============================================================ */
+
+/* TERMINAL: TUI, Distros y Matrix */
+body.skin-tui .splash-cat-svg,
+body.skin-distro-01 .splash-cat-svg,
+body.skin-distro-02 .splash-cat-svg,
+body.skin-matrix .splash-cat-svg { display: none; }
+
+body.skin-tui .splash-cat-ascii,
+body.skin-distro-01 .splash-cat-ascii,
+body.skin-distro-02 .splash-cat-ascii,
+body.skin-matrix .splash-cat-ascii { display: block; }
+
+body.skin-tui .splash-screen,
+body.skin-distro-01 .splash-screen,
+body.skin-distro-02 .splash-screen,
+body.skin-matrix .splash-screen { background: #000; }
+
+body.skin-tui .splash-content,
+body.skin-distro-01 .splash-content,
+body.skin-distro-02 .splash-content,
+body.skin-matrix .splash-content {
+  border: 2px solid var(--accent);
+  background: rgba(0, 0, 0, 0.5);
+  box-shadow: 0 0 40px var(--glow-color), inset 0 0 30px rgba(0,0,0,0.6);
+  padding: 24px 32px;
+  border-radius: 0;
+  gap: 8px;
+  min-width: 260px;
+}
+
+body.skin-tui .splash-title,
+body.skin-distro-01 .splash-title,
+body.skin-distro-02 .splash-title,
+body.skin-matrix .splash-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.3rem;
+  color: var(--accent);
+  text-shadow: var(--glow);
+  letter-spacing: 3px;
+}
+
+body.skin-tui .splash-subtitle,
+body.skin-distro-01 .splash-subtitle,
+body.skin-distro-02 .splash-subtitle,
+body.skin-matrix .splash-subtitle {
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--text-muted);
+  letter-spacing: 5px;
+}
+
+body.skin-tui .splash-loader span,
+body.skin-distro-01 .splash-loader span,
+body.skin-distro-02 .splash-loader span,
+body.skin-matrix .splash-loader span {
+  border-radius: 0;
+  width: 12px;
+  height: 12px;
+}
+
+/* Neobrutalism y Comic: borde duro + sombra sólida */
+body.skin-neobrutalism .splash-content,
+body.skin-comic-color .splash-content,
+body.skin-comic-bw .splash-content {
+  background: #fff;
+  border: 4px solid #000;
+  box-shadow: 8px 8px 0 #000;
+  border-radius: 0;
+  padding: 26px 32px;
+}
+
+body.skin-neobrutalism .splash-title,
+body.skin-comic-color .splash-title,
+body.skin-comic-bw .splash-title {
+  color: #000;
+  font-family: 'Arial', 'Bangers', sans-serif;
+}
+
+body.skin-neobrutalism .splash-subtitle,
+body.skin-comic-color .splash-subtitle,
+body.skin-comic-bw .splash-subtitle {
+  color: #333;
+}
+
+/* Cassette */
+body.skin-cassette .splash-content {
+  background: #222;
+  border: 4px solid #444;
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: inset 0 0 40px rgba(0,0,0,0.8), 0 10px 30px rgba(0,0,0,0.6);
+}
+
+/* Kawaii: corazones flotantes */
+body.skin-kawaii .splash-content::before,
+body.skin-kawaii .splash-content::after {
+  content: '💕';
+  position: absolute;
+  font-size: 1.5rem;
+  animation: heartFloat 2.5s ease-in-out infinite;
+}
+body.skin-kawaii .splash-content::before { top: 10px; left: -10px; }
+body.skin-kawaii .splash-content::after { bottom: 20px; right: -10px; animation-delay: 1s; }
+@keyframes heartFloat {
+  0%, 100% { transform: translateY(0) rotate(-15deg); }
+  50% { transform: translateY(-12px) rotate(15deg); }
+}
+
+/* Vaporwave: degradado en el título */
+body.skin-vaporwave .splash-title {
+  background: linear-gradient(90deg, #ff71ce, #01cdfe, #05ffa1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Cyberpunk 2077 y Cyberpunk: glitch en el título */
+body.skin-cyber2077 .splash-title,
+body.skin-cyberpunk .splash-title {
+  animation: glitchSplash 2.2s infinite;
+}
+@keyframes glitchSplash {
+  0%, 88%, 100% { text-shadow: 0 0 15px var(--accent); transform: translateX(0); }
+  91% { text-shadow: -3px 0 #ff00ff, 3px 0 #00ffff; transform: translateX(-3px); }
+  94% { text-shadow: 3px 0 #ff00ff, -3px 0 #00ffff; transform: translateX(3px); }
+  97% { text-shadow: 0 0 15px var(--accent); transform: translateX(0); }
+}
+
+/* Christmas */
+body.skin-christmas .splash-content::before {
+  content: '🎄';
+  position: absolute;
+  top: -45px;
+  font-size: 2.2rem;
+  animation: floatDeco 3s ease-in-out infinite;
+}
+
+/* Halloween */
+body.skin-halloween .splash-content::before {
+  content: '🎃';
+  position: absolute;
+  top: -55px;
+  font-size: 2.5rem;
+  animation: floatDeco 3s ease-in-out infinite;
+}
+
+@keyframes floatDeco {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Gameboy: todo en verde */
+body.skin-gameboy .splash-cat-svg { color: #0f380f; filter: none; }
+body.skin-gameboy .splash-title { color: #0f380f; }
+body.skin-gameboy .splash-loader span { background: #0f380f; box-shadow: none; border-radius: 0; }
