@@ -1212,3 +1212,14 @@ body.splash-active {
 .splash-screen.fade-out {
   pointer-events: none !important;
 }
+
+/* Evitar que la animación CRT congele el splash en iOS */
+body.splash-active {
+  animation: none !important;
+}
+.splash-screen {
+  touch-action: manipulation;
+}
+.splash-screen.fade-out {
+  pointer-events: none !important;
+}
