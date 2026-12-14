@@ -1223,3 +1223,11 @@ body.splash-active {
 .splash-screen.fade-out {
   pointer-events: none !important;
 }
+
+/* Asegurar que el splash desaparecido no bloquee los toques */
+.splash-screen.fade-out {
+  pointer-events: none !important;
+}
+.splash-screen {
+  touch-action: manipulation;
+}
