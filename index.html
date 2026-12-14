@@ -35,11 +35,10 @@
     })();
   </script>
   
-    <!-- SPLASH SCREEN -->
+      <!-- SPLASH SCREEN -->
   <div class="splash-screen" id="splashScreen">
     <div class="splash-content">
       <div class="splash-cat-wrap">
-        <!-- Gato SVG (para skins gráficos) -->
         <svg class="splash-cat-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
           <path d="M30 55 L35 20 L52 42" fill="currentColor"/>
           <path d="M90 55 L85 20 L68 42" fill="currentColor"/>
@@ -58,7 +57,6 @@
           <line x1="95" y1="76" x2="110" y2="73" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
           <line x1="95" y1="82" x2="110" y2="84" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
         </svg>
-        <!-- Gato ASCII (para TUI, Distros y Matrix) -->
         <pre class="splash-cat-ascii">    /\_____/\
    /  o   o  \
   ( ==  ^  == )
@@ -74,6 +72,30 @@
       </div>
     </div>
   </div>
+
+  <!-- AUTO-HIDE DEL SPLASH (independiente de app.js) -->
+  <script>
+    (function() {
+      var splash = document.getElementById('splashScreen');
+      if (!splash) return;
+      document.body.classList.add('splash-active');
+
+      function hideSplash() {
+        if (!splash || splash.classList.contains('fade-out')) return;
+        splash.classList.add('fade-out');
+        document.body.classList.remove('splash-active');
+        setTimeout(function() {
+          if (splash && splash.parentNode) splash.parentNode.removeChild(splash);
+        }, 650);
+      }
+
+      // Se oculta solo a los 1.8s
+      setTimeout(hideSplash, 1800);
+      // Y si tocas la pantalla, se quita al instante
+      splash.addEventListener('click', hideSplash);
+      splash.addEventListener('touchstart', hideSplash, { passive: true });
+    })();
+  </script>
   
 
   <div class="crt-overlay" id="crtOverlay"></div>
