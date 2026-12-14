@@ -1356,31 +1356,50 @@ startSleepTimer = function(minutes) {
 };
 
 // --- 4. COLOR DINÁMICO (Extraer color de la portada) ---
-  // Actualizar Mini Player
-  const miniCover = document.getElementById('miniCover');
-  const miniTitle = document.getElementById('miniTitle');
-  const miniArtist = document.getElementById('miniArtist');
-  
-  if (miniCover && miniTitle && miniArtist) {
-    miniCover.src = track.cover;
-    
-    const isTerminalSkin = document.body.classList.contains('skin-tui') || 
-                           document.body.classList.contains('skin-distro-01') || 
-                           document.body.classList.contains('skin-distro-02') || 
-                           document.body.classList.contains('skin-matrix');
-                           
-    miniTitle.textContent = (isTerminalSkin ? '[#] ' : '') + (track.title || track.filename);
-    miniArtist.textContent = track.artist || 'Artista';
+const originalUpdateTrackUI = updateCurrentTrackUI;
+updateCurrentTrackUI = function(track) {
+  originalUpdateTrackUI(track);
+  if (!track || !track.cover || track.cover === DEFAULT_COVER) {
+    document.body.classList.remove('dynamic-color-active');
+    return;
   }
-    // Aumentar saturación para que resalte
-    const hex = `#${(1<<24 | r<<16 | g<<8 | b).toString(16).slice(1)}`;
-    const root = document.documentElement;
-    root.style.setProperty('--dynamic-accent', hex);
-    root.style.setProperty('--dynamic-glow', `rgba(${r},${g},${b},0.5)`);
-    document.body.classList.add('dynamic-color-active');
+
+  const img = new Image();
+  img.crossOrigin = 'Anonymous';
+  img.src = track.cover;
+  img.onload = () => {
+    try {
+      const canvas = document.createElement('canvas');
+      canvas.width = 10;
+      canvas.height = 10;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, 10, 10);
+      const data = ctx.getImageData(0, 0, 10, 10).data;
+
+      let r = 0, g = 0, b = 0, count = 0;
+      for (let i = 0; i < data.length; i += 4) {
+        if (data[i + 3] > 128) {
+          r += data[i];
+          g += data[i + 1];
+          b += data[i + 2];
+          count++;
+        }
+      }
+      if (count === 0) return;
+      r = Math.floor(r / count);
+      g = Math.floor(g / count);
+      b = Math.floor(b / count);
+
+      const hex = `#${(1 << 24 | r << 16 | g << 8 | b).toString(16).slice(1)}`;
+      const root = document.documentElement;
+      root.style.setProperty('--dynamic-accent', hex);
+      root.style.setProperty('--dynamic-glow', `rgba(${r},${g},${b},0.5)`);
+      document.body.classList.add('dynamic-color-active');
+    } catch (e) {
+      console.warn('Dynamic color error:', e);
+    }
   };
 };
-
 // --- 5. VU METER (Agujas Analógicas en el Visualizador) ---
 // (Se agrega la lógica dentro de drawVisualizer)
 const originalDrawVisualizer = drawVisualizer;
