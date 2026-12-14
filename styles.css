@@ -1201,3 +1201,14 @@ body.skin-halloween .splash-content::before {
 body.skin-gameboy .splash-cat-svg { color: #0f380f; filter: none; }
 body.skin-gameboy .splash-title { color: #0f380f; }
 body.skin-gameboy .splash-loader span { background: #0f380f; box-shadow: none; border-radius: 0; }
+
+/* Evitar que la animación CRT congele el splash en iOS */
+body.splash-active {
+  animation: none !important;
+}
+.splash-screen {
+  touch-action: manipulation;
+}
+.splash-screen.fade-out {
+  pointer-events: none !important;
+}
