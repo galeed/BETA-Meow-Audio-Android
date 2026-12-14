@@ -2061,5 +2061,3 @@ function openFolderNav(currentPath) {
 }
 
 document.getElementById('btnCloseFolderNav').onclick = () => folderNavOverlay.classList.remove('active');
-
-
