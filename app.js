@@ -1233,6 +1233,17 @@ else initialize();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {});
 
 /* ============================================================
+   v11.0 — AUTO-HIDE DEL SPLASH SCREEN
+   ============================================================ */
+setTimeout(() => {
+  const splash = document.getElementById('splashScreen');
+  if (!splash) return;
+  splash.classList.add('fade-out');
+  setTimeout(() => splash.remove(), 700);
+}, 2200);
+
+
+/* ============================================================
    MEOW AUDIO v10.6 — LÓGICA DE NUEVAS FUNCIONES
    ============================================================ */
 
@@ -2052,12 +2063,3 @@ function openFolderNav(currentPath) {
 document.getElementById('btnCloseFolderNav').onclick = () => folderNavOverlay.classList.remove('active');
 
 
-/* ============================================================
-   v11.0 — AUTO-HIDE DEL SPLASH SCREEN
-   ============================================================ */
-setTimeout(() => {
-  const splash = document.getElementById('splashScreen');
-  if (!splash) return;
-  splash.classList.add('fade-out');
-  setTimeout(() => splash.remove(), 700);
-}, 2200);
