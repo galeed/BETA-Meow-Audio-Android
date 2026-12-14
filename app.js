@@ -2050,3 +2050,14 @@ function openFolderNav(currentPath) {
 }
 
 document.getElementById('btnCloseFolderNav').onclick = () => folderNavOverlay.classList.remove('active');
+
+
+/* ============================================================
+   v11.0 — AUTO-HIDE DEL SPLASH SCREEN
+   ============================================================ */
+setTimeout(() => {
+  const splash = document.getElementById('splashScreen');
+  if (!splash) return;
+  splash.classList.add('fade-out');
+  setTimeout(() => splash.remove(), 700);
+}, 2200);
