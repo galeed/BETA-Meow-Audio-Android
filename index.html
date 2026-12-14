@@ -20,6 +20,61 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jsmediatags/3.9.5/jsmediatags.min.js" defer></script>
 </head>
 <body class="skin-classic">
+  
+    <script>
+    // Pre-aplicar el skin guardado antes de que se pinte la pantalla
+    (function() {
+      try {
+        var savedSkin = localStorage.getItem('meowSkin') || 'classic';
+        var savedTheme = localStorage.getItem('meowTuiTheme') || 'green';
+        var savedDistro = localStorage.getItem('meowDistro') || 'arch';
+        document.body.className = 'skin-' + savedSkin;
+        if (savedSkin === 'tui') document.body.dataset.tuiTheme = savedTheme;
+        if (savedSkin === 'distro-01' || savedSkin === 'distro-02') document.body.dataset.distro = savedDistro;
+      } catch(e) {}
+    })();
+  </script>
+  
+    <!-- SPLASH SCREEN -->
+  <div class="splash-screen" id="splashScreen">
+    <div class="splash-content">
+      <div class="splash-cat-wrap">
+        <!-- Gato SVG (para skins gráficos) -->
+        <svg class="splash-cat-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <path d="M30 55 L35 20 L52 42" fill="currentColor"/>
+          <path d="M90 55 L85 20 L68 42" fill="currentColor"/>
+          <path d="M25 55 Q20 70 22 82 Q25 105 60 105 Q95 105 98 82 Q100 70 95 55 Q90 45 80 42 Q70 38 60 38 Q50 38 40 42 Q30 45 25 55 Z" fill="currentColor"/>
+          <ellipse cx="44" cy="68" rx="7" ry="9" fill="#fff" stroke="#000" stroke-width="0.8"/>
+          <ellipse cx="76" cy="68" rx="7" ry="9" fill="#fff" stroke="#000" stroke-width="0.8"/>
+          <ellipse cx="44" cy="70" rx="3.5" ry="5.5" fill="#000"/>
+          <ellipse cx="76" cy="70" rx="3.5" ry="5.5" fill="#000"/>
+          <circle cx="46" cy="65" r="2" fill="#fff"/>
+          <circle cx="78" cy="65" r="2" fill="#fff"/>
+          <path d="M56 80 L60 83 L64 80 Q60 78 56 80 Z" fill="#000"/>
+          <path d="M60 83 Q54 88 50 86" stroke="#000" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <path d="M60 83 Q66 88 70 86" stroke="#000" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <line x1="25" y1="76" x2="10" y2="73" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="25" y1="82" x2="10" y2="84" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="95" y1="76" x2="110" y2="73" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="95" y1="82" x2="110" y2="84" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <!-- Gato ASCII (para TUI, Distros y Matrix) -->
+        <pre class="splash-cat-ascii">    /\_____/\
+   /  o   o  \
+  ( ==  ^  == )
+   )         (
+  (           )
+ ( (  )   (  ) )
+(__(__)___(__)__)</pre>
+      </div>
+      <div class="splash-title">MEOW AUDIO</div>
+      <div class="splash-subtitle">A P P</div>
+      <div class="splash-loader">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+  
 
   <div class="crt-overlay" id="crtOverlay"></div>
   <div class="vignette" id="vignette"></div>
