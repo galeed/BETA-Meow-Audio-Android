@@ -1,4 +1,4 @@
-# 🐱 MEOW AUDIO APP v3.0
+# 🐱 MEOW AUDIO APP v10.0
 
 **Un reproductor de audio local PWA con sistema de Skins, construido 100% con HTML, CSS y JavaScript puro.**
 
