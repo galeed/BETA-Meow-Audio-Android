@@ -2,8 +2,10 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
-  <meta name="apple-mobile-web-app-capable" content="no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="theme-color" content="#0f1015" id="metaTheme">
   <meta name="description" content="Reproductor de audio local con skins.">
   <title>MEOW AUDIO APP</title>
@@ -105,6 +107,7 @@
   <audio id="mainAudioPlayer" preload="auto" playsinline webkit-playsinline crossorigin="anonymous" disableRemotePlayback style="display:none;"></audio>
   <audio id="secondaryAudioPlayer" preload="auto" playsinline webkit-playsinline crossorigin="anonymous" disableRemotePlayback style="display:none;"></audio>
 
+  <!-- AVISO DE PRIVACIDAD -->
   <div id="meow-aviso-privacidad" class="meow-aviso-overlay">
     <div class="meow-aviso-box">
       <h3 id="avisoTitle">🐾 Aviso Gatuno 🐾</h3>
@@ -114,6 +117,7 @@
     </div>
   </div>
 
+  <!-- SCRIPT AUTÓNOMO DEL AVISO DE PRIVACIDAD -->
   <script>
     (function() {
       var aviso = document.getElementById('meow-aviso-privacidad');
@@ -375,7 +379,7 @@
           </div>
 
           <div class="settings-item">
-            <div class="settings-title">🎚 Crossfade</div>
+            <div class="settings-title">🎚 Crossfade Real</div>
             <div class="settings-row"><span class="settings-desc">Estado:</span><label class="toggle-switch"><input type="checkbox" id="crossfadeToggle"><span class="slider"></span></label></div>
             <div class="settings-row" style="margin-top: 6px;"><span class="settings-desc">Duración: <span id="crossfadeVal">3</span>s</span><input type="range" id="crossfadeTime" min="1" max="12" value="3" step="0.5" style="width:140px; accent-color:var(--accent);"></div>
           </div>
@@ -490,8 +494,8 @@
           <div class="settings-category-title">🐾 Acerca de</div>
 
           <div class="settings-item">
-            <div class="settings-title" id="versionTitle">MEOW AUDIO APP v11.0</div>
-            <div class="settings-desc" id="versionDesc">Splash adaptativo, Mini Player terminal, Backup, Carpetas, ID3, etc.</div>
+            <div class="settings-title" id="versionTitle">MEOW AUDIO APP v11.1</div>
+            <div class="settings-desc" id="versionDesc">Splash adaptativo, Mini Player terminal, Backup, Carpetas, ID3, Instalación PWA.</div>
             
             <a href="https://github.com/galeed/BETA-Meow-Audio-Android" target="_blank" rel="noopener noreferrer" class="github-btn">
               <svg class="github-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -499,6 +503,10 @@
               </svg>
               Ver repositorio en GitHub
             </a>
+
+            <button class="btn-action" id="btnInstallGuide" style="margin-top: 10px; width: 100%;">
+              📲 Instalar aplicación
+            </button>
           </div>
           
         </div>
@@ -573,6 +581,27 @@
     </div>
   </div>
 
+  <!-- MODAL: GUÍA DE INSTALACIÓN PWA -->
+  <div class="modal-overlay-simple" id="installModalOverlay">
+    <div class="modal-box install-modal-box">
+      <div class="modal-box-title">📲 Instalar MEOW AUDIO</div>
+      
+      <div class="install-app-header">
+        <img src="icon-192.png" alt="Meow Audio" class="install-app-icon" onerror="this.style.display='none'">
+        <div class="install-app-desc">
+          Instálala como app nativa para escuchar sin conexión, a pantalla completa y sin barra del navegador.
+        </div>
+      </div>
+
+      <div class="install-steps" id="installSteps"></div>
+
+      <div class="modal-box-actions" style="margin-top: 16px;">
+        <button class="btn-action" id="btnInstallDirect" style="display: none;">Instalar ahora</button>
+        <button class="btn-action btn-action-magenta" id="btnCloseInstallModal">Entendido</button>
+      </div>
+    </div>
+  </div>
+
   <!-- MODALES GENERALES -->
   <div class="bottom-sheet-overlay" id="contextMenuOverlay"><div class="bottom-sheet" id="contextMenu"><div class="bottom-sheet-header"><div class="bottom-sheet-title" id="contextMenuTitle">Canción</div><div class="bottom-sheet-subtitle" id="contextMenuSubtitle">Artista</div></div><ul class="bottom-sheet-list" id="contextMenuList"></ul><button class="bottom-sheet-cancel" id="btnCancelContextMenu">Cancelar</button></div></div>
   <div class="bottom-sheet-overlay" id="addToPlaylistOverlay"><div class="bottom-sheet" id="addToPlaylistSheet"><div class="bottom-sheet-header"><div class="bottom-sheet-title">Añadir a playlist</div><div class="bottom-sheet-subtitle" id="addToPlaylistSubtitle">Canción</div></div><ul class="bottom-sheet-list" id="addToPlaylistList"></ul><button class="bottom-sheet-cancel" id="btnCancelAddToPlaylist">Cancelar</button></div></div>
@@ -584,6 +613,114 @@
 
   <div class="distro-boot-overlay" id="distroBootOverlay"><div class="distro-boot-terminal"><pre id="distroBootText"></pre><span class="distro-boot-cursor">█</span></div></div>
   <div class="drag-drop-overlay" id="dragDropOverlay"><div class="drag-drop-content"><div class="drag-drop-icon">📁</div><div class="drag-drop-title">Suelta archivos aquí</div><div class="drag-drop-subtitle">Se añadirán a la biblioteca</div></div></div>
+
+  <!-- SCRIPT AUTÓNOMO DE INSTALACIÓN PWA -->
+  <script>
+    (function() {
+      var installOverlay = document.getElementById('installModalOverlay');
+      var btnInstallGuide = document.getElementById('btnInstallGuide');
+      var btnCloseInstall = document.getElementById('btnCloseInstallModal');
+      var btnInstallDirect = document.getElementById('btnInstallDirect');
+      var installSteps = document.getElementById('installSteps');
+      var privacyOverlay = document.getElementById('meow-aviso-privacidad');
+      var btnCerrarAviso = document.getElementById('btnCerrarAviso');
+
+      if (!installOverlay) return;
+
+      var deferredPrompt = null;
+      window.addEventListener('beforeinstallprompt', function(e) {
+        e.preventDefault();
+        deferredPrompt = e;
+        if (btnInstallDirect) btnInstallDirect.style.display = 'inline-flex';
+      });
+
+      var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || 
+                  (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      var isStandalone = window.navigator.standalone === true || 
+                         window.matchMedia('(display-mode: standalone)').matches;
+
+      function renderInstallContent() {
+        if (!installSteps) return;
+        if (isStandalone) {
+          installSteps.innerHTML = '<div class="install-step">✅ Ya estás usando MEOW AUDIO como aplicación instalada.</div>';
+          if (btnInstallDirect) btnInstallDirect.style.display = 'none';
+          return;
+        }
+        if (isIOS) {
+          installSteps.innerHTML = ''
+            + '<div class="install-step"><span class="install-step-num">1</span> Toca el botón <strong>Compartir</strong> <span class="install-inline-icon">⬆️</span> en Safari.</div>'
+            + '<div class="install-step"><span class="install-step-num">2</span> Desliza y pulsa <strong>“Agregar a pantalla de inicio”</strong> <span class="install-inline-icon">➕</span>.</div>'
+            + '<div class="install-step"><span class="install-step-num">3</span> Toca <strong>“Agregar”</strong> arriba a la derecha. ¡Listo! 🐾</div>';
+        } else {
+          installSteps.innerHTML = ''
+            + '<div class="install-step"><span class="install-step-num">1</span> Abre el menú del navegador <strong>(⋮)</strong>.</div>'
+            + '<div class="install-step"><span class="install-step-num">2</span> Elige <strong>“Instalar aplicación”</strong> o <strong>“Agregar a pantalla principal”</strong>.</div>'
+            + '<div class="install-step"><span class="install-step-num">3</span> Confirma para crear el acceso directo. 🐾</div>';
+        }
+      }
+
+      function openInstallModal(markShown) {
+        renderInstallContent();
+        installOverlay.classList.add('active');
+        if (markShown) localStorage.setItem('meowInstallPromptShown', 'true');
+      }
+
+      function closeInstallModal() {
+        installOverlay.classList.remove('active');
+      }
+
+      if (btnCloseInstall) btnCloseInstall.addEventListener('click', closeInstallModal);
+      if (installOverlay) {
+        installOverlay.addEventListener('click', function(e) {
+          if (e.target === installOverlay) closeInstallModal();
+        });
+      }
+
+      if (btnInstallGuide) {
+        btnInstallGuide.addEventListener('click', function() {
+          openInstallModal(false);
+        });
+      }
+
+      if (btnInstallDirect) {
+        btnInstallDirect.addEventListener('click', async function() {
+          if (!deferredPrompt) return;
+          deferredPrompt.prompt();
+          var choice = await deferredPrompt.userChoice;
+          if (choice && choice.outcome === 'accepted') closeInstallModal();
+          deferredPrompt = null;
+          btnInstallDirect.style.display = 'none';
+        });
+      }
+
+      var alreadyShown = localStorage.getItem('meowInstallPromptShown') === 'true';
+      if (!alreadyShown) {
+        var triggerAutoShow = function() {
+          if (localStorage.getItem('meowInstallPromptShown') === 'true') return;
+          setTimeout(function() {
+            var splash = document.getElementById('splashScreen');
+            if (splash && !splash.classList.contains('fade-out')) {
+              setTimeout(function() { openInstallModal(true); }, 1700);
+            } else {
+              openInstallModal(true);
+            }
+          }, 400);
+        };
+
+        var privacyVisible = privacyOverlay && getComputedStyle(privacyOverlay).display !== 'none';
+
+        if (privacyVisible) {
+          if (btnCerrarAviso) {
+            btnCerrarAviso.addEventListener('click', function() {
+              setTimeout(triggerAutoShow, 350);
+            });
+          }
+        } else {
+          triggerAutoShow();
+        }
+      }
+    })();
+  </script>
 
   <script src="app.js" defer></script>
 </body>
