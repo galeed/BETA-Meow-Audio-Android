@@ -1451,3 +1451,357 @@ body.skin-comic-bw .install-step-num {
   font-size: 0.95rem;
   vertical-align: middle;
 }
+
+/* ============================================================
+   v11.2 — NUEVOS TEMAS TUI (GOLDEN + TOASTER / BOLD / DYNAMIC)
+   ============================================================ */
+
+/* Cabeceras de grupo dentro del menú TUI */
+.tui-group-title {
+  padding: 10px 12px 4px 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: #4caf6e;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  margin-top: 4px;
+  list-style: none;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Tarjeta especial DYNAMIC */
+.tui-theme-item-dynamic {
+  background: #0a0a0a;
+  border: 1px solid #e6c86e;
+  margin: 6px 8px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.tui-dynamic-title {
+  color: #e6c86e;
+  font-weight: 800;
+  font-size: 13px;
+}
+.tui-dynamic-sub {
+  color: #b8a45a;
+  font-size: 10px;
+  margin-top: 2px;
+}
+.tui-dynamic-square {
+  width: 16px;
+  height: 16px;
+  border-radius: 2px;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+/* ============================================================
+   VARIABLES POR TEMA
+   ============================================================ */
+
+/* --- DYNAMIC (toma el color de la portada, fallback dorado) --- */
+body.skin-tui[data-tui-theme="dynamic"] {
+  --bg: #0d0d0d; --bg-main: #0d0d0d;
+  --card-bg: #141414; --card-border: var(--dynamic-accent, #e6c86e);
+  --accent: var(--dynamic-accent, #e6c86e);
+  --accent-cyan: var(--dynamic-accent, #f5d76e);
+  --text: var(--dynamic-accent, #e6c86e);
+  --text-muted: rgba(255, 255, 255, 0.65);
+  --audio-spec-color: var(--dynamic-accent, #f5d76e);
+  --glow-color: var(--dynamic-glow, rgba(230, 200, 110, 0.45));
+}
+
+/* --- GOLDEN + TOASTER --- */
+body.skin-tui[data-tui-theme="golden"] {
+  --bg: #e8ca6f; --bg-main: #e8ca6f;
+  --card-bg: #f2d87c; --card-border: #4a3b10;
+  --accent: #4a3b10; --accent-cyan: #7a5c00;
+  --text: #1c1604; --text-muted: #4a3b10;
+  --audio-spec-color: #7a5c00; --glow-color: rgba(74, 59, 16, 0.25);
+  --glow: none;
+}
+body.skin-tui[data-tui-theme="golden-alt"] {
+  --bg: #26241f; --bg-main: #26241f;
+  --card-bg: #2f2c25; --card-border: #e6c86e;
+  --accent: #e6c86e; --accent-cyan: #f5d76e;
+  --text: #e6c86e; --text-muted: #b8a45a;
+  --audio-spec-color: #f5d76e; --glow-color: rgba(230, 200, 110, 0.45);
+  --glow: 0 0 8px #e6c86e;
+}
+body.skin-tui[data-tui-theme="blue"] {
+  --bg: #19338f; --bg-main: #19338f;
+  --card-bg: #2242b5; --card-border: #7fa6ff;
+  --accent: #7fa6ff; --accent-cyan: #ffffff;
+  --text: #ffffff; --text-muted: #c5d6ff;
+  --audio-spec-color: #c5d6ff; --glow-color: rgba(127, 166, 255, 0.5);
+  --glow: 0 0 8px #7fa6ff;
+}
+body.skin-tui[data-tui-theme="black"] {
+  --bg: #000000; --bg-main: #000000;
+  --card-bg: #080808; --card-border: #ffffff;
+  --accent: #ffffff; --accent-cyan: #cccccc;
+  --text: #ffffff; --text-muted: #aaaaaa;
+  --audio-spec-color: #dddddd; --glow-color: rgba(255, 255, 255, 0.35);
+  --glow: 0 0 6px rgba(255,255,255,0.6);
+}
+body.skin-tui[data-tui-theme="terminal"] {
+  --bg: #000000; --bg-main: #000000;
+  --card-bg: #050a05; --card-border: #00ff66;
+  --accent: #00ff66; --accent-cyan: #00ffcc;
+  --text: #00ff66; --text-muted: #00aa44;
+  --audio-spec-color: #00ffcc; --glow-color: rgba(0, 255, 102, 0.5);
+  --glow: 0 0 10px #00ff66;
+}
+body.skin-tui[data-tui-theme="pink"] {
+  --bg: #260a1a; --bg-main: #260a1a;
+  --card-bg: #350e24; --card-border: #ff66b2;
+  --accent: #ff66b2; --accent-cyan: #ffb3d9;
+  --text: #ff8cc6; --text-muted: #b34d82;
+  --audio-spec-color: #ffb3d9; --glow-color: rgba(255, 102, 178, 0.5);
+  --glow: 0 0 10px #ff66b2;
+}
+body.skin-tui[data-tui-theme="white"] {
+  --bg: #ffffff; --bg-main: #ffffff;
+  --card-bg: #f4f4f4; --card-border: #000000;
+  --accent: #000000; --accent-cyan: #333333;
+  --text: #000000; --text-muted: #444444;
+  --audio-spec-color: #000000; --glow-color: rgba(0, 0, 0, 0.15);
+  --glow: none;
+}
+
+/* --- BOLD --- */
+body.skin-tui[data-tui-theme="mango"] {
+  --bg: #ffc154; --bg-main: #ffc154;
+  --card-bg: #ffcc6e; --card-border: #3a2800;
+  --accent: #3a2800; --accent-cyan: #5c4000;
+  --text: #221805; --text-muted: #4d360a;
+  --audio-spec-color: #5c4000; --glow-color: rgba(0,0,0,0.15);
+  --glow: none;
+}
+body.skin-tui[data-tui-theme="tangerine"] {
+  --bg: #ff9333; --bg-main: #ff9333;
+  --card-bg: #ff9e45; --card-border: #3a1800;
+  --accent: #3a1800; --accent-cyan: #5c2800;
+  --text: #241000; --text-muted: #4a2200;
+  --audio-spec-color: #5c2800; --glow-color: rgba(0,0,0,0.15);
+  --glow: none;
+}
+body.skin-tui[data-tui-theme="cherry"] {
+  --bg: #c9302c; --bg-main: #c9302c;
+  --card-bg: #d63b37; --card-border: #ffb3b3;
+  --accent: #ffdede; --accent-cyan: #ffffff;
+  --text: #ffffff; --text-muted: #ffd6d6;
+  --audio-spec-color: #ffe6e6; --glow-color: rgba(255, 255, 255, 0.35);
+  --glow: 0 0 6px rgba(255,255,255,0.5);
+}
+body.skin-tui[data-tui-theme="bubblegum"] {
+  --bg: #ff9ecb; --bg-main: #ff9ecb;
+  --card-bg: #ffadd4; --card-border: #4a0e28;
+  --accent: #4a0e28; --accent-cyan: #801a46;
+  --text: #2b0a1a; --text-muted: #5c1834;
+  --audio-spec-color: #801a46; --glow-color: rgba(0,0,0,0.15);
+  --glow: none;
+}
+body.skin-tui[data-tui-theme="grape"] {
+  --bg: #5e35b1; --bg-main: #5e35b1;
+  --card-bg: #6a40bd; --card-border: #d1b3ff;
+  --accent: #e6d4ff; --accent-cyan: #ffffff;
+  --text: #ffffff; --text-muted: #d9c5ff;
+  --audio-spec-color: #e6d4ff; --glow-color: rgba(209, 179, 255, 0.5);
+  --glow: 0 0 8px #d1b3ff;
+}
+body.skin-tui[data-tui-theme="cobalt"] {
+  --bg: #2f5fd0; --bg-main: #2f5fd0;
+  --card-bg: #3c6cdb; --card-border: #b3ccff;
+  --accent: #dbe8ff; --accent-cyan: #ffffff;
+  --text: #ffffff; --text-muted: #cfe0ff;
+  --audio-spec-color: #e6f0ff; --glow-color: rgba(179, 204, 255, 0.5);
+  --glow: 0 0 8px #b3ccff;
+}
+body.skin-tui[data-tui-theme="sky"] {
+  --bg: #8fd0ff; --bg-main: #8fd0ff;
+  --card-bg: #a1d9ff; --card-border: #0a2840;
+  --accent: #0a2840; --accent-cyan: #14456e;
+  --text: #0a1c2e; --text-muted: #1c3f5c;
+  --audio-spec-color: #14456e; --glow-color: rgba(0,0,0,0.12);
+  --glow: none;
+}
+body.skin-tui[data-tui-theme="lagoon"] {
+  --bg: #63d2c5; --bg-main: #63d2c5;
+  --card-bg: #76dbcf; --card-border: #083a34;
+  --accent: #083a34; --accent-cyan: #0e5c53;
+  --text: #062926; --text-muted: #114a44;
+  --audio-spec-color: #0e5c53; --glow-color: rgba(0,0,0,0.12);
+  --glow: none;
+}
+body.skin-tui[data-tui-theme="mint"] {
+  --bg: #8cf0c0; --bg-main: #8cf0c0;
+  --card-bg: #9ff4cc; --card-border: #0a3d28;
+  --accent: #0a3d28; --accent-cyan: #126042;
+  --text: #06291a; --text-muted: #104a32;
+  --audio-spec-color: #126042; --glow-color: rgba(0,0,0,0.12);
+  --glow: none;
+}
+body.skin-tui[data-tui-theme="lime"] {
+  --bg: #c8eb4b; --bg-main: #c8eb4b;
+  --card-bg: #d2f05e; --card-border: #293600;
+  --accent: #293600; --accent-cyan: #445900;
+  --text: #1a2404; --text-muted: #354508;
+  --audio-spec-color: #445900; --glow-color: rgba(0,0,0,0.12);
+  --glow: none;
+}
+
+/* ============================================================
+   OVERRIDES PARA QUE LOS TEMAS BOLD/CLAROS PINTEN SUS CAJAS
+   ============================================================ */
+body.skin-tui[data-tui-theme="golden"] .player-card,
+body.skin-tui[data-tui-theme="golden-alt"] .player-card,
+body.skin-tui[data-tui-theme="blue"] .player-card,
+body.skin-tui[data-tui-theme="black"] .player-card,
+body.skin-tui[data-tui-theme="terminal"] .player-card,
+body.skin-tui[data-tui-theme="pink"] .player-card,
+body.skin-tui[data-tui-theme="white"] .player-card,
+body.skin-tui[data-tui-theme="mango"] .player-card,
+body.skin-tui[data-tui-theme="tangerine"] .player-card,
+body.skin-tui[data-tui-theme="cherry"] .player-card,
+body.skin-tui[data-tui-theme="bubblegum"] .player-card,
+body.skin-tui[data-tui-theme="grape"] .player-card,
+body.skin-tui[data-tui-theme="cobalt"] .player-card,
+body.skin-tui[data-tui-theme="sky"] .player-card,
+body.skin-tui[data-tui-theme="lagoon"] .player-card,
+body.skin-tui[data-tui-theme="mint"] .player-card,
+body.skin-tui[data-tui-theme="lime"] .player-card,
+body.skin-tui[data-tui-theme="golden"] .bottom-nav,
+body.skin-tui[data-tui-theme="golden-alt"] .bottom-nav,
+body.skin-tui[data-tui-theme="blue"] .bottom-nav,
+body.skin-tui[data-tui-theme="black"] .bottom-nav,
+body.skin-tui[data-tui-theme="terminal"] .bottom-nav,
+body.skin-tui[data-tui-theme="pink"] .bottom-nav,
+body.skin-tui[data-tui-theme="white"] .bottom-nav,
+body.skin-tui[data-tui-theme="mango"] .bottom-nav,
+body.skin-tui[data-tui-theme="tangerine"] .bottom-nav,
+body.skin-tui[data-tui-theme="cherry"] .bottom-nav,
+body.skin-tui[data-tui-theme="bubblegum"] .bottom-nav,
+body.skin-tui[data-tui-theme="grape"] .bottom-nav,
+body.skin-tui[data-tui-theme="cobalt"] .bottom-nav,
+body.skin-tui[data-tui-theme="sky"] .bottom-nav,
+body.skin-tui[data-tui-theme="lagoon"] .bottom-nav,
+body.skin-tui[data-tui-theme="mint"] .bottom-nav,
+body.skin-tui[data-tui-theme="lime"] .bottom-nav {
+  background: var(--card-bg) !important;
+  border-color: var(--card-border) !important;
+  box-shadow: 0 0 22px var(--glow-color), inset 0 0 12px rgba(0,0,0,0.12) !important;
+}
+
+body.skin-tui[data-tui-theme="golden"] .track-info-container,
+body.skin-tui[data-tui-theme="golden-alt"] .track-info-container,
+body.skin-tui[data-tui-theme="blue"] .track-info-container,
+body.skin-tui[data-tui-theme="black"] .track-info-container,
+body.skin-tui[data-tui-theme="terminal"] .track-info-container,
+body.skin-tui[data-tui-theme="pink"] .track-info-container,
+body.skin-tui[data-tui-theme="white"] .track-info-container,
+body.skin-tui[data-tui-theme="mango"] .track-info-container,
+body.skin-tui[data-tui-theme="tangerine"] .track-info-container,
+body.skin-tui[data-tui-theme="cherry"] .track-info-container,
+body.skin-tui[data-tui-theme="bubblegum"] .track-info-container,
+body.skin-tui[data-tui-theme="grape"] .track-info-container,
+body.skin-tui[data-tui-theme="cobalt"] .track-info-container,
+body.skin-tui[data-tui-theme="sky"] .track-info-container,
+body.skin-tui[data-tui-theme="lagoon"] .track-info-container,
+body.skin-tui[data-tui-theme="mint"] .track-info-container,
+body.skin-tui[data-tui-theme="lime"] .track-info-container {
+  background: var(--bg-main) !important;
+  border-color: var(--card-border) !important;
+}
+
+body.skin-tui[data-tui-theme="golden"] .icon-action-btn,
+body.skin-tui[data-tui-theme="golden-alt"] .icon-action-btn,
+body.skin-tui[data-tui-theme="blue"] .icon-action-btn,
+body.skin-tui[data-tui-theme="black"] .icon-action-btn,
+body.skin-tui[data-tui-theme="terminal"] .icon-action-btn,
+body.skin-tui[data-tui-theme="pink"] .icon-action-btn,
+body.skin-tui[data-tui-theme="white"] .icon-action-btn,
+body.skin-tui[data-tui-theme="mango"] .icon-action-btn,
+body.skin-tui[data-tui-theme="tangerine"] .icon-action-btn,
+body.skin-tui[data-tui-theme="cherry"] .icon-action-btn,
+body.skin-tui[data-tui-theme="bubblegum"] .icon-action-btn,
+body.skin-tui[data-tui-theme="grape"] .icon-action-btn,
+body.skin-tui[data-tui-theme="cobalt"] .icon-action-btn,
+body.skin-tui[data-tui-theme="sky"] .icon-action-btn,
+body.skin-tui[data-tui-theme="lagoon"] .icon-action-btn,
+body.skin-tui[data-tui-theme="mint"] .icon-action-btn,
+body.skin-tui[data-tui-theme="lime"] .icon-action-btn {
+  background: var(--bg-main) !important;
+  border-color: var(--card-border) !important;
+  color: var(--accent) !important;
+}
+
+body.skin-tui[data-tui-theme="golden"] .btn-play,
+body.skin-tui[data-tui-theme="golden-alt"] .btn-play,
+body.skin-tui[data-tui-theme="blue"] .btn-play,
+body.skin-tui[data-tui-theme="black"] .btn-play,
+body.skin-tui[data-tui-theme="terminal"] .btn-play,
+body.skin-tui[data-tui-theme="pink"] .btn-play,
+body.skin-tui[data-tui-theme="white"] .btn-play,
+body.skin-tui[data-tui-theme="mango"] .btn-play,
+body.skin-tui[data-tui-theme="tangerine"] .btn-play,
+body.skin-tui[data-tui-theme="cherry"] .btn-play,
+body.skin-tui[data-tui-theme="bubblegum"] .btn-play,
+body.skin-tui[data-tui-theme="grape"] .btn-play,
+body.skin-tui[data-tui-theme="cobalt"] .btn-play,
+body.skin-tui[data-tui-theme="sky"] .btn-play,
+body.skin-tui[data-tui-theme="lagoon"] .btn-play,
+body.skin-tui[data-tui-theme="mint"] .btn-play,
+body.skin-tui[data-tui-theme="lime"] .btn-play {
+  background: transparent !important;
+  color: var(--accent) !important;
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 12px var(--glow-color), inset 0 0 8px var(--glow-color) !important;
+}
+
+/* Textos oscuros en fondos claros: sin glow artificial */
+body.skin-tui[data-tui-theme="golden"] .track-title,
+body.skin-tui[data-tui-theme="golden"] .header-title,
+body.skin-tui[data-tui-theme="white"] .track-title,
+body.skin-tui[data-tui-theme="white"] .header-title,
+body.skin-tui[data-tui-theme="mango"] .track-title,
+body.skin-tui[data-tui-theme="mango"] .header-title,
+body.skin-tui[data-tui-theme="tangerine"] .track-title,
+body.skin-tui[data-tui-theme="tangerine"] .header-title,
+body.skin-tui[data-tui-theme="bubblegum"] .track-title,
+body.skin-tui[data-tui-theme="bubblegum"] .header-title,
+body.skin-tui[data-tui-theme="sky"] .track-title,
+body.skin-tui[data-tui-theme="sky"] .header-title,
+body.skin-tui[data-tui-theme="lagoon"] .track-title,
+body.skin-tui[data-tui-theme="lagoon"] .header-title,
+body.skin-tui[data-tui-theme="mint"] .track-title,
+body.skin-tui[data-tui-theme="mint"] .header-title,
+body.skin-tui[data-tui-theme="lime"] .track-title,
+body.skin-tui[data-tui-theme="lime"] .header-title {
+  text-shadow: none !important;
+}
+
+/* Menú desplegable TUI con estética verde oscura como la captura */
+.tui-theme-menu {
+  background: #08140b !important;
+  border: 1px solid #2e7d32 !important;
+  min-width: 280px;
+}
+.tui-theme-header {
+  background: #061009 !important;
+  border-bottom: 1px solid #2e7d32 !important;
+  color: #66bb6a !important;
+}
+.tui-theme-item {
+  padding: 10px 12px;
+  color: #c8e6c9;
+}
+.tui-theme-item:hover {
+  background: rgba(76, 175, 80, 0.15) !important;
+  border-left-color: #66bb6a !important;
+}
+
