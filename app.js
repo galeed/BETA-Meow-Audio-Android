@@ -2080,3 +2080,129 @@ function openFolderNav(currentPath) {
 }
 
 document.getElementById('btnCloseFolderNav').onclick = () => folderNavOverlay.classList.remove('active');
+
+/* ============================================================
+   v11.2 — AMPLIACIÓN DE TEMAS TUI (GOLDEN + TOASTER / BOLD / DYNAMIC)
+   ============================================================ */
+(function() {
+  if (typeof TUI_THEMES === 'undefined' || typeof buildMenuItems === 'undefined') return;
+
+  // 1. Conservar los 6 originales + añadir los nuevos con su categoría
+  TUI_THEMES.length = 0;
+  TUI_THEMES.push(
+    // Clásicos existentes
+    { id: 'green', name: 'Phosphor Green', color: '#00ff66', bg: '#0a120b', group: 'Clásicos' },
+    { id: 'amber', name: 'Amber CRT', color: '#ffb000', bg: '#140d04', group: 'Clásicos' },
+    { id: 'cyan', name: 'Cyber Cyan', color: '#00f0ff', bg: '#051014', group: 'Clásicos' },
+    { id: 'dracula', name: 'Dracula Synth', color: '#bd93f9', bg: '#110e1b', group: 'Clásicos' },
+    { id: 'mono', name: 'Monochrome', color: '#eeeeee', bg: '#0f0f0f', group: 'Clásicos' },
+    { id: 'cappuccino', name: 'Cappuccino', color: '#e69a58', bg: '#1b1411', group: 'Clásicos' },
+
+    // Dynamic
+    { id: 'dynamic', name: 'Dynamic', color: '#e6c86e', bg: '#0d0d0d', group: 'dynamic' },
+
+    // Golden + Toaster
+    { id: 'golden', name: 'golden', color: '#e8ca6f', bg: '#e8ca6f', group: 'golden + toaster' },
+    { id: 'golden-alt', name: 'golden alt', color: '#e6c86e', bg: '#26241f', group: 'golden + toaster' },
+    { id: 'blue', name: 'blue', color: '#1d3c9e', bg: '#19338f', group: 'golden + toaster' },
+    { id: 'black', name: 'black', color: '#ffffff', bg: '#000000', group: 'golden + toaster' },
+    { id: 'terminal', name: 'terminal', color: '#00ff66', bg: '#000000', group: 'golden + toaster' },
+    { id: 'pink', name: 'pink', color: '#ff66b2', bg: '#260a1a', group: 'golden + toaster' },
+    { id: 'white', name: 'white', color: '#000000', bg: '#ffffff', group: 'golden + toaster' },
+
+    // Bold
+    { id: 'mango', name: 'mango', color: '#ffc154', bg: '#ffc154', group: 'bold' },
+    { id: 'tangerine', name: 'tangerine', color: '#ff9333', bg: '#ff9333', group: 'bold' },
+    { id: 'cherry', name: 'cherry', color: '#c9302c', bg: '#c9302c', group: 'bold' },
+    { id: 'bubblegum', name: 'bubblegum', color: '#ff9ecb', bg: '#ff9ecb', group: 'bold' },
+    { id: 'grape', name: 'grape', color: '#5e35b1', bg: '#5e35b1', group: 'bold' },
+    { id: 'cobalt', name: 'cobalt', color: '#2f5fd0', bg: '#2f5fd0', group: 'bold' },
+    { id: 'sky', name: 'sky', color: '#8fd0ff', bg: '#8fd0ff', group: 'bold' },
+    { id: 'lagoon', name: 'lagoon', color: '#63d2c5', bg: '#63d2c5', group: 'bold' },
+    { id: 'mint', name: 'mint', color: '#8cf0c0', bg: '#8cf0c0', group: 'bold' },
+    { id: 'lime', name: 'lime', color: '#c8eb4b', bg: '#c8eb4b', group: 'bold' }
+  );
+
+  // 2. Reescribir buildMenuItems respetando distros, seasons y temas custom
+  buildMenuItems = function(skin) {
+    tuiThemeList.innerHTML = '';
+
+    if (skin === 'tui') {
+      menuHeaderLabel.textContent = 'meow@audio-box:~/themes';
+
+      let currentGroup = null;
+      TUI_THEMES.forEach(t => {
+        if (t.group && t.group !== currentGroup) {
+          const gLi = document.createElement('li');
+          gLi.className = 'tui-group-title';
+          gLi.textContent = t.group;
+          tuiThemeList.appendChild(gLi);
+          currentGroup = t.group;
+        }
+
+        const li = document.createElement('li');
+        li.dataset.theme = t.id;
+
+        if (t.id === 'dynamic') {
+          li.className = 'tui-theme-item tui-theme-item-dynamic';
+          li.innerHTML = `
+            <div>
+              <div class="tui-dynamic-title">dynamic</div>
+              <div class="tui-dynamic-sub">los colores cambian con la portada</div>
+            </div>
+            <span class="tui-dynamic-square" style="background:${t.color}"></span>
+            <span class="tui-check">✓</span>
+          `;
+        } else {
+          li.className = 'tui-theme-item';
+          li.innerHTML = `<span class="tui-dot" style="background:${t.color}"></span> ${t.name} <span class="tui-check">✓</span>`;
+        }
+        tuiThemeList.appendChild(li);
+      });
+
+      const customThemes = loadCustomThemes();
+      if (customThemes.length > 0) {
+        const gLi = document.createElement('li');
+        gLi.className = 'tui-group-title';
+        gLi.textContent = 'custom';
+        tuiThemeList.appendChild(gLi);
+
+        customThemes.forEach(t => {
+          const li = document.createElement('li');
+          li.className = 'tui-theme-item tui-theme-item-custom';
+          li.dataset.theme = t.id;
+          li.innerHTML = `<span class="tui-dot" style="background:${t.accent}"></span> ⭐ ${t.name} <span class="tui-check">✓</span>`;
+          li.addEventListener('dblclick', (e) => { e.stopPropagation(); openThemeEditor(t.id); });
+          li.addEventListener('contextmenu', (e) => { e.preventDefault(); e.stopPropagation(); openThemeEditor(t.id); });
+          tuiThemeList.appendChild(li);
+        });
+      }
+    } else if (isDistroSkin(skin)) {
+      menuHeaderLabel.textContent = 'meow@audio-box:~/distros';
+      getCurrentDistroList(skin).forEach(d => {
+        const li = document.createElement('li');
+        li.className = 'tui-theme-item';
+        li.dataset.distro = d.id;
+        li.innerHTML = `<span class="tui-dot" style="background:${d.color}"></span> ${d.name} <span class="tui-check">✓</span>`;
+        tuiThemeList.appendChild(li);
+      });
+    } else if (isSeasonSkin(skin)) {
+      menuHeaderLabel.textContent = 'meow@audio-box:~/seasons';
+      Object.keys(SEASONS_SKINS).forEach(key => {
+        const s = SEASONS_SKINS[key];
+        const li = document.createElement('li');
+        li.className = 'tui-theme-item';
+        li.dataset.season = key;
+        li.innerHTML = `<span class="tui-dot" style="background:${s.themeColor}"></span> ${s.emoji} ${s.name} <span class="tui-check">✓</span>`;
+        tuiThemeList.appendChild(li);
+      });
+    }
+  };
+
+  // 3. Si ya estás en TUI, refrescar el menú y marcar el activo
+  if (document.body.classList.contains('skin-tui')) {
+    buildMenuItems('tui');
+    if (typeof markActiveMenuItem === 'function') markActiveMenuItem();
+  }
+})();
+
