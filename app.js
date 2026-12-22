@@ -683,7 +683,7 @@ async function applySkin(skin, skipBoot = false) {
 
   if (skin === 'tui') {
     document.body.removeAttribute('data-distro'); const savedTheme = localStorage.getItem('meowTuiTheme') || 'green'; document.body.dataset.tuiTheme = savedTheme; headerTitle.textContent = '🎵 MEOW AUDIO APP';
-    avisoTitle.textContent = '> SISTEMA DE PRIVACIDAD'; avisoText.textContent = 'Todo el procesamiento de audio se realiza localmente.'; versionTitle.textContent = 'MEOW AUDIO APP // TUI v10.3'; versionDesc.textContent = 'Haz clic en el header para cambiar de tema.';
+    avisoTitle.textContent = '> SISTEMA DE PRIVACIDAD'; avisoText.textContent = 'Todo el procesamiento de audio se realiza localmente.'; versionTitle.textContent = 'MEOW AUDIO APP // TUI v11.2'; versionDesc.textContent = 'Haz clic en el header para cambiar de tema.';
     const theme = TUI_THEMES.find(t => t.id === savedTheme) || TUI_THEMES[0]; if (!savedTheme.startsWith('custom-')) metaThemeEl.content = theme.bg; markActiveMenuItem(); updateOverlayAscii('tui', null);
   } else if (isDistroSkin(skin)) {
     document.body.removeAttribute('data-tui-theme'); const savedDistro = localStorage.getItem('meowDistro') || (skin === 'distro-01' ? 'arch' : 'elementary'); document.body.dataset.distro = savedDistro;
