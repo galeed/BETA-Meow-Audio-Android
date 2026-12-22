@@ -2089,120 +2089,214 @@ document.getElementById('btnCloseFolderNav').onclick = () => folderNavOverlay.cl
 
   // 1. Conservar los 6 originales + añadir los nuevos con su categoría
   TUI_THEMES.length = 0;
-  TUI_THEMES.push(
-    // Clásicos existentes
-    { id: 'green', name: 'Phosphor Green', color: '#00ff66', bg: '#0a120b', group: 'Clásicos' },
-    { id: 'amber', name: 'Amber CRT', color: '#ffb000', bg: '#140d04', group: 'Clásicos' },
-    { id: 'cyan', name: 'Cyber Cyan', color: '#00f0ff', bg: '#051014', group: 'Clásicos' },
-    { id: 'dracula', name: 'Dracula Synth', color: '#bd93f9', bg: '#110e1b', group: 'Clásicos' },
-    { id: 'mono', name: 'Monochrome', color: '#eeeeee', bg: '#0f0f0f', group: 'Clásicos' },
-    { id: 'cappuccino', name: 'Cappuccino', color: '#e69a58', bg: '#1b1411', group: 'Clásicos' },
+/* ============================================================
+   v11.4 — TEMAS TUI EN CUADRÍCULA (GOLDEN + TOASTER / BOLD / DYNAMIC)
+   ============================================================ */
+(function() {
+  if (typeof TUI_THEMES === 'undefined') return;
 
+  TUI_THEMES.length = 0;
+  TUI_THEMES.push(
     // Dynamic
-    { id: 'dynamic', name: 'Dynamic', color: '#e6c86e', bg: '#0d0d0d', group: 'dynamic' },
+    { id: 'dynamic', name: 'dynamic', color: '#e6c86e', bg: '#0d0d0d', text: '#e6c86e', group: 'dynamic' },
 
     // Golden + Toaster
-    { id: 'golden', name: 'golden', color: '#e8ca6f', bg: '#e8ca6f', group: 'golden + toaster' },
-    { id: 'golden-alt', name: 'golden alt', color: '#e6c86e', bg: '#26241f', group: 'golden + toaster' },
-    { id: 'blue', name: 'blue', color: '#1d3c9e', bg: '#19338f', group: 'golden + toaster' },
-    { id: 'black', name: 'black', color: '#ffffff', bg: '#000000', group: 'golden + toaster' },
-    { id: 'terminal', name: 'terminal', color: '#00ff66', bg: '#000000', group: 'golden + toaster' },
-    { id: 'pink', name: 'pink', color: '#ff66b2', bg: '#260a1a', group: 'golden + toaster' },
-    { id: 'white', name: 'white', color: '#000000', bg: '#ffffff', group: 'golden + toaster' },
+    { id: 'golden', name: 'golden', color: '#e8ca6f', bg: '#e8ca6f', text: '#1c1604', group: 'golden + toaster' },
+    { id: 'golden-alt', name: 'golden alt', color: '#e6c86e', bg: '#26241f', text: '#e6c86e', group: 'golden + toaster' },
+    { id: 'blue', name: 'blue', color: '#1d3c9e', bg: '#19338f', text: '#ffffff', group: 'golden + toaster' },
+    { id: 'black', name: 'black', color: '#ffffff', bg: '#000000', text: '#ffffff', group: 'golden + toaster' },
+    { id: 'terminal', name: 'terminal', color: '#00ff66', bg: '#000000', text: '#00ff66', group: 'golden + toaster' },
+    { id: 'pink', name: 'pink', color: '#ff66b2', bg: '#260a1a', text: '#ff66b2', group: 'golden + toaster' },
+    { id: 'white', name: 'white', color: '#000000', bg: '#ffffff', text: '#000000', group: 'golden + toaster' },
 
     // Bold
-    { id: 'mango', name: 'mango', color: '#ffc154', bg: '#ffc154', group: 'bold' },
-    { id: 'tangerine', name: 'tangerine', color: '#ff9333', bg: '#ff9333', group: 'bold' },
-    { id: 'cherry', name: 'cherry', color: '#c9302c', bg: '#c9302c', group: 'bold' },
-    { id: 'bubblegum', name: 'bubblegum', color: '#ff9ecb', bg: '#ff9ecb', group: 'bold' },
-    { id: 'grape', name: 'grape', color: '#5e35b1', bg: '#5e35b1', group: 'bold' },
-    { id: 'cobalt', name: 'cobalt', color: '#2f5fd0', bg: '#2f5fd0', group: 'bold' },
-    { id: 'sky', name: 'sky', color: '#8fd0ff', bg: '#8fd0ff', group: 'bold' },
-    { id: 'lagoon', name: 'lagoon', color: '#63d2c5', bg: '#63d2c5', group: 'bold' },
-    { id: 'mint', name: 'mint', color: '#8cf0c0', bg: '#8cf0c0', group: 'bold' },
-    { id: 'lime', name: 'lime', color: '#c8eb4b', bg: '#c8eb4b', group: 'bold' }
+    { id: 'mango', name: 'mango', color: '#ffc154', bg: '#ffc154', text: '#221805', group: 'bold' },
+    { id: 'tangerine', name: 'tangerine', color: '#ff9333', bg: '#ff9333', text: '#241000', group: 'bold' },
+    { id: 'cherry', name: 'cherry', color: '#c9302c', bg: '#c9302c', text: '#ffffff', group: 'bold' },
+    { id: 'bubblegum', name: 'bubblegum', color: '#ff9ecb', bg: '#ff9ecb', text: '#2b0a1a', group: 'bold' },
+    { id: 'grape', name: 'grape', color: '#5e35b1', bg: '#5e35b1', text: '#ffffff', group: 'bold' },
+    { id: 'cobalt', name: 'cobalt', color: '#2f5fd0', bg: '#2f5fd0', text: '#ffffff', group: 'bold' },
+    { id: 'sky', name: 'sky', color: '#8fd0ff', bg: '#8fd0ff', text: '#0a1c2e', group: 'bold' },
+    { id: 'lagoon', name: 'lagoon', color: '#63d2c5', bg: '#63d2c5', text: '#062926', group: 'bold' },
+    { id: 'mint', name: 'mint', color: '#8cf0c0', bg: '#8cf0c0', text: '#06291a', group: 'bold' },
+    { id: 'lime', name: 'lime', color: '#c8eb4b', bg: '#c8eb4b', text: '#1a2404', group: 'bold' },
+
+    // Clásicos existentes (al final)
+    { id: 'green', name: 'Phosphor Green', color: '#00ff66', bg: '#0a120b', text: '#00ff66', group: 'clásicos' },
+    { id: 'amber', name: 'Amber CRT', color: '#ffb000', bg: '#140d04', text: '#ffb000', group: 'clásicos' },
+    { id: 'cyan', name: 'Cyber Cyan', color: '#00f0ff', bg: '#051014', text: '#00f0ff', group: 'clásicos' },
+    { id: 'dracula', name: 'Dracula Synth', color: '#bd93f9', bg: '#110e1b', text: '#bd93f9', group: 'clásicos' },
+    { id: 'mono', name: 'Monochrome', color: '#eeeeee', bg: '#0f0f0f', text: '#eeeeee', group: 'clásicos' },
+    { id: 'cappuccino', name: 'Cappuccino', color: '#e69a58', bg: '#1b1411', text: '#e69a58', group: 'clásicos' }
   );
 
-  // 2. Reescribir buildMenuItems respetando distros, seasons y temas custom
+  // Mover el menú al body para que no lo recorte .player-card
+  var menu = document.getElementById('tuiThemeMenu');
+  if (menu && menu.parentNode !== document.body) {
+    document.body.appendChild(menu);
+  }
+
+  // Reescribir buildMenuItems para usar cuadrícula en TUI
   buildMenuItems = function(skin) {
-    tuiThemeList.innerHTML = '';
+    var list = document.getElementById('tuiThemeList');
+    var label = document.getElementById('menuHeaderLabel');
+    if (!list) return;
+    list.innerHTML = '';
 
     if (skin === 'tui') {
-      menuHeaderLabel.textContent = 'meow@audio-box:~/themes';
+      if (label) label.textContent = 'meow@audio-box:~/themes';
 
-      let currentGroup = null;
-      TUI_THEMES.forEach(t => {
-        if (t.group && t.group !== currentGroup) {
-          const gLi = document.createElement('li');
-          gLi.className = 'tui-group-title';
-          gLi.textContent = t.group;
-          tuiThemeList.appendChild(gLi);
-          currentGroup = t.group;
-        }
+      // Dynamic arriba
+      var dyn = TUI_THEMES.find(function(t) { return t.id === 'dynamic'; });
+      if (dyn) {
+        var dynLi = document.createElement('li');
+        dynLi.className = 'tui-dynamic-card';
+        dynLi.dataset.theme = 'dynamic';
+        dynLi.innerHTML =
+          '<div class="tui-dynamic-info">' +
+            '<div class="tui-dynamic-title">dynamic</div>' +
+            '<div class="tui-dynamic-sub">los colores cambian con la portada</div>' +
+          '</div>' +
+          '<span class="tui-dynamic-square" style="background:' + dyn.color + '"></span>' +
+          '<span class="tui-check">✓</span>';
+        list.appendChild(dynLi);
+      }
 
-        const li = document.createElement('li');
-        li.dataset.theme = t.id;
+      // Grupos en cuadrícula
+      var groups = [
+        { key: 'golden + toaster', title: 'golden + toaster' },
+        { key: 'bold', title: 'bold' },
+        { key: 'clásicos', title: 'clásicos' }
+      ];
 
-        if (t.id === 'dynamic') {
-          li.className = 'tui-theme-item tui-theme-item-dynamic';
-          li.innerHTML = `
-            <div>
-              <div class="tui-dynamic-title">dynamic</div>
-              <div class="tui-dynamic-sub">los colores cambian con la portada</div>
-            </div>
-            <span class="tui-dynamic-square" style="background:${t.color}"></span>
-            <span class="tui-check">✓</span>
-          `;
-        } else {
-          li.className = 'tui-theme-item';
-          li.innerHTML = `<span class="tui-dot" style="background:${t.color}"></span> ${t.name} <span class="tui-check">✓</span>`;
-        }
-        tuiThemeList.appendChild(li);
+      groups.forEach(function(g) {
+        var items = TUI_THEMES.filter(function(t) { return t.group === g.key; });
+        if (!items.length) return;
+
+        var header = document.createElement('li');
+        header.className = 'tui-group-label';
+        header.textContent = g.title;
+        list.appendChild(header);
+
+        var grid = document.createElement('li');
+        grid.className = 'tui-grid-wrapper';
+        var innerGrid = document.createElement('div');
+        innerGrid.className = 'tui-theme-grid';
+
+        items.forEach(function(t) {
+          var card = document.createElement('div');
+          card.className = 'tui-swatch-card';
+          card.dataset.theme = t.id;
+          card.style.background = t.bg;
+          card.style.color = t.text || t.color;
+          card.style.borderColor = t.color;
+          card.innerHTML =
+            '<span class="tui-check">✓</span>' +
+            '<div class="tui-swatch-name">' + t.name + '</div>' +
+            '<div class="tui-swatch-sample">.:-=+*#%@</div>';
+          innerGrid.appendChild(card);
+        });
+
+        grid.appendChild(innerGrid);
+        list.appendChild(grid);
       });
 
-      const customThemes = loadCustomThemes();
-      if (customThemes.length > 0) {
-        const gLi = document.createElement('li');
-        gLi.className = 'tui-group-title';
-        gLi.textContent = 'custom';
-        tuiThemeList.appendChild(gLi);
+      // Temas custom
+      if (typeof loadCustomThemes === 'function') {
+        var custom = loadCustomThemes();
+        if (custom.length) {
+          var cHeader = document.createElement('li');
+          cHeader.className = 'tui-group-label';
+          cHeader.textContent = 'custom';
+          list.appendChild(cHeader);
 
-        customThemes.forEach(t => {
-          const li = document.createElement('li');
-          li.className = 'tui-theme-item tui-theme-item-custom';
-          li.dataset.theme = t.id;
-          li.innerHTML = `<span class="tui-dot" style="background:${t.accent}"></span> ⭐ ${t.name} <span class="tui-check">✓</span>`;
-          li.addEventListener('dblclick', (e) => { e.stopPropagation(); openThemeEditor(t.id); });
-          li.addEventListener('contextmenu', (e) => { e.preventDefault(); e.stopPropagation(); openThemeEditor(t.id); });
-          tuiThemeList.appendChild(li);
-        });
+          var cGridLi = document.createElement('li');
+          cGridLi.className = 'tui-grid-wrapper';
+          var cGrid = document.createElement('div');
+          cGrid.className = 'tui-theme-grid';
+
+          custom.forEach(function(t) {
+            var card = document.createElement('div');
+            card.className = 'tui-swatch-card tui-swatch-custom';
+            card.dataset.theme = t.id;
+            card.style.background = t.bg;
+            card.style.color = t.accent;
+            card.style.borderColor = t.accent;
+            card.innerHTML =
+              '<span class="tui-check">✓</span>' +
+              '<div class="tui-swatch-name">⭐ ' + t.name + '</div>' +
+              '<div class="tui-swatch-sample">.:-=+*#%@</div>';
+            card.addEventListener('dblclick', function(e) { e.stopPropagation(); openThemeEditor(t.id); });
+            card.addEventListener('contextmenu', function(e) { e.preventDefault(); e.stopPropagation(); openThemeEditor(t.id); });
+            cGrid.appendChild(card);
+          });
+
+          cGridLi.appendChild(cGrid);
+          list.appendChild(cGridLi);
+        }
       }
-    } else if (isDistroSkin(skin)) {
-      menuHeaderLabel.textContent = 'meow@audio-box:~/distros';
-      getCurrentDistroList(skin).forEach(d => {
-        const li = document.createElement('li');
+    } else if (typeof isDistroSkin === 'function' && isDistroSkin(skin)) {
+      if (label) label.textContent = 'meow@audio-box:~/distros';
+      getCurrentDistroList(skin).forEach(function(d) {
+        var li = document.createElement('li');
         li.className = 'tui-theme-item';
         li.dataset.distro = d.id;
-        li.innerHTML = `<span class="tui-dot" style="background:${d.color}"></span> ${d.name} <span class="tui-check">✓</span>`;
-        tuiThemeList.appendChild(li);
+        li.innerHTML = '<span class="tui-dot" style="background:' + d.color + '"></span> ' + d.name + ' <span class="tui-check">✓</span>';
+        list.appendChild(li);
       });
-    } else if (isSeasonSkin(skin)) {
-      menuHeaderLabel.textContent = 'meow@audio-box:~/seasons';
-      Object.keys(SEASONS_SKINS).forEach(key => {
-        const s = SEASONS_SKINS[key];
-        const li = document.createElement('li');
+    } else if (typeof isSeasonSkin === 'function' && isSeasonSkin(skin)) {
+      if (label) label.textContent = 'meow@audio-box:~/seasons';
+      Object.keys(SEASONS_SKINS).forEach(function(key) {
+        var s = SEASONS_SKINS[key];
+        var li = document.createElement('li');
         li.className = 'tui-theme-item';
         li.dataset.season = key;
-        li.innerHTML = `<span class="tui-dot" style="background:${s.themeColor}"></span> ${s.emoji} ${s.name} <span class="tui-check">✓</span>`;
-        tuiThemeList.appendChild(li);
+        li.innerHTML = '<span class="tui-dot" style="background:' + s.themeColor + '"></span> ' + s.emoji + ' ' + s.name + ' <span class="tui-check">✓</span>';
+        list.appendChild(li);
       });
     }
+
+    if (typeof markActiveMenuItem === 'function') markActiveMenuItem();
   };
 
-  // 3. Si ya estás en TUI, refrescar el menú y marcar el activo
+  // Al abrir el menú desde el header, reconstruirlo y sincronizar clase active
+  if (typeof playerHeader !== 'undefined' && playerHeader) {
+    playerHeader.addEventListener('click', function() {
+      setTimeout(function() {
+        if (!menu) return;
+        var isOpen = playerHeader.classList.contains('menu-open');
+        if (isOpen) {
+          var currentSkin = document.body.classList.contains('skin-tui') ? 'tui'
+            : (document.body.classList.contains('skin-distro-01') ? 'distro-01'
+            : (document.body.classList.contains('skin-distro-02') ? 'distro-02'
+            : (Array.from(document.body.classList).find(function(c) { return c.indexOf('skin-') === 0; }) || '').replace('skin-', '')));
+          buildMenuItems(currentSkin);
+          menu.classList.add('active');
+          var rect = playerHeader.getBoundingClientRect();
+          menu.style.top = (rect.bottom + 8) + 'px';
+        } else {
+          menu.classList.remove('active');
+        }
+      }, 0);
+    });
+  }
+
+  // Cerrar .active al hacer clic fuera o al elegir un tema
+  document.addEventListener('click', function(e) {
+    if (menu && !menu.contains(e.target) && (!playerHeader || !playerHeader.contains(e.target))) {
+      menu.classList.remove('active');
+    }
+  });
+
+  if (typeof tuiThemeList !== 'undefined' && tuiThemeList) {
+    tuiThemeList.addEventListener('click', function() {
+      setTimeout(function() { if (menu) menu.classList.remove('active'); }, 150);
+    });
+  }
+
+  // Refrescar si ya estamos en TUI
   if (document.body.classList.contains('skin-tui')) {
     buildMenuItems('tui');
-    if (typeof markActiveMenuItem === 'function') markActiveMenuItem();
   }
 })();
 
